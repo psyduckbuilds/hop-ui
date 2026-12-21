@@ -31,6 +31,7 @@ Demo copy is local and believable: ₹ with en-IN grouping, UPI, Bengaluru place
 
 ## Known gaps / next steps
 
+- [ ] Publish `cli/` to npm as `hop-ui` (name was free on 21 Dec 2026). The site already serves the registry, so it works as soon as it's published.
 - [ ] Ready-made flows (Checkout, Split bill, Subscription upgrade, Request money): interest is collected on the `#request-flows` page (`src/docs/FlowsInterest.tsx`), which posts to a Google Form in the background (no redirect). Hop is free; nothing is sold.
 - [ ] Check the hero's compact (phone) layout on a real narrow screen, and every component at 360px with reduced motion on.
 

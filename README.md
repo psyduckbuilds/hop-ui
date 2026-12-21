@@ -240,7 +240,7 @@ docs/screenshots/    images in this README
 ## Roadmap
 
 - [x] Docs and registry live at [hop-ui.pages.dev](https://hop-ui.pages.dev)
-- [x] `hop-ui` CLI on npm
+- [ ] Publish the `hop-ui` CLI to npm (until then, use the shadcn command above or run the CLI from `cli/`)
 - [ ] **Ready-made flows** (Checkout, Split bill, Subscription upgrade, Request money): gauging interest. [Tell us what you'd use](https://hop-ui.pages.dev/#request-flows)
 - [ ] Pricing toggle and morphing icon button
 - [ ] Explore a lighter build without Motion
