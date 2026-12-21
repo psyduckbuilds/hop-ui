@@ -37,6 +37,18 @@ const CLI = "npx hop-ui add <name>";
 
 type Page = { id: string; name: string; group: string };
 
+/** ?film turns sound on and logs each sound with its time, for recording demo videos. */
+const FILM_SOUND =
+  typeof location !== "undefined" && new URLSearchParams(location.search).has("film")
+    ? {
+        enabled: true,
+        onPlay: (name: string, arg?: number) => {
+          const w = window as unknown as { __hopSounds?: [number, string, number | undefined][] };
+          (w.__hopSounds ??= []).push([performance.now(), name, arg]);
+        },
+      }
+    : {};
+
 const PAGES: Page[] = [
   { id: "overview", name: "Overview", group: "Getting started" },
   { id: "install", name: "Install", group: "Getting started" },
@@ -106,7 +118,7 @@ export function App() {
 
   return (
     <OverrideContext.Provider value={{ overrides, setOverride }}>
-    <SoundProvider storageKey="hop-sound" haptics sounds={overrides}>
+    <SoundProvider storageKey="hop-sound" haptics sounds={overrides} {...FILM_SOUND}>
     <ToastProvider>
       <a
         href="#page-title"
@@ -785,6 +797,7 @@ const { enabled, setEnabled } = useSoundSettings();`}
           <li>No buzzers or alarms, even for failure. Money is stressful enough.</li>
           <li>Levels are balanced so paid is the loudest and scrubbing notches the quietest.</li>
           <li>On Android, haptics can pair with the sounds. Pass haptics to the provider.</li>
+          <li>Pass onPlay to the provider to hear about every sound that plays, for analytics, tests or your own haptics.</li>
           <li>Shift every built-in sound up or down with the tune prop to fit your brand.</li>
         </ul>
       </Section>

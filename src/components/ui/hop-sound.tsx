@@ -380,6 +380,8 @@ export interface SoundProviderProps {
   storageKey?: string;
   /** Mute, swap or add sounds. See SoundOverride. */
   sounds?: SoundOverrides;
+  /** Called each time a sound plays, e.g. for analytics, tests or your own haptics. */
+  onPlay?: (name: string, arg?: number) => void;
 }
 
 /** Turns Hop Sound on for everything inside it. */
@@ -393,6 +395,7 @@ export function SoundProvider({
   haptics = false,
   storageKey,
   sounds = {},
+  onPlay,
 }: SoundProviderProps) {
   const [own, setOwn] = useState(() => {
     if (!storageKey) return defaultEnabled;
@@ -406,6 +409,8 @@ export function SoundProvider({
   const enabled = enabledProp ?? own;
   const settings = useRef({ volume, tune, haptics, enabled });
   settings.current = { volume, tune, haptics, enabled };
+  const onPlayRef = useRef(onPlay);
+  onPlayRef.current = onPlay;
 
   const setEnabled = useCallback(
     (on: boolean) => {
@@ -426,6 +431,7 @@ export function SoundProvider({
   const emit = useCallback<SoundContextValue["emit"]>((name, original, arg, force) => {
     const s = settings.current;
     if (!s.enabled && !force) return;
+    onPlayRef.current?.(name, arg);
     const e = getEngine();
     if (!e) return;
     e.out.gain.value = s.volume * 0.9;

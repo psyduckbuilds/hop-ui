@@ -124,6 +124,7 @@ import { SoundProvider, SoundScope, useHopSound } from "@/components/ui/hop-soun
 <SoundProvider
   storageKey="sound"        // remember the person's choice
   haptics                   // pair with vibration on Android
+  onPlay={(name) => track(name)} // optional: know when each sound plays
   sounds={{
     paid: "/sounds/our-ding.mp3",   // your own file, everywhere
     tick: false,                     // mute one sound
