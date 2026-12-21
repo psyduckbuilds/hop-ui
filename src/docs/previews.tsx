@@ -18,6 +18,10 @@ import { CopyButton } from "../components/ui/copy-button";
 import { useToast } from "../components/ui/toast-stack";
 import { ExpandCardList } from "../components/ui/expand-card";
 import { StepTray } from "../components/ui/step-tray";
+import { PricingToggle } from "../components/ui/pricing-toggle";
+import { SavingsGoal } from "../components/ui/savings-goal";
+import { TransactionFeed, type Transaction } from "../components/ui/transaction-feed";
+import { Coffee, Plane, ShoppingBag, Zap } from "lucide-react";
 
 // Small product previews that host each live component on its docs page.
 
@@ -611,6 +615,108 @@ export function FlowPreview() {
           })
         }
       />
+    </Surface>
+  );
+}
+
+export function PricingPreview() {
+  const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
+  const yearly = period === "yearly";
+  const plans = [
+    { name: "Starter", month: 0, year: 0, note: "For side projects" },
+    { name: "Pro", month: 499, year: 399, note: "For teams that ship weekly" },
+  ];
+  return (
+    <Surface>
+      <div className="flex flex-col items-center">
+        <PricingToggle value={period} onChange={setPeriod} badge="Save 20%" />
+      </div>
+      <div className="mt-5 grid grid-cols-2 gap-3">
+        {plans.map((p) => (
+          <div key={p.name} className={`rounded-xl p-4 ring-1 ${p.month ? "ring-[var(--hop-ink)]" : "ring-[var(--hop-line)]"}`}>
+            <p className="text-[13px] font-medium text-[var(--hop-ink)]">{p.name}</p>
+            <p className="mt-2 flex items-baseline gap-1">
+              <NumberTicker value={yearly ? p.year : p.month} prefix="₹" className="text-[26px] leading-none font-semibold tracking-[-0.03em] text-[var(--hop-ink)]" />
+              <span className="text-[12px] text-[var(--hop-muted)]">/mo</span>
+            </p>
+            <p className="mt-2 min-h-[18px] text-[12px] leading-[18px] text-[var(--hop-muted)]">
+              {p.month ? (yearly ? `Billed ${inr(p.year * 12)} a year` : "Billed monthly") : p.note}
+            </p>
+          </div>
+        ))}
+      </div>
+    </Surface>
+  );
+}
+
+export function SavingsPreview() {
+  const [saved, setSaved] = useState(35000);
+  const goal = 50000;
+  return (
+    <Surface>
+      <SurfaceHead title="Goals" meta="Auto-save on" />
+      <SavingsGoal saved={saved} goal={goal} label="Goa trip in March" />
+      <div className="mt-5 flex justify-center gap-2">
+        {[2500, 5000].map((n) => (
+          <motion.button
+            key={n}
+            type="button"
+            whileTap={{ scale: 0.96 }}
+            disabled={saved >= goal}
+            onClick={() => setSaved((s) => Math.min(goal, s + n))}
+            className="h-10 rounded-full bg-[var(--hop-ink)] px-4 text-[13px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:bg-[var(--hop-mist)] disabled:text-[var(--hop-muted)]"
+          >
+            Add {inr(n)}
+          </motion.button>
+        ))}
+        <button
+          type="button"
+          onClick={() => setSaved(35000)}
+          className="h-10 rounded-full px-4 text-[13px] font-medium text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+        >
+          Reset
+        </button>
+      </div>
+    </Surface>
+  );
+}
+
+const FEED_SEED: Transaction[] = [
+  { id: "t3", title: "Third Wave Coffee", subtitle: "Today, Indiranagar", amount: -340, icon: <Coffee className="size-4" /> },
+  { id: "t2", title: "Rent for December", subtitle: "1 Dec, Priya Homes", amount: -22000, icon: <Wallet className="size-4" /> },
+  { id: "t1", title: "Salary", subtitle: "30 Nov, Acme Labs", amount: 85000, icon: <ArrowDownLeft className="size-4" /> },
+];
+const FEED_NEXT: Omit<Transaction, "id">[] = [
+  { title: "Aditi Rao", subtitle: "Just now, for dinner", amount: 1200 },
+  { title: "BESCOM", subtitle: "Just now, electricity", amount: -1860, icon: <Zap className="size-4" /> },
+  { title: "Rahul Verma", subtitle: "Just now, cab split", amount: 450 },
+  { title: "Myntra", subtitle: "Just now, order #4417", amount: -2499, icon: <ShoppingBag className="size-4" /> },
+  { title: "IndiGo", subtitle: "Just now, refund", amount: 3150, icon: <Plane className="size-4" /> },
+];
+
+export function FeedPreview() {
+  const [items, setItems] = useState(FEED_SEED);
+  const [n, setN] = useState(0);
+  return (
+    <Surface>
+      <SurfaceHead
+        title="Activity"
+        meta={
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.96 }}
+            onClick={() => {
+              const next = FEED_NEXT[n % FEED_NEXT.length];
+              setItems((list) => [{ ...next, id: `n${n}` }, ...list]);
+              setN(n + 1);
+            }}
+            className="h-8 rounded-full bg-[var(--hop-ink)] px-3 text-[12px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+          >
+            New payment
+          </motion.button>
+        }
+      />
+      <TransactionFeed items={items} max={4} />
     </Surface>
   );
 }

@@ -30,6 +30,9 @@
 - [Payment receipt](https://hop-ui.pages.dev/r/payment-receipt.json): The screen after money moves: a self-drawing status mark, a burst for success and a copyable reference. Install: `npx hop-ui add payment-receipt`
 - [OTP input](https://hop-ui.pages.dev/r/otp-input.json): Sign-in code or app passcode boxes that fill as you type, accept a pasted code, shake when wrong and go green when right. Install: `npx hop-ui add otp-input`
 - [Hop Sound](https://hop-ui.pages.dev/r/hop-sound.json): Small sounds for money moments, synthesised with Web Audio: keypad notes, a coin that settles and rings on payment, soft notes when something goes wrong, scrub detents. No audio files; off until people turn it on. Install: `npx hop-ui add hop-sound`
+- [Savings goal](https://hop-ui.pages.dev/r/savings-goal.json): A ring that fills toward a goal, lights up milestones and celebrates when you get there. Install: `npx hop-ui add savings-goal`
+- [Transaction feed](https://hop-ui.pages.dev/r/transaction-feed.json): An activity list where new payments slide in at the top and the list makes room. Install: `npx hop-ui add transaction-feed`
+- [Pricing toggle](https://hop-ui.pages.dev/r/pricing-toggle.json): The monthly / yearly switch: a sliding pill, a savings badge that pops, prices that roll. Install: `npx hop-ui add pricing-toggle`
 
 ## Rules for agents
 

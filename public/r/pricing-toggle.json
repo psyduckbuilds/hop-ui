@@ -1,0 +1,33 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-toggle",
+  "title": "Pricing toggle",
+  "description": "The monthly / yearly switch: a sliding pill, a savings badge that pops, prices that roll.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://hop-ui.pages.dev/r/hop-sound.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/pricing-toggle.tsx",
+      "content": "import { motion } from \"motion/react\";\nimport { useId, useRef, type KeyboardEvent } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\nexport interface PricingOption<T extends string = string> {\n  value: T;\n  label: string;\n}\n\nexport interface PricingToggleProps<T extends string = string> {\n  /** The selected billing period. */\n  value: T;\n  onChange: (value: T) => void;\n  /** Two or more periods. Defaults to Monthly and Yearly. */\n  options?: PricingOption<T>[];\n  /** Small badge on the last option, e.g. \"Save 20%\". Pops when that option is picked. */\n  badge?: string;\n  /** Name for screen readers. */\n  label?: string;\n  className?: string;\n}\n\nconst spring = { type: \"spring\", bounce: 0.2, duration: 0.45 } as const;\n\n/**\n * The monthly / yearly switch above a pricing table. A pill slides to the\n * period you pick and the savings badge pops when it applies, so the reason\n * to switch is visible the moment you do. Pair it with NumberTicker so the\n * prices roll to their new values.\n */\nexport function PricingToggle<T extends string = string>({\n  value,\n  onChange,\n  options = [\n    { value: \"monthly\", label: \"Monthly\" },\n    { value: \"yearly\", label: \"Yearly\" },\n  ] as PricingOption<T>[],\n  badge,\n  label = \"Billing period\",\n  className = \"\",\n}: PricingToggleProps<T>) {\n  const id = useId();\n  const play = useHopSound();\n  const refs = useRef<(HTMLButtonElement | null)[]>([]);\n  const index = Math.max(0, options.findIndex((o) => o.value === value));\n\n  function pick(i: number, focus = false) {\n    const o = options[i];\n    if (!o || o.value === value) return;\n    play(\"snap\");\n    onChange(o.value);\n    if (focus) refs.current[i]?.focus();\n  }\n\n  function onKeyDown(e: KeyboardEvent) {\n    if (e.key === \"ArrowRight\" || e.key === \"ArrowDown\") pick((index + 1) % options.length, true);\n    else if (e.key === \"ArrowLeft\" || e.key === \"ArrowUp\") pick((index - 1 + options.length) % options.length, true);\n    else return;\n    e.preventDefault();\n  }\n\n  return (\n    <div\n      role=\"radiogroup\"\n      aria-label={label}\n      onKeyDown={onKeyDown}\n      className={`inline-flex items-center gap-1 rounded-full bg-[var(--hop-mist)] p-1 ring-1 ring-[var(--hop-line)] ${className}`}\n    >\n      {options.map((o, i) => {\n        const on = i === index;\n        const last = i === options.length - 1;\n        return (\n          <button\n            key={o.value}\n            ref={(el) => {\n              refs.current[i] = el;\n            }}\n            type=\"button\"\n            role=\"radio\"\n            aria-checked={on}\n            tabIndex={on ? 0 : -1}\n            onClick={() => pick(i)}\n            className={`relative flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium outline-none transition-colors focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${\n              on ? \"text-[var(--hop-ink)]\" : \"text-[var(--hop-muted)] hover:text-[var(--hop-ink)]\"\n            }`}\n          >\n            {on && (\n              <motion.span\n                layoutId={`${id}-thumb`}\n                transition={spring}\n                className=\"absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(17,17,17,0.08),0_2px_8px_-2px_rgba(17,17,17,0.12)]\"\n              />\n            )}\n            <span className=\"relative\">{o.label}</span>\n            {last && badge && (\n              <motion.span\n                className=\"relative rounded-full px-1.5 py-0.5 text-[11px] leading-4 font-semibold\"\n                animate={on ? { scale: [1, 1.18, 1] } : { scale: 1 }}\n                transition={{ duration: 0.35, ease: \"easeOut\" }}\n                style={{\n                  background: on ? \"color-mix(in srgb, var(--hop-success) 14%, transparent)\" : \"transparent\",\n                  color: on ? \"var(--hop-success-text, #0b7a4c)\" : \"var(--hop-muted)\",\n                  boxShadow: on ? \"none\" : \"inset 0 0 0 1px var(--hop-line)\",\n                }}\n              >\n                {badge}\n              </motion.span>\n            )}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hop-mist": "#f5f5f5",
+      "hop-ink": "#111111",
+      "hop-muted": "#6b6b6b",
+      "hop-accent": "#2480ed",
+      "hop-success": "#12a66a",
+      "hop-danger": "#e5484d",
+      "hop-line": "rgba(0, 0, 0, 0.06)",
+      "hop-accent-text": "#1a6fd6",
+      "hop-success-text": "#0b7a4c"
+    }
+  },
+  "type": "registry:ui"
+}

@@ -75,6 +75,8 @@ Most animated component libraries are built for landing pages: marquees, glowing
 | | `payment-receipt` | Self-drawing status mark, a small burst for success only, details with a copyable reference. Paid, pending, failed. |
 | | `number-ticker` | Numbers roll digit by digit like an odometer. |
 | | `scrub-chart` | Drag across a price chart; the value rolls to the point under your finger. |
+| | `savings-goal` | A ring that fills toward a goal; milestones light up and reaching it gets a small burst. |
+| | `transaction-feed` | Activity list where new payments slide in at the top; money in is green. |
 | **Confirm** | `otp-input` | Sign-in code or app passcode boxes. Paste and SMS autofill work, wrong shakes and clears, right goes green box by box. Not for UPI PINs or card OTPs. |
 | | `swipe-button` | Slide to confirm, springs back if you let go early. Enter or Space for keyboard users. |
 | | `action-button` | One button for ready → working → done or error. |
@@ -86,6 +88,7 @@ Most animated component libraries are built for landing pages: marquees, glowing
 | | `expand-card` | A row grows into a full card in place. |
 | | `reorder-list` | Drag rows by a handle; Alt + arrow keys move them too. |
 | **Growth** | `waitlist-input` | Email field that shakes on a bad address and folds into its own confirmation. |
+| | `pricing-toggle` | Monthly / yearly switch with a sliding pill and a savings badge that pops; pair with number-ticker. |
 
 ### Accessibility and screen sizes
 

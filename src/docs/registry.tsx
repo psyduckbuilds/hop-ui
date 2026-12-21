@@ -18,6 +18,9 @@ import {
   ReceiptPreview,
   BalancePreview,
   FlowPreview,
+  PricingPreview,
+  SavingsPreview,
+  FeedPreview,
 } from "./previews";
 
 import actionButtonSrc from "../components/ui/action-button.tsx?raw";
@@ -37,6 +40,9 @@ import otpSrc from "../components/ui/otp-input.tsx?raw";
 import receiptSrc from "../components/ui/payment-receipt.tsx?raw";
 import balanceSrc from "../components/ui/balance-reveal.tsx?raw";
 import flowSrc from "../components/ui/send-money-flow.tsx?raw";
+import pricingSrc from "../components/ui/pricing-toggle.tsx?raw";
+import savingsSrc from "../components/ui/savings-goal.tsx?raw";
+import feedSrc from "../components/ui/transaction-feed.tsx?raw";
 
 /** GitHub owner/repo where registry.json lives. Update when the GitHub username changes. */
 export const REPO = "psyduckbuilds/hop-ui";
@@ -682,6 +688,97 @@ const [tokens, setTokens] = useState([{ id: "btc", name: "Bitcoin" }, { id: "eth
     notes: [
       "Only the handle starts a drag, so buttons and text inside rows still work.",
       "Alt with an arrow key moves the focused row, and focus stays on its handle.",
+    ],
+  },
+  {
+    id: "savings-goal",
+    group: "Money",
+    sounds: [
+      { event: "A milestone notch lights up", sound: "slot" },
+      { event: "Goal reached", sound: "success" },
+    ],
+    name: "Savings goal",
+    summary: "A ring that fills toward a goal, lights up milestones and celebrates when you get there.",
+    file: "savings-goal.tsx",
+    source: savingsSrc,
+    Preview: SavingsPreview,
+    caption: "Add money to fill the ring. Notches light up at 25, 50 and 75%; reaching the goal gets a small burst.",
+    usage: `import { SavingsGoal } from "@/components/ui/savings-goal";
+
+<SavingsGoal saved={32500} goal={50000} label="Goa trip in March" />`,
+    props: [
+      { name: "saved / goal", type: "number / number", description: "Saved so far and the target." },
+      { name: "label", type: "string", default: '"Savings goal"', description: "What it's for." },
+      { name: "milestones", type: "number[]", default: "[0.25, 0.5, 0.75]", description: "Fractions of the goal that get a notch." },
+      { name: "size", type: "number", default: "168", description: "Ring size in px." },
+      { name: "onReach", type: "() => void", default: "—", description: "Called once when the goal is first reached." },
+      { name: "currency / locale", type: "string / string", default: '"₹" / "en-IN"', description: "Formatting." },
+    ],
+    notes: [
+      "The ring is a progressbar with a readable value, e.g. ₹32,500 of ₹50,000 saved, 65%.",
+      "The amount rolls with Number ticker, which installs with it.",
+      "Only reaching the goal gets the burst. Milestones get a quiet notch.",
+    ],
+  },
+  {
+    id: "transaction-feed",
+    group: "Money",
+    sounds: [
+      { event: "Money in arrives", sound: "drip" },
+      { event: "Money out arrives", sound: "tock" },
+    ],
+    name: "Transaction feed",
+    summary: "An activity list where new payments slide in at the top and the list makes room.",
+    file: "transaction-feed.tsx",
+    source: feedSrc,
+    Preview: FeedPreview,
+    caption: "Tap New payment. The list makes room, the row slides in and glows for a moment. Money in is green.",
+    usage: `import { TransactionFeed } from "@/components/ui/transaction-feed";
+
+<TransactionFeed
+  items={[
+    { id: "t2", title: "Aditi Rao", subtitle: "Just now", amount: 1200 },
+    { id: "t1", title: "Third Wave Coffee", subtitle: "Today", amount: -340 },
+  ]}
+/>`,
+    props: [
+      { name: "items", type: "Transaction[]", description: "Newest first: { id, title, subtitle?, amount, icon? }. Positive amounts are money in." },
+      { name: "max", type: "number", default: "6", description: "Rows to show." },
+      { name: "emptyLabel", type: "string", default: '"No payments yet…"', description: "Shown when there are none." },
+      { name: "currency / locale", type: "string / string", default: '"₹" / "en-IN"', description: "Formatting." },
+    ],
+    notes: [
+      "Rows already there on first render don't animate; only new ones do.",
+      "New payments are announced to screen readers, e.g. Received ₹1,200 from Aditi Rao.",
+      "Amounts say Received or Paid for screen readers, not just + and −.",
+    ],
+  },
+  {
+    id: "pricing-toggle",
+    group: "Growth",
+    sounds: [{ event: "Period switched", sound: "snap" }],
+    name: "Pricing toggle",
+    summary: "The monthly / yearly switch: a sliding pill, a savings badge that pops, prices that roll.",
+    file: "pricing-toggle.tsx",
+    source: pricingSrc,
+    Preview: PricingPreview,
+    caption: "Switch to Yearly. The badge pops and the prices roll to their yearly values.",
+    usage: `import { PricingToggle } from "@/components/ui/pricing-toggle";
+import { NumberTicker } from "@/components/ui/number-ticker";
+
+const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
+
+<PricingToggle value={period} onChange={setPeriod} badge="Save 20%" />
+<NumberTicker value={period === "yearly" ? 399 : 499} prefix="₹" />`,
+    props: [
+      { name: "value / onChange", type: "T / (v: T) => void", description: "The selected period." },
+      { name: "options", type: "{ value, label }[]", default: "Monthly, Yearly", description: "Two or more periods." },
+      { name: "badge", type: "string", default: "—", description: "Badge on the last option, e.g. Save 20%." },
+      { name: "label", type: "string", default: '"Billing period"', description: "Name for screen readers." },
+    ],
+    notes: [
+      "A radio group: arrow keys move between periods, and only the selected one is in the tab order.",
+      "Pair it with Number ticker so prices roll instead of jumping.",
     ],
   },
 ];
