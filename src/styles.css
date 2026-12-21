@@ -15,6 +15,7 @@
   --hop-accent: #2480ed;
   /* Accent for text and links: the brighter accent is below 4.5:1 on white. */
   --hop-accent-text: #1a6fd6; /* links, focus rings */
+  --hop-success-text: #0b7a4c; /* green for text, readable on white */
   --hop-success: #12a66a;
   --hop-danger: #e5484d;
 }

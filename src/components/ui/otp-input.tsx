@@ -13,7 +13,7 @@ export interface OtpInputProps {
    * it's right, `false` when it's wrong. Rejecting counts as wrong too.
    */
   onComplete: (code: string) => Promise<boolean | void>;
-  /** Show dots instead of digits, for a PIN. */
+  /** Show dots instead of digits, for your own app passcode. Never for a UPI PIN or card OTP. */
   mask?: boolean;
   /** Name of the field for screen readers, e.g. "One-time code". */
   label?: string;
@@ -35,10 +35,14 @@ export interface OtpInputProps {
 const spring = { type: "spring", bounce: 0.3, duration: 0.35 } as const;
 
 /**
- * Boxes for a one-time code or PIN. Each digit pops into its box, pasting a
+ * Boxes for a one-time code or your app's own passcode. Each digit pops into its box, pasting a
  * whole code or SMS autofill works, and a wrong code shakes, turns red and
  * clears so you can try again. A right one turns the boxes green, one after
  * another. Built on a single real input, so phones offer the code from SMS.
+  *
+ * Use it for sign-in codes and your app's own lock passcode. A UPI PIN, ATM PIN
+ * or card OTP must never be collected here: UPI PINs go into NPCI's common
+ * library and card OTPs into the bank's 3-D Secure page.
  */
 export function OtpInput({
   length = 6,
@@ -74,7 +78,7 @@ export function OtpInput({
 
   async function update(next: string) {
     const digits = next.replace(/\D/g, "").slice(0, length);
-    // PINs all share one note so the sound never reveals a digit.
+    // Masked passcodes share one note so the sound never reveals a digit.
     if (digits.length > code.length) play(mask ? "pin" : "tick", mask ? undefined : Number(digits[digits.length - 1]));
     else if (digits.length < code.length) play("tock");
     setCode(digits);
@@ -183,7 +187,7 @@ export function OtpInput({
               status === "error"
                 ? "text-[var(--hop-danger)]"
                 : status === "success"
-                  ? "font-medium text-[var(--hop-success)]"
+                  ? "font-medium text-[var(--hop-success-text,#0b7a4c)]"
                   : "text-[var(--hop-muted)]"
             }`}
           >

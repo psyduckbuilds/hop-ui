@@ -13,7 +13,7 @@ import { createContext, useCallback, useContext, useMemo, useRef, useState, type
 export type SoundName =
   | "tick" // a keypad digit; pass the digit and each one has its own note
   | "tock" // delete, or a key that did nothing
-  | "pin" // a PIN digit; one fixed note so the sound never gives the digit away
+  | "pin" // a passcode digit; one fixed note so the sound never gives the digit away
   | "detent" // one notch while scrubbing; pass 0–1 and higher values sound higher
   | "ratchet" // one click while sliding to pay; pass progress 0–1
   | "latch" // the slider locks at the end
@@ -25,7 +25,7 @@ export type SoundName =
   | "hide" // balance hidden
   | "tap" // an action starts
   | "success" // a small thing went right: code verified, saved
-  | "wrong" // wrong PIN, over the limit, invalid
+  | "wrong" // wrong code, over the limit, cancelled, invalid
   | "pending" // waiting on the bank
   | "failed" // money didn't move
   | "paid"; // the signature: a coin settles and rings
@@ -43,8 +43,8 @@ export const SOUNDS: SoundInfo[] = [
   { name: "paid", meaning: "Money arrived or left", character: "A coin spins down on a counter and rings. The Hop signature, kept for success only." },
   { name: "tick", meaning: "A digit typed on the keypad", character: "Glassy and short. Each digit has its own note, so typing ₹2,500 plays a tiny phrase." },
   { name: "tock", meaning: "Delete, or a key that can't do anything", character: "The same glass, a fifth lower and softer." },
-  { name: "pin", meaning: "A PIN or OTP digit", character: "One muted note for every digit, so nobody nearby can hear your PIN." },
-  { name: "wrong", meaning: "Wrong PIN, over the limit, invalid email", character: "Two soft falling notes, like a polite shake of the head. Never a buzzer." },
+  { name: "pin", meaning: "A passcode digit", character: "One muted note for every digit, so nobody nearby can hear your passcode." },
+  { name: "wrong", meaning: "Wrong code, over the limit, approval cancelled", character: "Two soft falling notes, like a polite shake of the head. Never a buzzer." },
   { name: "detent", meaning: "A notch while scrubbing a chart", character: "A tiny dial click. Higher prices click higher, so you can hear the trend." },
   { name: "ratchet", meaning: "Sliding to pay", character: "Clicks that climb as the handle travels, like winding something up." },
   { name: "latch", meaning: "The slider reaches the end", character: "A small mechanical lock: the commitment moment." },

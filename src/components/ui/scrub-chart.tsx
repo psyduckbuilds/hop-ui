@@ -102,7 +102,7 @@ export function ScrubChart({
           className="text-[30px] font-semibold tracking-[-0.03em] text-[var(--hop-ink)]"
         />
         <p className="mt-1 flex gap-2 text-[13px]">
-          <span className={`font-medium tabular-nums ${up ? "text-[var(--hop-success)]" : "text-[var(--hop-danger)]"}`}>
+          <span className={`font-medium tabular-nums ${up ? "text-[var(--hop-success-text,#0b7a4c)]" : "text-[var(--hop-danger)]"}`}>
             {up ? "+" : "−"}
             {Math.abs(pct).toFixed(1)}%
           </span>

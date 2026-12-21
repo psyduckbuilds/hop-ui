@@ -374,7 +374,7 @@ function Overview() {
       <PageHead title="Hop UI" summary="Animated React components for the moments money moves." />
       <p className="mb-8">
         Every payment, wallet and checkout screen needs the same few moments: typing an amount, confirming it, entering a
-        PIN, waiting on the bank and showing the receipt. Hop builds those moments properly, with every state from ready
+        approving with UPI, waiting on the bank and showing the receipt. Hop builds those moments properly, with every state from ready
         to failed, so your app feels trustworthy exactly when people are nervous. Each one is a file you own.
       </p>
       <figure className="mb-12">
@@ -384,14 +384,26 @@ function Overview() {
           payment that lands where you'd look for it. Sample data.
         </figcaption>
       </figure>
+      <div
+        role="note"
+        aria-label="What Hop is and isn't"
+        className="mb-12 rounded-lg bg-white p-4 text-[13px] leading-5 ring-1 ring-[var(--hop-line)]"
+      >
+        <p className="font-medium text-[var(--hop-ink)]">Hop is the interface, not the payment.</p>
+        <p className="mt-1 text-[var(--hop-body)]">
+          Hop doesn't move money and isn't a payment gateway, UPI app or wallet. It doesn't replace Razorpay, Stripe,
+          Cashfree or your UPI provider: it's the screens around them. Your gateway or PSP still handles payments, and
+          their secure screens still collect card details and UPI PINs. Hop never sees either.
+        </p>
+      </div>
       <Section title="Why Hop">
         <ul className="flex flex-col gap-3">
           {[
-            ["Made for money screens", "Not landing-page effects. Amount entry, PIN, slide to pay, payment status, receipts, balances."],
-            ["Every state, not just the happy one", "Ready, working, done, pending, failed and wrong PIN all have their own motion and copy."],
+            ["Made for money screens", "Not landing-page effects. Amount entry, slide to pay, UPI approval, payment status, receipts, balances."],
+            ["Every state, not just the happy one", "Ready, working, done, pending, failed and cancelled all have their own motion and copy."],
             ["India-first defaults", "₹, lakh and crore grouping and UPI wording out of the box. Pass $ and en-US for anywhere else."],
             ["Whole flows, not just parts", "Send money ships as one component built from the others. Checkout and split bill are next."],
-            ["Sound, if you want it", "A coin that settles and rings when money lands, a note per keypad digit, a soft shake of the head for a wrong PIN. Made in code, off by default."],
+            ["Sound, if you want it", "A coin that settles and rings when money lands, a note per keypad digit, a soft shake of the head when something goes wrong. Made in code, off by default."],
           ].map(([t, d]) => (
             <li key={t}>
               <span className="font-medium text-[var(--hop-ink)]">{t}.</span> <span>{d}</span>
@@ -497,6 +509,7 @@ function Install() {
   --hop-line: rgba(0, 0, 0, 0.06);
   --hop-accent: #2480ed;
   --hop-accent-text: #1a6fd6;
+  --hop-success-text: #0b7a4c;
   --hop-success: #12a66a;
   --hop-danger: #e5484d;
 }`}
@@ -677,7 +690,7 @@ function Sounds() {
     <>
       <PageHead title="Sounds" summary="18 small sounds for money moments, made in code. Play them, download them, or swap in your own." />
       <p className="mb-8">
-        Hop's components already know their states: a digit typed, a PIN wrong, a payment landed. Each of those plays a
+        Hop's components already know their states: a digit typed, a code wrong, a payment landed. Each of those plays a
         short, quiet sound with one meaning when sound is on, so people learn them without thinking. Every sound is
         synthesised with the Web Audio API: nothing to host or license, and the whole set is a few kilobytes. Turn sound
         on at the top of the page and try any component.
@@ -752,7 +765,7 @@ const { enabled, setEnabled } = useSoundSettings();`}
           <li>Off by default. Sound on a website should be something people choose.</li>
           <li>The more often a sound plays, the shorter and quieter it is. A keypad tick is about 45 ms; only a payment gets a full second.</li>
           <li>One meaning per sound. Wrong is always the same two notes, wherever it happens.</li>
-          <li>PIN digits all share one note, so the sound never gives a PIN away.</li>
+          <li>Passcode digits all share one note, so the sound never gives a passcode away.</li>
           <li>Nothing on hover and nothing on page scroll. Scroll-like feedback lives where you scrub a value: the chart, the slider and reordering rows.</li>
           <li>No buzzers or alarms, even for failure. Money is stressful enough.</li>
           <li>Levels are balanced so paid is the loudest and scrubbing notches the quietest.</li>

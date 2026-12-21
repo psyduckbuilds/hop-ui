@@ -2,9 +2,26 @@
 
 **Animated React components for the moments money moves.**
 
-Amount keypads, UPI PIN entry, slide to pay, payment status, receipts, balances and a complete send money flow, each with every state designed from ready to failed. Plus Hop Sound: small sounds made in code for those same moments.
+Amount keypads, slide to pay, a UPI approval handoff, payment status, receipts, balances and a complete send money flow, each with every state designed from ready to failed. Plus Hop Sound: small sounds made in code for those same moments.
 
 ![Hop UI docs overview](docs/screenshots/overview.png)
+
+---
+
+## What Hop is, and isn't
+
+**Hop is UI only.** It's the screens around a payment, not the payment itself.
+
+- It **doesn't move money.** It isn't a payment gateway, UPI app, PSP or wallet.
+- It **doesn't replace** Razorpay, Stripe, Cashfree, Juspay or your UPI provider. It works alongside them, and they still process every payment.
+- It **never collects card details or UPI PINs.** Card numbers go into your gateway's secure fields (for example Stripe's Payment Element or Razorpay's checkout). UPI PINs are entered only on NPCI's secure screen, opened by your PSP SDK or the person's UPI app.
+- You connect it to your stack through props like `authorize` and `onPay`. Hop handles what people see and feel around the payment: entering the amount, reviewing, waiting, receipts, balances and recovering from failures.
+
+```
+your app → Hop UI (amount, review, waiting, receipt) → your gateway or PSP → bank / UPI
+                                                        ↑
+                               card fields and the UPI PIN screen live here, never in Hop
+```
 
 ---
 
@@ -14,11 +31,11 @@ Most animated component libraries are built for landing pages: marquees, glowing
 
 | | |
 |---|---|
-| **Made for money screens** | Amount entry, PIN, slide to pay, payment status, receipts, balances. Not decoration. |
-| **Every state, not just the happy one** | Ready, working, done, pending, failed and wrong PIN each have their own motion and copy. |
+| **Made for money screens** | Amount entry, slide to pay, UPI approval, payment status, receipts, balances. Not decoration. |
+| **Every state, not just the happy one** | Ready, working, done, pending, failed and cancelled each have their own motion and copy. |
 | **Whole flows, not just parts** | Send money ships as one component built from the others. Checkout and split bill are next. |
 | **India-first defaults** | ₹, lakh and crore grouping (2,48,250) and UPI wording out of the box. Pass `$` and `en-US` for anywhere else. |
-| **Sound, if you want it** | A coin that settles and rings when money lands, a note per keypad digit, soft notes for a wrong PIN. Generated in code, off by default. |
+| **Sound, if you want it** | A coin that settles and rings when money lands, a note per keypad digit, soft notes when something goes wrong. Generated in code, off by default. |
 | **You own the code** | One file per component, copied into your project by the CLI. Only `react`, `motion` and `lucide-react`. |
 | **Agent-ready** | `llms.txt`, a Copy prompt button on every component, and a shadcn-compatible registry so coding agents can install by name. |
 
@@ -26,17 +43,19 @@ Most animated component libraries are built for landing pages: marquees, glowing
 
 ## Send money, end to end
 
-`<SendMoneyFlow />` chains amount, review and slide to pay, UPI PIN, a live status pill and a receipt. Every step slides in the direction you're going, Back works until the money leaves, and a failed payment gets its own calm receipt.
+`<SendMoneyFlow />` chains amount, review and slide to pay, a handoff to the secure UPI PIN screen, a live status pill and a receipt. Every step slides in the direction you're going, Back works until the money leaves, and a failed payment gets its own calm receipt.
 
-![Send money flow: amount, review, PIN, receipt](docs/screenshots/send-money-flow.png)
+![Send money flow: amount, review, UPI approval, receipt](docs/screenshots/send-money-flow.png)
 
 ```tsx
 <SendMoneyFlow
   recipient={{ name: "Priya Sharma", handle: "priya@okhdfc" }}
   balance={48250}
   fromAccount="HDFC ••4417"
-  verifyPin={(pin) => api.verifyPin(pin)}
-  onPay={(amount) => api.sendUpi({ to: "priya@okhdfc", amount })}
+  // Opens the secure UPI PIN screen through your PSP SDK or a UPI intent
+  authorize={(amount) => upi.requestApproval({ to: "priya@okhdfc", amount })}
+  // Confirms the result with your backend and returns the reference
+  onPay={(amount) => api.confirmPayment()}
 />
 ```
 
@@ -48,13 +67,13 @@ Most animated component libraries are built for landing pages: marquees, glowing
 
 | Group | Component | What it does |
 |---|---|---|
-| **Flows** | `send-money-flow` | Amount → review + slide to pay → UPI PIN → paying status → receipt. |
+| **Flows** | `send-money-flow` | Amount → review + slide to pay → UPI approval handoff → paying status → receipt. |
 | **Money** | `amount-input` | Big amount with its own keypad, en-IN grouping as you type, quick-amount chips, a limit that shakes and explains. |
 | | `balance-reveal` | Balance behind dots; the eye reveals digits one by one and hides them again after a few seconds. |
 | | `payment-receipt` | Self-drawing status mark, a small burst for success only, details with a copyable reference. Paid, pending, failed. |
 | | `number-ticker` | Numbers roll digit by digit like an odometer. |
 | | `scrub-chart` | Drag across a price chart; the value rolls to the point under your finger. |
-| **Confirm** | `otp-input` | OTP or masked PIN boxes. Paste and SMS autofill work, wrong shakes and clears, right goes green box by box. |
+| **Confirm** | `otp-input` | Sign-in code or app passcode boxes. Paste and SMS autofill work, wrong shakes and clears, right goes green box by box. Not for UPI PINs or card OTPs. |
 | | `swipe-button` | Slide to confirm, springs back if you let go early. Enter or Space for keyboard users. |
 | | `action-button` | One button for ready → working → done or error. |
 | | `status-pill` | Dark pill that follows a task through its states, reshaping to fit each. |
@@ -89,8 +108,8 @@ Most animated component libraries are built for landing pages: marquees, glowing
 |---|---|---|
 | `paid` | Money arrived or left | A coin spins down on a counter and rings. The signature, success only. |
 | `tick` | Keypad digit | Glassy; each digit has its own note, so typing ₹2,500 plays a tiny phrase. |
-| `pin` | PIN or OTP digit | One fixed note for every digit, so the sound never gives a PIN away. |
-| `wrong` | Wrong PIN, over the limit | Two soft falling notes. Never a buzzer. |
+| `pin` | Passcode digit | One fixed note for every digit, so the sound never gives a passcode away. |
+| `wrong` | Wrong code, over the limit, cancelled | Two soft falling notes. Never a buzzer. |
 | `detent` | Scrubbing the chart | A dial click; higher prices click higher. |
 | `ratchet` / `latch` | Sliding to pay | Clicks that climb as the handle travels, then a small lock. |
 | `pending` / `failed` / `success` | Bank states | A held calm note, a muffled thud, two quick rising notes. |
@@ -169,6 +188,7 @@ import { MotionConfig } from "motion/react";
   --hop-line: rgba(0, 0, 0, 0.06);
   --hop-accent: #2480ed;  /* focus rings, highlights */
   --hop-accent-text: #1a6fd6; /* accent for text and links */
+  --hop-success-text: #0b7a4c; /* green for text */
   --hop-success: #12a66a;
   --hop-danger: #e5484d;
 }

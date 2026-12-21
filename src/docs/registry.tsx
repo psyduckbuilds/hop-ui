@@ -83,44 +83,49 @@ export interface ComponentDoc {
 export const COMPONENTS: ComponentDoc[] = [
   {
     id: "send-money-flow",
+    group: "Flows",
     sounds: [
-      { event: "Every step below, from its parts", sound: "tick", arg: 5 },
+      { event: "Digits, chips and slide to pay, from its parts", sound: "tick", arg: 5 },
       { event: "Slide reaches the end", sound: "latch" },
-      { event: "Wrong PIN", sound: "wrong" },
+      { event: "Approval cancelled", sound: "wrong" },
       { event: "Money sent", sound: "paid" },
       { event: "Payment failed", sound: "failed" },
     ],
-    group: "Flows",
     name: "Send money",
-    summary: "The whole send flow in one component: amount, review, slide to pay, PIN, progress, receipt.",
+    summary: "The whole send flow in one component: amount, review, slide to pay, UPI approval, progress, receipt.",
     file: "send-money-flow.tsx",
     source: flowSrc,
     Preview: FlowPreview,
-    caption: "Try it end to end. Any PIN works except 0000. Send exactly ₹13 to see a failed payment.",
+    caption: "Try it end to end. The demo approves on its own after 2 seconds. Send ₹7 to see a cancelled approval, ₹13 to see a failed payment.",
     usage: `import { SendMoneyFlow } from "@/components/ui/send-money-flow";
 
 <SendMoneyFlow
   recipient={{ name: "Priya Sharma", handle: "priya@okhdfc" }}
   balance={48250}
   fromAccount="HDFC ••4417"
-  verifyPin={(pin) => api.verifyPin(pin)}
-  onPay={(amount) => api.sendUpi({ to: "priya@okhdfc", amount })}
+  // Opens the secure UPI PIN screen through your PSP SDK or a UPI intent.
+  // The PIN never touches your app or Hop.
+  authorize={(amount) => upi.requestApproval({ to: "priya@okhdfc", amount })}
+  // Confirms the result with your backend and returns the reference.
+  onPay={(amount) => api.confirmPayment()}
 />`,
     props: [
       { name: "recipient", type: "{ name, handle, color? }", description: "Who gets the money." },
       { name: "balance", type: "number", description: "Most they can send. Going over is caught on the first step." },
-      { name: "fromAccount", type: "string", description: "Paying account, e.g. HDFC ••4417." },
-      { name: "verifyPin", type: "(pin) => Promise<boolean>", description: "Resolve false for a wrong PIN." },
-      { name: "onPay", type: "(amount) => Promise<{ reference }>", description: "Moves the money. Reject to show the failed receipt." },
+      { name: "fromAccount", type: "string", description: "Paying account, masked, e.g. HDFC ••4417." },
+      { name: "authorize", type: "(amount) => Promise<boolean>", description: "Opens the UPI PIN screen (PSP SDK or UPI intent). Resolve true when approved, false if they back out." },
+      { name: "onPay", type: "(amount) => Promise<{ reference }>", description: "Confirms the payment went through. Reject to show the failed receipt." },
+      { name: "reopenAfter", type: "number", default: "12", description: "Seconds before offering to open the PIN screen again." },
       { name: "onDone", type: "() => void", default: "—", description: "Called from the receipt's Done button." },
-      { name: "pinLength", type: "number", default: "4", description: "PIN boxes. UPI uses 4 or 6." },
       { name: "quickAmounts", type: "number[]", default: "[100, 500, 1000]", description: "Chips on the amount step." },
       { name: "currency / locale", type: "string", default: '"₹" / "en-IN"', description: "Use $ and en-US for US apps." },
     ],
     notes: [
-      "Installs Amount input, Swipe button, OTP input, Status pill and Payment receipt with it.",
-      "Back is available until the money leaves; after that the flow only moves forward.",
+      "Hop is only the interface. It doesn't move money: your payment gateway or UPI PSP does, through authorize and onPay.",
+      "UPI PINs are entered only on NPCI's secure common-library screen, opened by your PSP SDK or the person's UPI app. Never collect a UPI PIN in your own UI, with this or any other component.",
+      "While waiting, Back cancels; a late answer from an abandoned attempt is ignored.",
       "The paying step waits at least 2.4 seconds so people can read where their money is, even if your API is faster.",
+      "Installs Amount input, Swipe button, Status pill and Payment receipt with it.",
     ],
   },
   {
@@ -244,14 +249,14 @@ const [amount, setAmount] = useState("");
     id: "otp-input",
     sounds: [
       { event: "Digit typed", sound: "tick", arg: 4 },
-      { event: "PIN digit typed (mask), one fixed note", sound: "pin" },
+      { event: "Passcode digit typed (mask), one fixed note", sound: "pin" },
       { event: "Digit deleted", sound: "tock" },
       { event: "Code right", sound: "success" },
       { event: "Code wrong", sound: "wrong" },
     ],
     group: "Confirm",
     name: "OTP input",
-    summary: "Code or PIN boxes that fill as you type, accept a pasted code, shake when wrong and go green when right.",
+    summary: "Sign-in code or app passcode boxes that fill as you type, accept a pasted code, shake when wrong and go green when right.",
     file: "otp-input.tsx",
     source: otpSrc,
     Preview: OtpPreview,
@@ -264,12 +269,12 @@ const [amount, setAmount] = useState("");
   onResend={() => api.sendOtp()}
 />
 
-// As a UPI PIN
-<OtpInput length={4} mask label="UPI PIN" resendAfter={0} onComplete={checkPin} />`,
+// As your app's own lock passcode
+<OtpInput length={4} mask label="App passcode" resendAfter={0} onComplete={checkPasscode} />`,
     props: [
       { name: "onComplete", type: "(code) => Promise<boolean | void>", description: "Runs when every box is full. Resolve false if wrong." },
       { name: "length", type: "number", default: "6", description: "Number of boxes." },
-      { name: "mask", type: "boolean", default: "false", description: "Dots instead of digits, for PINs." },
+      { name: "mask", type: "boolean", default: "false", description: "Dots instead of digits, for your app's passcode." },
       { name: "label", type: "string", default: '"One-time code"', description: "Accessible name." },
       { name: "errorMessage", type: "string", default: "—", description: "Shown when the code is wrong." },
       { name: "resendAfter", type: "number", default: "30", description: "Seconds before resend. 0 hides it." },
@@ -277,6 +282,7 @@ const [amount, setAmount] = useState("");
       { name: "autoFocus", type: "boolean", default: "false", description: "Focus without scrolling the page." },
     ],
     notes: [
+      "For sign-in codes and your app's own passcode only. Never collect a UPI PIN, ATM PIN or card OTP here: UPI PINs are entered on NPCI's secure screen (through your PSP SDK or UPI app) and card OTPs on the bank's 3-D Secure page.",
       'One real input under the boxes, with autocomplete="one-time-code", so iOS and Android offer the code from SMS.',
       "A wrong code clears itself after the shake and focus stays put, ready for the next try.",
     ],

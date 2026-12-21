@@ -120,7 +120,7 @@ export function WalletPreview() {
         {log.map((l) => (
           <li key={l.id} className="flex justify-between gap-3 py-1">
             <span className="text-[var(--hop-ink)]/75">{l.label}</span>
-            <span className={`font-semibold tabular-nums ${l.delta > 0 ? "text-[var(--hop-success)]" : ""}`}>
+            <span className={`font-semibold tabular-nums ${l.delta > 0 ? "text-[var(--hop-success-text,#0b7a4c)]" : ""}`}>
               {l.delta > 0 ? "+" : "−"}
               {inr(Math.abs(l.delta))}
             </span>
@@ -602,7 +602,8 @@ export function FlowPreview() {
         recipient={{ name: "Priya Sharma", handle: "priya@okhdfc", color: "#6a46f5" }}
         balance={48250}
         fromAccount="HDFC ••4417"
-        verifyPin={(pin) => fakeWork(700).then(() => pin !== "0000")}
+        // In a real app: open your PSP SDK's UPI PIN screen or a UPI intent here.
+        authorize={(amount) => fakeWork(2200).then(() => amount !== 7)}
         onPay={(amount) =>
           fakeWork(600).then(() => {
             if (amount === 13) throw new Error("declined");

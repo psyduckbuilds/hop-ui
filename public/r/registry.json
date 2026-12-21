@@ -7,7 +7,7 @@
       "name": "send-money-flow",
       "type": "registry:ui",
       "title": "Send money flow",
-      "description": "The whole send flow in one component: amount, review, slide to pay, PIN, progress and receipt.",
+      "description": "The whole send flow in one component: amount, review, slide to pay, UPI approval handoff, progress and receipt.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -27,12 +27,12 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
         "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/amount-input.json",
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/otp-input.json",
         "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/payment-receipt.json",
         "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/status-pill.json",
         "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/swipe-button.json"
@@ -62,7 +62,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -93,7 +94,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       }
     },
@@ -121,7 +123,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -152,7 +155,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -183,7 +187,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -214,7 +219,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -244,7 +250,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -275,7 +282,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -305,7 +313,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -337,7 +346,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -368,7 +378,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -399,7 +410,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -430,7 +442,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -461,7 +474,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -492,7 +506,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -504,7 +519,7 @@
       "name": "otp-input",
       "type": "registry:ui",
       "title": "OTP input",
-      "description": "Code or PIN boxes that fill as you type, accept a pasted code, shake when wrong and go green when right.",
+      "description": "Sign-in code or app passcode boxes that fill as you type, accept a pasted code, shake when wrong and go green when right.",
       "dependencies": [
         "motion",
         "lucide-react"
@@ -524,7 +539,8 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       },
       "registryDependencies": [
@@ -535,7 +551,7 @@
       "name": "hop-sound",
       "type": "registry:ui",
       "title": "Hop Sound",
-      "description": "Small sounds for money moments, synthesised with Web Audio: keypad notes, a coin that settles and rings on payment, soft wrong-PIN notes, scrub detents. No audio files; off until people turn it on.",
+      "description": "Small sounds for money moments, synthesised with Web Audio: keypad notes, a coin that settles and rings on payment, soft notes when something goes wrong, scrub detents. No audio files; off until people turn it on.",
       "dependencies": [],
       "files": [
         {
@@ -552,10 +568,11 @@
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
           "hop-line": "rgba(0, 0, 0, 0.06)",
-          "hop-accent-text": "#1a6fd6"
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
         }
       }
     }
   ],
-  "description": "Animated React components for the moments money moves: amount entry, PIN, slide to pay, payment status, receipts."
+  "description": "Animated React components for the moments money moves: amount entry, slide to pay, UPI approval, payment status, receipts. UI only; works with your payment gateway."
 }

@@ -25,7 +25,8 @@
       "hop-success": "#12a66a",
       "hop-danger": "#e5484d",
       "hop-line": "rgba(0, 0, 0, 0.06)",
-      "hop-accent-text": "#1a6fd6"
+      "hop-accent-text": "#1a6fd6",
+      "hop-success-text": "#0b7a4c"
     }
   },
   "type": "registry:ui"

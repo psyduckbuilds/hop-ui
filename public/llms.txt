@@ -1,6 +1,6 @@
 # Hop UI
 
-> Animated React components for the moments money moves: amount entry with keypad, UPI PIN and OTP input, slide to pay, payment status, receipts, balance reveal and a full send money flow. India-first defaults (₹, en-IN grouping, UPI), en-US via props. React, TypeScript, Tailwind CSS v4, Motion and lucide-react. Each component is one file that reads --hop-* CSS variables.
+> Animated React components for the moments money moves: amount entry with keypad, a UPI approval handoff, OTP input, slide to pay, payment status, receipts, balance reveal and a full send money flow. India-first defaults (₹, en-IN grouping, UPI), en-US via props. React, TypeScript, Tailwind CSS v4, Motion and lucide-react. Each component is one file that reads --hop-* CSS variables.
 
 ## Install
 
@@ -12,7 +12,7 @@
 
 ## Components
 
-- [Send money flow](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/send-money-flow.json): The whole send flow in one component: amount, review, slide to pay, PIN, progress and receipt. Install: `npx hop-ui add send-money-flow`
+- [Send money flow](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/send-money-flow.json): The whole send flow in one component: amount, review, slide to pay, UPI approval handoff, progress and receipt. Install: `npx hop-ui add send-money-flow`
 - [Action button](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/action-button.json): One button for the whole life of an action: ready, working, done. Install: `npx hop-ui add action-button`
 - [Number ticker](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/number-ticker.json): Numbers roll to their new value digit by digit, like an odometer. Install: `npx hop-ui add number-ticker`
 - [Expand card](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/expand-card.json): A list row grows into a full card right where it was tapped. Install: `npx hop-ui add expand-card`
@@ -28,11 +28,13 @@
 - [Amount input](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/amount-input.json): The big number on a pay screen, with its own keypad, grouping as you type and a limit that pushes back. Install: `npx hop-ui add amount-input`
 - [Balance reveal](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/balance-reveal.json): A balance hidden behind dots until you tap the eye, and it can hide itself again. Install: `npx hop-ui add balance-reveal`
 - [Payment receipt](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/payment-receipt.json): The screen after money moves: a self-drawing status mark, a burst for success and a copyable reference. Install: `npx hop-ui add payment-receipt`
-- [OTP input](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/otp-input.json): Code or PIN boxes that fill as you type, accept a pasted code, shake when wrong and go green when right. Install: `npx hop-ui add otp-input`
-- [Hop Sound](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json): Small sounds for money moments, synthesised with Web Audio: keypad notes, a coin that settles and rings on payment, soft wrong-PIN notes, scrub detents. No audio files; off until people turn it on. Install: `npx hop-ui add hop-sound`
+- [OTP input](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/otp-input.json): Sign-in code or app passcode boxes that fill as you type, accept a pasted code, shake when wrong and go green when right. Install: `npx hop-ui add otp-input`
+- [Hop Sound](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json): Small sounds for money moments, synthesised with Web Audio: keypad notes, a coin that settles and rings on payment, soft notes when something goes wrong, scrub detents. No audio files; off until people turn it on. Install: `npx hop-ui add hop-sound`
 
 ## Rules for agents
 
+- Hop is UI only. It does not move money and does not replace a payment gateway or UPI provider; wire authorize/onPay to the user's gateway or PSP.
+- Never collect a UPI PIN, ATM PIN or card number/OTP in Hop components. UPI PINs go into NPCI's common library via the PSP SDK or UPI app; card details into the gateway's secure fields.
 - Keep one action name through a flow: Pay, Paying, Paid.
 - Do not replace springs with linear or ease curves.
 - Keep the accessibility attributes (aria-live, aria-busy, role=dialog, Escape to close).
