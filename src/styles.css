@@ -18,6 +18,36 @@
   --hop-success-text: #0b7a4c; /* green for text, readable on white */
   --hop-success: #12a66a;
   --hop-danger: #e5484d;
+  --hop-surface: #ffffff; /* cards, sheets, inputs */
+  --hop-on-ink: #ffffff; /* text and icons on ink-filled buttons */
+  --hop-warn-bg: #fff4e5;
+  --hop-warn-text: #8a4b00;
+  --hop-dim: rgba(17, 17, 17, 0.18);
+  --hop-dots: rgba(0, 0, 0, 0.07);
+  color-scheme: light;
+}
+
+/* Dark theme: add the "dark" class to <html> (same convention as shadcn and next-themes). */
+.dark {
+  --hop-page: #0d0d0f;
+  --hop-mist: #18181b;
+  --hop-paper: #1c1c1f;
+  --hop-surface: #1c1c1f;
+  --hop-ink: #f4f4f5;
+  --hop-body: #d4d4d8;
+  --hop-muted: #a1a1aa;
+  --hop-line: rgba(255, 255, 255, 0.09);
+  --hop-accent: #3b8cf0;
+  --hop-accent-text: #79b0f7;
+  --hop-success: #1fb978;
+  --hop-success-text: #4fd99b;
+  --hop-danger: #f0595e;
+  --hop-on-ink: #111111;
+  --hop-warn-bg: #3a2a10;
+  --hop-warn-text: #f5c26b;
+  --hop-dim: rgba(255, 255, 255, 0.22);
+  --hop-dots: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
 }
 
 @theme {
@@ -88,7 +118,7 @@ pre {
   content: "";
   display: block;
   position: sticky;
-  block-size: 0.75rem;
+  block-size: 1.5rem;
   z-index: 1;
   pointer-events: none;
   opacity: 0;
@@ -97,13 +127,14 @@ pre {
 }
 .scroll-shadow-y::before {
   inset-block-start: 0;
-  margin-block-end: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.12), transparent);
+  margin-block-end: -1.5rem;
+  /* Fade into the page colour, not a grey shadow. */
+  background: linear-gradient(to bottom, var(--hop-fade, var(--hop-page)), transparent);
 }
 .scroll-shadow-y::after {
   inset-block-end: 0;
-  margin-block-start: -0.75rem;
-  background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.12), transparent);
+  margin-block-start: -1.5rem;
+  background: linear-gradient(to top, var(--hop-fade, var(--hop-page)), transparent);
 }
 @supports (animation-timeline: scroll()) {
   .scroll-shadow-y::before,
@@ -158,4 +189,21 @@ body { overflow-wrap: break-word; }
 /* The phone header is sticky, so keep focused elements clear of it. */
 @media (width < 48rem) {
   html { scroll-padding-top: 5.5rem; }
+}
+
+/* Keep a block in the light palette inside dark mode (used for the hero illustration). */
+.dark .hop-light {
+  --hop-page: #fdfdfc; --hop-mist: #f5f5f5; --hop-paper: #ffffff; --hop-surface: #ffffff;
+  --hop-ink: #111111; --hop-body: #333333; --hop-muted: #6b6b6b; --hop-line: rgba(0, 0, 0, 0.06);
+  --hop-accent: #2480ed; --hop-accent-text: #1a6fd6; --hop-success: #12a66a; --hop-success-text: #0b7a4c;
+  --hop-danger: #e5484d; --hop-on-ink: #ffffff; --hop-dim: rgba(17, 17, 17, 0.18);
+  color-scheme: light;
+  color: var(--hop-ink);
+}
+
+/* ---------- Preview stage ---------- */
+.stage-grid {
+  background-image: radial-gradient(var(--hop-dots, rgb(0 0 0 / 0.07)) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: center;
 }

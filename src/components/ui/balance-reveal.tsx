@@ -130,7 +130,7 @@ export function BalanceReveal({
           aria-pressed={!hidden}
           aria-label={hidden ? "Show balance" : "Hide balance"}
           whileTap={{ scale: 0.88 }}
-          className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--hop-mist)] text-[var(--hop-ink)] outline-none hover:bg-black/[0.07] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--hop-mist)] text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-ink)]/[0.07] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
         >
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span

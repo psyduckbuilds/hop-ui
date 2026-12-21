@@ -110,21 +110,26 @@ function detectCss(cwd, flagCss) {
 
 // ---------- actions ----------
 
-function addTokens(cssPath, vars) {
+function addTokens(cssPath, vars, dark = {}) {
   if (!cssPath) {
     log(`${blue("!")} No global CSS found. Add these to it yourself, or pass --css path/to/globals.css:`);
     log(dim(tokenBlock(vars)));
     return;
   }
-  const css = readFileSync(cssPath, "utf8");
+  let css = readFileSync(cssPath, "utf8");
   const missing = Object.entries(vars).filter(([k]) => !css.includes(`--${k}:`));
-  if (!missing.length) return log(`${dim("·")} Colour tokens already in ${rel(cssPath)}`);
-  writeFileSync(cssPath, `${css.replace(/\s*$/, "\n")}\n${tokenBlock(Object.fromEntries(missing))}`);
-  log(`${green("✓")} Added ${missing.length} colour tokens to ${rel(cssPath)}`);
+  const needDark = Object.keys(dark).length && !css.includes(DARK_MARK);
+  if (!missing.length && !needDark) return log(`${dim("·")} Colour tokens already in ${rel(cssPath)}`);
+  if (missing.length) css = `${css.replace(/\s*$/, "\n")}\n${tokenBlock(Object.fromEntries(missing))}`;
+  if (needDark) css = `${css.replace(/\s*$/, "\n")}\n${tokenBlock(dark, ".dark", DARK_MARK)}`;
+  writeFileSync(cssPath, css);
+  log(`${green("✓")} Added ${missing.length} colour tokens${needDark ? " and dark mode values (.dark)" : ""} to ${rel(cssPath)}`);
 }
 
-const tokenBlock = (vars) =>
-  `/* Hop UI colour tokens */\n:root {\n${Object.entries(vars)
+const DARK_MARK = "/* Hop UI dark tokens */";
+
+const tokenBlock = (vars, selector = ":root", mark = "/* Hop UI colour tokens */") =>
+  `${mark}\n${selector} {\n${Object.entries(vars)
     .map(([k, v]) => `  --${k}: ${v};`)
     .join("\n")}\n}\n`;
 
@@ -181,9 +186,11 @@ async function add(names, flags) {
 
   const deps = new Set();
   const vars = {};
+  const dark = {};
   for (const item of items) {
     for (const d of item.dependencies ?? []) deps.add(d);
     Object.assign(vars, item.cssVars?.light ?? {});
+    Object.assign(dark, item.cssVars?.dark ?? {});
     for (const f of item.files ?? []) {
       const target = join(dir, basename(f.path));
       if (existsSync(target) && !flags.overwrite) {
@@ -196,7 +203,7 @@ async function add(names, flags) {
   }
 
   install(cwd, deps, flags["no-install"]);
-  addTokens(detectCss(cwd, flags.css), vars);
+  addTokens(detectCss(cwd, flags.css), vars, dark);
   log(`\n${bold("Done.")} Import from ${dim(`"@/components/ui/${items[items.length - 1].name}"`)} and wrap your app in ${dim('<MotionConfig reducedMotion="user">')}.`);
 }
 
@@ -206,7 +213,7 @@ async function init(flags) {
   const index = await load(registry, "registry.json");
   const first = index?.items?.[0];
   install(cwd, new Set(first?.dependencies ?? ["motion", "lucide-react"]), flags["no-install"]);
-  addTokens(detectCss(cwd, flags.css), first?.cssVars?.light ?? {});
+  addTokens(detectCss(cwd, flags.css), first?.cssVars?.light ?? {}, first?.cssVars?.dark ?? {});
   log(`\n${bold("Ready.")} Add components with ${dim("npx hop-ui add <name>")}.`);
 }
 

@@ -62,8 +62,8 @@ export function ActionButton({
   }[status];
 
   const tone = {
-    idle: "bg-[var(--hop-ink)] text-white",
-    loading: "bg-[var(--hop-ink)] text-white/80",
+    idle: "bg-[var(--hop-ink)] text-[var(--hop-on-ink)]",
+    loading: "bg-[var(--hop-ink)] text-[var(--hop-on-ink)]/80",
     success: "bg-[var(--hop-success)] text-white",
     error: "bg-[var(--hop-danger)] text-white",
   }[status];

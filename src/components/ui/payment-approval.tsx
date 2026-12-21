@@ -137,7 +137,7 @@ export function PaymentApproval({
     <motion.div
       layout
       transition={spring}
-      className={`@container overflow-hidden rounded-2xl bg-white ring-1 ring-[var(--hop-line)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_8px_24px_-12px_rgba(17,17,17,0.12)] ${className}`}
+      className={`@container overflow-hidden rounded-2xl bg-[var(--hop-surface)] ring-1 ring-[var(--hop-line)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_8px_24px_-12px_rgba(17,17,17,0.12)] ${className}`}
       style={{ borderRadius: 16 }}
     >
       <AnimatePresence mode="popLayout" initial={false}>
@@ -235,7 +235,7 @@ export function PaymentApproval({
                 {limitNote && (
                   <p
                     className={`mt-3 rounded-lg px-2.5 py-1.5 text-[12px] ${
-                      limitTone === "over" ? "bg-[#fff4e5] text-[#8a4b00]" : "bg-[var(--hop-mist)] text-[var(--hop-body)]"
+                      limitTone === "over" ? "bg-[var(--hop-warn-bg,#fff4e5)] text-[var(--hop-warn-text,#8a4b00)]" : "bg-[var(--hop-mist)] text-[var(--hop-body)]"
                     }`}
                   >
                     {limitNote}
@@ -261,7 +261,7 @@ export function PaymentApproval({
                   onClick={approve}
                   whileTap={{ scale: 0.96 }}
                   aria-busy={state === "paying"}
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--hop-ink)] px-4 text-[13px] font-medium whitespace-nowrap text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--hop-ink)] px-4 text-[13px] font-medium whitespace-nowrap text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
                 >
                   {state === "paying" ? (
                     <>
@@ -269,7 +269,7 @@ export function PaymentApproval({
                     </>
                   ) : (
                     <>
-                      Pay {money} <kbd className="hidden rounded bg-white/15 px-1 text-[11px] font-normal text-white/75 @[22rem]:inline">{mod}↵</kbd>
+                      Pay {money} <kbd className="hidden rounded bg-[var(--hop-on-ink)]/15 px-1 text-[11px] font-normal text-[var(--hop-on-ink)]/75 @[22rem]:inline">{mod}↵</kbd>
                     </>
                   )}
                 </motion.button>

@@ -97,7 +97,7 @@ export function WaitlistInput({
           <motion.form key="form" onSubmit={submit} noValidate exit={{ opacity: 0, scale: 0.96, filter: "blur(4px)" }} transition={spring}>
             <div
               ref={scope}
-              className="flex h-12 items-center gap-1 rounded-full bg-white p-1 pl-4 ring-1 ring-black/10 transition-shadow focus-within:ring-2 focus-within:ring-[var(--hop-accent)]"
+              className="flex h-12 items-center gap-1 rounded-full bg-[var(--hop-surface)] p-1 pl-4 ring-1 ring-[var(--hop-ink)]/10 transition-shadow focus-within:ring-2 focus-within:ring-[var(--hop-accent)]"
             >
               <label htmlFor={`${hintId}-email`} className="sr-only">
                 Email
@@ -115,7 +115,7 @@ export function WaitlistInput({
                 placeholder={placeholder}
                 aria-invalid={!!hint}
                 aria-describedby={hint ? hintId : undefined}
-                className="min-w-0 flex-1 bg-transparent text-[15px] text-[var(--hop-ink)] outline-none placeholder:text-black/35"
+                className="min-w-0 flex-1 bg-transparent text-[15px] text-[var(--hop-ink)] outline-none placeholder:text-[var(--hop-ink)]/35"
               />
               <motion.button
                 type="submit"
@@ -123,7 +123,7 @@ export function WaitlistInput({
                 whileTap={{ scale: 0.96 }}
                 transition={spring}
                 aria-busy={status === "loading"}
-                className="flex h-10 items-center justify-center rounded-full bg-[var(--hop-ink)] px-4 text-sm font-semibold whitespace-nowrap text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+                className="flex h-10 items-center justify-center rounded-full bg-[var(--hop-ink)] px-4 text-sm font-semibold whitespace-nowrap text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
                 style={{ borderRadius: 999 }}
               >
                 {status === "loading" ? <Loader2 className="size-4 animate-spin" aria-label="Joining" /> : buttonLabel}

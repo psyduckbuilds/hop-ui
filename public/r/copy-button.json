@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "src/components/ui/copy-button.tsx",
-      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { Check, Copy } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\nexport interface CopyButtonProps {\n  /** The text to put on the clipboard. */\n  value: string;\n  /** Accessible label, e.g. \"Copy install command\". */\n  label?: string;\n  className?: string;\n}\n\n/** Copies text and morphs its icon into a check, then back. */\nexport function CopyButton({ value, label = \"Copy\", className = \"\" }: CopyButtonProps) {\n  const [copied, setCopied] = useState(false);\n  const play = useHopSound();\n\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(value);\n    } catch {\n      // Clipboard can be blocked in some embeds; fall back to a hidden textarea.\n      const t = document.createElement(\"textarea\");\n      t.value = value;\n      document.body.appendChild(t);\n      t.select();\n      document.execCommand(\"copy\");\n      t.remove();\n    }\n    setCopied(true);\n    play(\"snap\");\n    window.setTimeout(() => setCopied(false), 1500);\n  }\n\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={copy}\n      whileTap={{ scale: 0.9 }}\n      aria-label={copied ? \"Copied\" : label}\n      className={`relative grid size-9 place-items-center rounded-xl text-current outline-none hover:bg-black/5 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${className}`}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={copied ? \"check\" : \"copy\"}\n          initial={{ scale: 0.4, opacity: 0, rotate: copied ? -45 : 45 }}\n          animate={{ scale: 1, opacity: 1, rotate: 0 }}\n          exit={{ scale: 0.4, opacity: 0 }}\n          transition={{ type: \"spring\", bounce: 0.4, duration: 0.35 }}\n          className={copied ? \"text-[var(--hop-success)]\" : \"\"}\n        >\n          {copied ? <Check className=\"size-4\" strokeWidth={3} /> : <Copy className=\"size-4\" />}\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n",
+      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { Check, Copy } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\nexport interface CopyButtonProps {\n  /** The text to put on the clipboard. */\n  value: string;\n  /** Accessible label, e.g. \"Copy install command\". */\n  label?: string;\n  className?: string;\n}\n\n/** Copies text and morphs its icon into a check, then back. */\nexport function CopyButton({ value, label = \"Copy\", className = \"\" }: CopyButtonProps) {\n  const [copied, setCopied] = useState(false);\n  const play = useHopSound();\n\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(value);\n    } catch {\n      // Clipboard can be blocked in some embeds; fall back to a hidden textarea.\n      const t = document.createElement(\"textarea\");\n      t.value = value;\n      document.body.appendChild(t);\n      t.select();\n      document.execCommand(\"copy\");\n      t.remove();\n    }\n    setCopied(true);\n    play(\"snap\");\n    window.setTimeout(() => setCopied(false), 1500);\n  }\n\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={copy}\n      whileTap={{ scale: 0.9 }}\n      aria-label={copied ? \"Copied\" : label}\n      className={`relative grid size-9 place-items-center rounded-xl text-current outline-none hover:bg-[var(--hop-ink)]/5 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${className}`}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={copied ? \"check\" : \"copy\"}\n          initial={{ scale: 0.4, opacity: 0, rotate: copied ? -45 : 45 }}\n          animate={{ scale: 1, opacity: 1, rotate: 0 }}\n          exit={{ scale: 0.4, opacity: 0 }}\n          transition={{ type: \"spring\", bounce: 0.4, duration: 0.35 }}\n          className={copied ? \"text-[var(--hop-success)]\" : \"\"}\n        >\n          {copied ? <Check className=\"size-4\" strokeWidth={3} /> : <Copy className=\"size-4\" />}\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n",
       "type": "registry:ui"
     }
   ],
@@ -27,7 +27,30 @@
       "hop-danger": "#e5484d",
       "hop-line": "rgba(0, 0, 0, 0.06)",
       "hop-accent-text": "#1a6fd6",
-      "hop-success-text": "#0b7a4c"
+      "hop-success-text": "#0b7a4c",
+      "hop-surface": "#ffffff",
+      "hop-on-ink": "#ffffff",
+      "hop-warn-bg": "#fff4e5",
+      "hop-warn-text": "#8a4b00",
+      "hop-dim": "rgba(17, 17, 17, 0.18)"
+    },
+    "dark": {
+      "hop-page": "#0d0d0f",
+      "hop-mist": "#18181b",
+      "hop-surface": "#1c1c1f",
+      "hop-ink": "#f4f4f5",
+      "hop-body": "#d4d4d8",
+      "hop-muted": "#a1a1aa",
+      "hop-line": "rgba(255, 255, 255, 0.09)",
+      "hop-accent": "#3b8cf0",
+      "hop-accent-text": "#79b0f7",
+      "hop-success": "#1fb978",
+      "hop-success-text": "#4fd99b",
+      "hop-danger": "#f0595e",
+      "hop-on-ink": "#111111",
+      "hop-warn-bg": "#3a2a10",
+      "hop-warn-text": "#f5c26b",
+      "hop-dim": "rgba(255, 255, 255, 0.22)"
     }
   },
   "type": "registry:ui"

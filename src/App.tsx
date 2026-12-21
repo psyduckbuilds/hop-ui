@@ -5,7 +5,7 @@ import { Download, Play, RotateCcw, Upload, Volume2, VolumeX } from "lucide-reac
 import { createContext, useContext } from "react";
 import { canSave, saveFile, zip } from "./docs/save-file";
 import { useOverflowsX, useScrollHints } from "./docs/scroll-hints";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu, Monitor, Moon, Sun } from "lucide-react";
 
 /** The rendered sound files (sounds/*.mp3), inlined so the docs work offline. */
 const MP3 = import.meta.glob("../sounds/*.mp3", { query: "?inline", import: "default", eager: true }) as Record<string, string>;
@@ -127,7 +127,7 @@ export function App() {
           e.preventDefault();
           document.getElementById("page-title")?.focus();
         }}
-        className="skip-link fixed top-3 left-3 z-50 rounded-full bg-[var(--hop-ink)] px-4 py-2 text-[13px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+        className="skip-link fixed top-3 left-3 z-50 rounded-full bg-[var(--hop-ink)] px-4 py-2 text-[13px] font-medium text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
       >
         Skip to content
       </a>
@@ -221,7 +221,7 @@ function RailGroup({
         <Icon
           aria-hidden
           strokeWidth={2.25}
-          className={`size-[13px] shrink-0 transition-colors duration-300 ${active >= 0 ? "text-[var(--hop-accent)]" : "text-black/25"}`}
+          className={`size-[13px] shrink-0 transition-colors duration-300 ${active >= 0 ? "text-[var(--hop-accent)]" : "text-[var(--hop-ink)]/25"}`}
         />
         {title}
       </p>
@@ -229,7 +229,7 @@ function RailGroup({
         {/* Grey rail from the icon to the last link. */}
         <span
           aria-hidden
-          className="absolute top-0 w-px bg-black/[0.09]"
+          className="absolute top-0 w-px bg-[var(--hop-ink)]/[0.09]"
           style={{ left: RAIL_X, height: Math.max(0, lastMid - 5) }}
         />
         {pages.map((p, i) => {
@@ -299,11 +299,51 @@ function TopBar({ page }: { page: string }) {
           <span className="hidden lg:inline-flex">
             <CopyButton value={CLI} label="Copy CLI command" className="size-8" />
           </span>
+          <ThemeToggle />
           <SoundToggle />
         </span>
       </div>
       <DocsMenu page={page} />
     </header>
+  );
+}
+
+type ThemeChoice = "system" | "light" | "dark";
+const THEME_KEY = "hop-theme";
+const THEME_NEXT: Record<ThemeChoice, ThemeChoice> = { system: "light", light: "dark", dark: "system" };
+
+/** Light, dark or follow the system. The choice is applied before paint by a script in index.html. */
+function ThemeToggle() {
+  const [choice, setChoice] = useState<ThemeChoice>(() => {
+    try {
+      return (localStorage.getItem(THEME_KEY) as ThemeChoice) || "system";
+    } catch {
+      return "system";
+    }
+  });
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const apply = () => document.documentElement.classList.toggle("dark", choice === "dark" || (choice === "system" && mq.matches));
+    apply();
+    try {
+      localStorage.setItem(THEME_KEY, choice);
+    } catch {}
+    if (choice !== "system") return;
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, [choice]);
+  const Icon = choice === "light" ? Sun : choice === "dark" ? Moon : Monitor;
+  const name = { system: "System", light: "Light", dark: "Dark" }[choice];
+  return (
+    <button
+      type="button"
+      onClick={() => setChoice(THEME_NEXT[choice])}
+      aria-label={`Theme: ${name}. Switch to ${{ system: "Light", light: "Dark", dark: "System" }[choice]}`}
+      title={`Theme: ${name}`}
+      className="grid size-8 place-items-center rounded-full text-[var(--hop-muted)] outline-none hover:bg-[var(--hop-mist)] hover:text-[var(--hop-ink)] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50"
+    >
+      <Icon className="size-4" aria-hidden />
+    </button>
   );
 }
 
@@ -316,7 +356,7 @@ function DocsMenu({ page }: { page: string }) {
       id="docs-menu"
       ref={ref}
       {...({ popover: "auto" } as Record<string, string>)}
-      className="docs-menu scroll-shadow-y scrollbar-hide fixed inset-x-3 top-[calc(max(1rem,env(safe-area-inset-top))+3.25rem)] m-0 max-h-[calc(100dvh-5.5rem)] w-auto rounded-2xl bg-white p-5 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.25)] ring-1 ring-black/5 backdrop:bg-black/10 md:hidden"
+      className="docs-menu [--hop-fade:var(--hop-surface)] scroll-shadow-y scrollbar-hide fixed inset-x-3 top-[calc(max(1rem,env(safe-area-inset-top))+3.25rem)] m-0 max-h-[calc(100dvh-5.5rem)] w-auto rounded-2xl bg-[var(--hop-surface)] p-5 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.25)] ring-1 ring-[var(--hop-ink)]/5 backdrop:bg-[var(--hop-ink)]/10 md:hidden"
     >
       <nav aria-label="Docs pages" className="flex flex-col gap-6 text-[14px]">
         {groups.map((g) => (
@@ -330,7 +370,7 @@ function DocsMenu({ page }: { page: string }) {
 function PageHead({ title, summary }: { title: string; summary: string }) {
   return (
     <header className="mb-8">
-      <h1 id="page-title" tabIndex={-1} className="text-[20px] leading-[28px] font-medium tracking-[-0.4px] text-black/85 outline-none">
+      <h1 id="page-title" tabIndex={-1} className="text-[20px] leading-[28px] font-medium tracking-[-0.4px] text-[var(--hop-ink)]/85 outline-none">
         {title}
       </h1>
       <p className="mt-0.5 text-[14px] text-[var(--hop-muted)]">{summary}</p>
@@ -342,7 +382,7 @@ function PageHead({ title, summary }: { title: string; summary: string }) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section id={slug(title)} className="mb-10 scroll-mt-24">
-      <h2 className="mb-3 flex items-center gap-3 text-[13px] leading-5 font-[550] text-black/[0.78] after:h-px after:flex-1 after:bg-[var(--hop-line)]">
+      <h2 className="mb-3 flex items-center gap-3 text-[13px] leading-5 font-[550] text-[var(--hop-ink)]/[0.78] after:h-px after:flex-1 after:bg-[var(--hop-line)]">
         {title}
       </h2>
       {children}
@@ -350,10 +390,21 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** The demo area: the whole card on a quiet dot grid, with Replay to start the demo over. */
 function Stage({ children, caption }: { children: ReactNode; caption?: string }) {
+  const [run, setRun] = useState(0);
   return (
     <figure>
-      <div className="relative overflow-hidden rounded-[10px] bg-[var(--hop-mist)] px-5 pt-8 ring-1 ring-[var(--hop-line)] sm:px-10 sm:pt-10">{children}</div>
+      <div className="stage-grid relative rounded-xl bg-[var(--hop-mist)] px-4 py-10 ring-1 ring-[var(--hop-line)] sm:px-10 sm:py-12">
+        <button
+          type="button"
+          onClick={() => setRun((r) => r + 1)}
+          className="absolute top-2.5 right-2.5 z-10 inline-flex h-7 items-center gap-1 rounded-full bg-[var(--hop-surface)] px-2.5 text-[12px] text-[var(--hop-muted)] ring-1 ring-[var(--hop-line)] outline-none hover:text-[var(--hop-ink)] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50"
+        >
+          <RotateCcw className="size-3" aria-hidden /> Replay
+        </button>
+        <div key={run}>{children}</div>
+      </div>
       {caption && <figcaption className="mt-2 text-[12px] leading-[18px] text-[var(--hop-muted)]">{caption}</figcaption>}
     </figure>
   );
@@ -366,12 +417,12 @@ function Code({ code, label }: { code: string; label: string }) {
   useScrollHints(ref, "x");
   useOverflowsX(ref, setOverflows);
   return (
-    <div className="relative rounded-lg bg-black/[0.025] ring-1 ring-[var(--hop-line)]">
+    <div className="relative rounded-lg bg-[var(--hop-ink)]/[0.025] ring-1 ring-[var(--hop-line)]">
       <pre
         ref={ref}
         // A block that scrolls sideways must be reachable by keyboard to scroll it.
         {...(overflows ? { tabIndex: 0, role: "region", "aria-label": label.replace(/^Copy /, "") } : {})}
-        className={`p-4 pr-14 text-[12.5px] leading-[20px] text-black/75 outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 rounded-lg ${
+        className={`p-4 pr-14 text-[12.5px] leading-[20px] text-[var(--hop-ink)]/75 outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 rounded-lg ${
           oneLine ? "whitespace-pre-wrap [overflow-wrap:anywhere]" : "scroll-fade-x scrollbar-hide"
         }`}
       >
@@ -394,7 +445,10 @@ function Overview() {
         to failed, so your app feels trustworthy exactly when people are nervous. Each one is a file you own.
       </p>
       <figure className="mb-12">
-        <WalletHero />
+        {/* The hero is an illustration with its own light look, so it keeps the light palette in dark mode. */}
+        <div className="hop-light rounded-[14px]">
+          <WalletHero />
+        </div>
         <figcaption className="mt-2 text-[12px] leading-[18px] text-[var(--hop-muted)]">
           A send-money flow built from Hop's ideas: a button that shows its progress, a balance that rolls and a
           payment that lands where you'd look for it. Sample data.
@@ -403,7 +457,7 @@ function Overview() {
       <div
         role="note"
         aria-label="What Hop is and isn't"
-        className="mb-12 rounded-lg bg-white p-4 text-[13px] leading-5 ring-1 ring-[var(--hop-line)]"
+        className="mb-12 rounded-lg bg-[var(--hop-surface)] p-4 text-[13px] leading-5 ring-1 ring-[var(--hop-line)]"
       >
         <p className="font-medium text-[var(--hop-ink)]">Hop is the interface, not the payment.</p>
         <p className="mt-1 text-[var(--hop-body)]">
@@ -428,7 +482,7 @@ function Overview() {
         </ul>
         <a
           href="#send-money-flow"
-          className="mt-5 inline-flex h-10 items-center rounded-full bg-[var(--hop-ink)] px-4 text-[13px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+          className="mt-5 inline-flex h-10 items-center rounded-full bg-[var(--hop-ink)] px-4 text-[13px] font-medium text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
         >
           Try the send money flow
         </a>
@@ -440,7 +494,7 @@ function Overview() {
         </p>
         <a
           href="#request-flows"
-          className="mt-4 inline-flex h-10 items-center rounded-full bg-white px-4 text-[13px] font-medium text-[var(--hop-ink)] ring-1 ring-[var(--hop-line)] outline-none hover:ring-black/15 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+          className="mt-4 inline-flex h-10 items-center rounded-full bg-[var(--hop-surface)] px-4 text-[13px] font-medium text-[var(--hop-ink)] ring-1 ring-[var(--hop-line)] outline-none hover:ring-[var(--hop-ink)]/15 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
         >
           Request a flow
         </a>
@@ -463,7 +517,7 @@ function Overview() {
             <li key={c.id}>
               <a
                 href={`#${c.id}`}
-                className="block h-full rounded-lg bg-white p-3.5 ring-1 ring-[var(--hop-line)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50"
+                className="block h-full rounded-lg bg-[var(--hop-surface)] p-3.5 ring-1 ring-[var(--hop-line)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50"
               >
                 <span className="font-medium text-[var(--hop-ink)]">{c.name}</span>
                 <span className="mt-0.5 block text-[13px] leading-5 text-[var(--hop-muted)]">{c.summary}</span>
@@ -573,7 +627,7 @@ function SoundToggle() {
       aria-label={enabled ? "Turn sound off" : "Turn sound on"}
       whileTap={{ scale: 0.92 }}
       className={`flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium outline-none transition-colors focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${
-        enabled ? "bg-[var(--hop-ink)] text-white" : "bg-[var(--hop-mist)] text-[var(--hop-ink)] hover:bg-black/[0.07]"
+        enabled ? "bg-[var(--hop-ink)] text-[var(--hop-on-ink)]" : "bg-[var(--hop-mist)] text-[var(--hop-ink)] hover:bg-[var(--hop-ink)]/[0.07]"
       }`}
     >
       {enabled ? <Volume2 className="size-3.5" /> : <VolumeX className="size-3.5" />}
@@ -610,7 +664,7 @@ function PlayButton({ name, arg, label }: { name: SoundName; arg?: number; label
       onClick={() => preview(name, arg)}
       whileTap={{ scale: 0.9 }}
       aria-label={label ?? `Play ${name}`}
-      className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--hop-mist)] text-[var(--hop-ink)] outline-none hover:bg-black/[0.07] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+      className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--hop-mist)] text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-ink)]/[0.07] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
     >
       <Play className="size-3.5 translate-x-px fill-current" />
     </motion.button>
@@ -653,7 +707,7 @@ function SoundRow({ name, meaning, character, first }: { name: SoundName; meanin
                 <a
                   key={c.id}
                   href={`#${c.id}`}
-                  className="rounded-md bg-[var(--hop-mist)] px-1.5 py-0.5 text-[12px] text-[var(--hop-body)] outline-none hover:bg-black/[0.07] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50"
+                  className="rounded-md bg-[var(--hop-mist)] px-1.5 py-0.5 text-[12px] text-[var(--hop-body)] outline-none hover:bg-[var(--hop-ink)]/[0.07] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50"
                 >
                   {c.name}
                 </a>
@@ -706,7 +760,7 @@ function DownloadAll() {
         await saveFile("hop-sounds.zip", await zip(files));
         setBusy(false);
       }}
-      className="mb-3 flex h-9 items-center gap-1.5 rounded-full bg-[var(--hop-ink)] px-3.5 text-[13px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:opacity-60"
+      className="mb-3 flex h-9 items-center gap-1.5 rounded-full bg-[var(--hop-ink)] px-3.5 text-[13px] font-medium text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:opacity-60"
     >
       <Download className="size-3.5" /> {busy ? "Preparing" : "Download all 18 as MP3 (zip)"}
     </button>
@@ -725,7 +779,7 @@ function Sounds() {
       </p>
       <Section title="All sounds">
         <DownloadAll />
-        <ul className="overflow-hidden rounded-lg bg-white ring-1 ring-[var(--hop-line)]">
+        <ul className="overflow-hidden rounded-lg bg-[var(--hop-surface)] ring-1 ring-[var(--hop-line)]">
           {SOUNDS.map((s, i) => (
             <SoundRow key={s.name} name={s.name} meaning={s.meaning} character={s.character} first={i === 0} />
           ))}
@@ -849,7 +903,7 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
       {GUIDANCE[doc.id] && (
         <Section title="When to use">
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg bg-white p-4 ring-1 ring-[var(--hop-line)]">
+            <div className="rounded-lg bg-[var(--hop-surface)] p-4 ring-1 ring-[var(--hop-line)]">
               <p className="font-medium text-[var(--hop-ink)]">Use it for</p>
               <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 marker:text-[var(--hop-muted)]">
                 {GUIDANCE[doc.id].use.map((u) => (
@@ -857,7 +911,7 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg bg-white p-4 ring-1 ring-[var(--hop-line)]">
+            <div className="rounded-lg bg-[var(--hop-surface)] p-4 ring-1 ring-[var(--hop-line)]">
               <p className="font-medium text-[var(--hop-ink)]">Reach for something else</p>
               <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 marker:text-[var(--hop-muted)]">
                 {GUIDANCE[doc.id].avoid.map((u) => (
@@ -883,7 +937,7 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
       </Section>
       {doc.sounds && doc.sounds.length > 0 && (
         <Section title="Sounds">
-          <ul className="overflow-hidden rounded-lg bg-white ring-1 ring-[var(--hop-line)]">
+          <ul className="overflow-hidden rounded-lg bg-[var(--hop-surface)] ring-1 ring-[var(--hop-line)]">
             {doc.sounds.map((u, i) => (
               <li key={u.event} className={`flex items-center gap-3 px-3.5 py-2.5 ${i ? "border-t border-[var(--hop-line)]" : ""}`}>
                 <PlayButton name={u.sound} arg={u.arg} label={`Play ${u.sound}: ${u.event}`} />
@@ -900,7 +954,7 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
       <Section title="Props">
         {/* A table when there's room; stacked cards in a narrow column. */}
         <div className="@container">
-          <div className="overflow-hidden rounded-lg bg-white ring-1 ring-[var(--hop-line)] @max-[30rem]:hidden">
+          <div className="overflow-hidden rounded-lg bg-[var(--hop-surface)] ring-1 ring-[var(--hop-line)] @max-[30rem]:hidden">
             <table className="w-full text-left text-[13px]">
               <caption className="sr-only">{doc.name} props</caption>
               <thead className="text-[12px] text-[var(--hop-muted)]">
@@ -918,7 +972,7 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
                       <p className="mt-0.5 text-[12px] leading-[18px] text-[var(--hop-muted)]">{p.description}</p>
                     </th>
                     <td className="px-4 py-3">
-                      <code className="text-[12px] [overflow-wrap:anywhere] text-black/75">{p.type}</code>
+                      <code className="text-[12px] [overflow-wrap:anywhere] text-[var(--hop-ink)]/75">{p.type}</code>
                     </td>
                     <td className="px-4 py-3">
                       <code className="text-[12px] text-[var(--hop-muted)]">{p.default ?? "required"}</code>
@@ -930,13 +984,13 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
           </div>
           <ul className="hidden flex-col gap-2 @max-[30rem]:flex" aria-label={`${doc.name} props`}>
             {doc.props.map((p) => (
-              <li key={p.name} className="rounded-lg bg-white px-4 py-3 text-[13px] ring-1 ring-[var(--hop-line)]">
+              <li key={p.name} className="rounded-lg bg-[var(--hop-surface)] px-4 py-3 text-[13px] ring-1 ring-[var(--hop-line)]">
                 <code className="font-medium text-[var(--hop-ink)]">{p.name}</code>
                 <p className="mt-0.5 text-[12px] leading-[18px] text-[var(--hop-muted)]">{p.description}</p>
                 <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12px]">
                   <dt className="text-[var(--hop-muted)]">Type</dt>
                   <dd>
-                    <code className="[overflow-wrap:anywhere] text-black/75">{p.type}</code>
+                    <code className="[overflow-wrap:anywhere] text-[var(--hop-ink)]/75">{p.type}</code>
                   </dd>
                   <dt className="text-[var(--hop-muted)]">Default</dt>
                   <dd>
@@ -956,7 +1010,7 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
         </ul>
       </Section>
       <Section title="Source">
-        <div className="flex items-center justify-between gap-3 rounded-lg bg-white p-2 pl-4 ring-1 ring-[var(--hop-line)]">
+        <div className="flex items-center justify-between gap-3 rounded-lg bg-[var(--hop-surface)] p-2 pl-4 ring-1 ring-[var(--hop-line)]">
           <div>
             <p className="font-medium text-[var(--hop-ink)]"><code>{doc.file}</code></p>
             <p className="text-[12px] text-[var(--hop-muted)]">
@@ -1028,7 +1082,7 @@ function PromptButton({ doc }: { doc: ComponentDoc }) {
   const [done, setDone] = useState(false);
   const menuId = `open-in-${doc.id}`;
   const btn =
-    "inline-flex h-8 items-center gap-1.5 rounded-md bg-white px-2.5 text-[13px] text-[var(--hop-body)] ring-1 ring-[var(--hop-line)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50";
+    "inline-flex h-8 items-center gap-1.5 rounded-md bg-[var(--hop-surface)] px-2.5 text-[13px] text-[var(--hop-body)] ring-1 ring-[var(--hop-line)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50";
   async function copy() {
     await copyText(promptFor(doc));
     setDone(true);
@@ -1060,7 +1114,7 @@ function PromptButton({ doc }: { doc: ComponentDoc }) {
       <div
         id={menuId}
         {...({ popover: "auto" } as Record<string, string>)}
-        className="fixed m-0 w-44 rounded-lg bg-white p-1 text-[13px] shadow-[0_8px_30px_-8px_rgba(17,17,17,0.25)] ring-1 ring-[var(--hop-line)] [inset:auto]"
+        className="fixed m-0 w-44 rounded-lg bg-[var(--hop-surface)] p-1 text-[13px] shadow-[0_8px_30px_-8px_rgba(17,17,17,0.25)] ring-1 ring-[var(--hop-line)] [inset:auto]"
       >
         <p className="px-2 pt-1 pb-1.5 text-[11px] text-[var(--hop-muted)]">Opens with the prompt filled in. It's also copied, in case a tool doesn't fill it.</p>
         {OPEN_IN.map((t) => (

@@ -72,7 +72,7 @@ export function SegmentedTabs<T extends string>({ tabs, value, onChange, label, 
               <motion.span
                 layoutId={pillId}
                 transition={spring}
-                className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.08)]"
+                className="absolute inset-0 rounded-full bg-[var(--hop-surface)] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.08)]"
                 style={{ borderRadius: 999 }}
               />
             )}

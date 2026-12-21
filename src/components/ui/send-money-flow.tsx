@@ -383,7 +383,7 @@ function Progress({ step }: { step: Step }) {
       {[0, 1, 2, 3].map((n) => (
         <motion.span
           key={n}
-          animate={{ width: n === i ? 18 : 6, backgroundColor: n <= i ? "var(--hop-ink)" : "rgba(0,0,0,0.12)" }}
+          animate={{ width: n === i ? 18 : 6, backgroundColor: n <= i ? "var(--hop-ink)" : "var(--hop-dim, rgba(0,0,0,0.12))" }}
           transition={spring}
           className="h-1.5 rounded-full"
         />
@@ -432,7 +432,7 @@ function PrimaryButton({
       onClick={onClick}
       disabled={disabled}
       whileTap={disabled ? undefined : { scale: 0.97 }}
-      className={`h-12 w-full rounded-full bg-[var(--hop-ink)] text-[15px] font-semibold text-white outline-none transition-opacity focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:bg-[var(--hop-mist)] disabled:text-[var(--hop-muted)] ${className}`}
+      className={`h-12 w-full rounded-full bg-[var(--hop-ink)] text-[15px] font-semibold text-[var(--hop-on-ink)] outline-none transition-opacity focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:bg-[var(--hop-mist)] disabled:text-[var(--hop-muted)] ${className}`}
     >
       {children}
     </motion.button>

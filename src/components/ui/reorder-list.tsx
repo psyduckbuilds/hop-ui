@@ -71,14 +71,14 @@ function Row<T>({ item, label, onMove, children }: { item: T; label: string; onM
       dragControls={controls}
       transition={spring}
       whileDrag={{ scale: 1.03, boxShadow: "0 12px 28px -12px rgba(0,0,0,0.28)", zIndex: 1 }}
-      className="relative flex items-center gap-2 rounded-2xl bg-white py-2 pr-3 pl-1 ring-1 ring-[var(--hop-line)]"
+      className="relative flex items-center gap-2 rounded-2xl bg-[var(--hop-surface)] py-2 pr-3 pl-1 ring-1 ring-[var(--hop-line)]"
     >
       <button
         type="button"
         aria-label={`${label}. Hold Alt and press up or down to move.`}
         onPointerDown={(e) => controls.start(e)}
         onKeyDown={onKeyDown}
-        className="grid h-9 w-7 shrink-0 cursor-grab touch-pan-x place-items-center rounded-lg text-black/30 outline-none hover:text-black/60 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 active:cursor-grabbing"
+        className="grid h-9 w-7 shrink-0 cursor-grab touch-pan-x place-items-center rounded-lg text-[var(--hop-ink)]/30 outline-none hover:text-[var(--hop-ink)]/60 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 active:cursor-grabbing"
       >
         <GripVertical className="size-4" />
       </button>

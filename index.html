@@ -6,6 +6,13 @@
     <title>Hop UI</title>
     <meta name="claude:search" content="Docs site for Hop UI, animated React components for payment, wallet and checkout screens: amount keypad, UPI approval handoff, OTP input, slide to pay, payment status, receipts, balance reveal and a full send money flow. Sidebar rail grouped by Flows, Money, Confirm, Feedback, Layout and Growth, with live previews, install commands and props." />
     <meta name="description" content="Animated React components for the moments money moves: amount entry, slide to pay, UPI approval, receipts. UI only; works with your payment gateway." />
+      <script>
+      // Apply the saved theme before first paint so dark mode doesn't flash white.
+      try {
+        var t = localStorage.getItem("hop-theme") || "system";
+        if (t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

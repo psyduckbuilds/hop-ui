@@ -61,7 +61,7 @@ export function StepTray({ open, onClose, steps, footer }: StepTrayProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={close}
-            className="absolute inset-0 rounded-[inherit] bg-[var(--hop-ink)]/25"
+            className="absolute inset-0 rounded-[inherit] bg-black/30"
           />
           <motion.div
             role="dialog"
@@ -71,7 +71,7 @@ export function StepTray({ open, onClose, steps, footer }: StepTrayProps) {
             animate={{ y: 0 }}
             exit={{ y: "110%" }}
             transition={spring}
-            className="relative w-full max-w-sm overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-24px_rgba(27,31,42,0.5)]"
+            className="relative w-full max-w-sm overflow-hidden rounded-[28px] bg-[var(--hop-surface)] shadow-[0_24px_60px_-24px_rgba(27,31,42,0.5)]"
           >
             <motion.div animate={{ height }} transition={spring} className="overflow-hidden">
               <div ref={inner} className="p-5">

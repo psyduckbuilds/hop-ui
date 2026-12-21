@@ -88,7 +88,7 @@ export function PricingToggle<T extends string = string>({
               <motion.span
                 layoutId={`${id}-thumb`}
                 transition={spring}
-                className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(17,17,17,0.08),0_2px_8px_-2px_rgba(17,17,17,0.12)]"
+                className="absolute inset-0 rounded-full bg-[var(--hop-surface)] shadow-[0_1px_2px_rgba(17,17,17,0.08),0_2px_8px_-2px_rgba(17,17,17,0.12)]"
               />
             )}
             <span className="relative">{o.label}</span>

@@ -74,7 +74,7 @@ export function QuickActions({ actions, primary, label = "Actions", className = 
       aria-label={label}
       onKeyDown={onKeyDown}
       onPointerLeave={() => setActive(null)}
-      className={`inline-flex max-w-full items-center gap-0.5 rounded-full bg-white p-1 ring-1 ring-[var(--hop-line)] shadow-[0_1px_2px_rgba(17,17,17,0.04)] ${className}`}
+      className={`inline-flex max-w-full items-center gap-0.5 rounded-full bg-[var(--hop-surface)] p-1 ring-1 ring-[var(--hop-line)] shadow-[0_1px_2px_rgba(17,17,17,0.04)] ${className}`}
     >
       {actions.map((a, i) => {
         const open = shown === a.id;
@@ -86,7 +86,6 @@ export function QuickActions({ actions, primary, label = "Actions", className = 
             ref={(el) => {
               refs.current[i] = el;
             }}
-            layout
             type="button"
             tabIndex={i === focusIndex ? 0 : -1}
             aria-label={open ? undefined : a.label}
@@ -99,9 +98,7 @@ export function QuickActions({ actions, primary, label = "Actions", className = 
             onBlur={() => setActive(null)}
             onClick={() => run(a)}
             whileTap={{ scale: 0.95 }}
-            transition={spring}
-            style={{ borderRadius: 999 }}
-            className={`relative flex h-9 shrink-0 items-center gap-1.5 px-2.5 text-[13px] font-medium outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${
+            className={`relative flex h-9 shrink-0 items-center rounded-full px-2.5 text-[13px] font-medium outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${
               danger ? "text-[var(--hop-danger)]" : "text-[var(--hop-ink)]"
             }`}
           >
@@ -126,20 +123,16 @@ export function QuickActions({ actions, primary, label = "Actions", className = 
                 </motion.span>
               </AnimatePresence>
             </span>
-            <AnimatePresence initial={false} mode="popLayout">
-              {open && (
-                <motion.span
-                  key={isDone ? "done" : "label"}
-                  initial={{ opacity: 0, filter: "blur(3px)" }}
-                  animate={{ opacity: 1, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, filter: "blur(3px)" }}
-                  transition={{ duration: 0.18 }}
-                  className="relative whitespace-nowrap"
-                >
-                  {isDone ? a.done ?? "Done" : a.label}
-                </motion.span>
-              )}
-            </AnimatePresence>
+            {/* Only the label's width animates, so text never stretches and neighbours glide. */}
+            <motion.span
+              initial={false}
+              animate={{ width: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+              transition={spring}
+              className="relative overflow-hidden whitespace-nowrap"
+              aria-hidden={!open}
+            >
+              <span className="block pl-1.5">{isDone ? a.done ?? "Done" : a.label}</span>
+            </motion.span>
           </motion.button>
         );
       })}

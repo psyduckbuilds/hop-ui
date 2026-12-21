@@ -97,7 +97,7 @@ export function PaymentPicker({ methods, value, onChange, headings = {}, label =
                     <motion.span
                       layoutId={`${id}-sel`}
                       transition={spring}
-                      className="absolute inset-0 rounded-xl bg-white ring-[1.5px] ring-[var(--hop-ink)] shadow-[0_1px_2px_rgba(17,17,17,0.06),0_6px_16px_-8px_rgba(17,17,17,0.18)]"
+                      className="absolute inset-0 rounded-xl bg-[var(--hop-surface)] ring-[1.5px] ring-[var(--hop-ink)] shadow-[0_1px_2px_rgba(17,17,17,0.06),0_6px_16px_-8px_rgba(17,17,17,0.18)]"
                     />
                   )}
                   <span className="relative flex items-center gap-3">
@@ -115,7 +115,7 @@ export function PaymentPicker({ methods, value, onChange, headings = {}, label =
                     </span>
                     <span
                       aria-hidden
-                      className={`grid size-[18px] shrink-0 place-items-center rounded-full ring-[1.5px] transition-colors ${on ? "ring-[var(--hop-ink)]" : "ring-black/20"}`}
+                      className={`grid size-[18px] shrink-0 place-items-center rounded-full ring-[1.5px] transition-colors ${on ? "ring-[var(--hop-ink)]" : "ring-[var(--hop-ink)]/20"}`}
                     >
                       <motion.span
                         className="size-2.5 rounded-full bg-[var(--hop-ink)]"

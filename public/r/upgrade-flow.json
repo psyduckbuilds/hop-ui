@@ -1,0 +1,61 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "upgrade-flow",
+  "title": "Plan upgrade flow",
+  "description": "Pick a plan with rolling prices, choose how to pay with the renewal spelled out, then a receipt.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://hop-ui.pages.dev/r/number-ticker.json",
+    "https://hop-ui.pages.dev/r/payment-picker.json",
+    "https://hop-ui.pages.dev/r/payment-receipt.json",
+    "https://hop-ui.pages.dev/r/pricing-toggle.json",
+    "https://hop-ui.pages.dev/r/swipe-button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/upgrade-flow.tsx",
+      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { ArrowLeft, Check } from \"lucide-react\";\nimport { useLayoutEffect, useRef, useState, type ReactNode } from \"react\";\nimport { NumberTicker } from \"./number-ticker\";\nimport { PaymentPicker, type PaymentMethod } from \"./payment-picker\";\nimport { PaymentReceipt } from \"./payment-receipt\";\nimport { PricingToggle } from \"./pricing-toggle\";\nimport { SwipeButton } from \"./swipe-button\";\n\nexport interface UpgradePlan {\n  id: string;\n  name: string;\n  /** Price per month when billed monthly. */\n  monthly: number;\n  /** Price per month when billed yearly. */\n  yearly: number;\n  features: string[];\n}\n\nexport interface UpgradeFlowProps {\n  plans: UpgradePlan[];\n  /** The plan they're on now; it can't be picked. */\n  currentPlan?: string;\n  methods: PaymentMethod[];\n  /** Savings badge on Yearly, e.g. \"Save 20%\". */\n  badge?: string;\n  /** Start the subscription through your gateway or UPI AutoPay. Resolve with a reference. */\n  subscribe: (planId: string, period: \"monthly\" | \"yearly\", methodId: string) => Promise<{ reference: string }>;\n  onDone?: () => void;\n  currency?: string;\n  locale?: string;\n  className?: string;\n}\n\ntype Step = \"choose\" | \"pay\" | \"done\";\nconst spring = { type: \"spring\", bounce: 0.15, duration: 0.5 } as const;\n\n/**\n * Moving to a paid plan in three calm steps: pick a plan and billing period\n * with prices that roll, choose how to pay with the renewal spelled out, then\n * a receipt that says what you now have.\n */\nexport function UpgradeFlow({ plans, currentPlan, methods, badge = \"Save 20%\", subscribe, onDone, currency = \"₹\", locale = \"en-IN\", className = \"\" }: UpgradeFlowProps) {\n  const [step, setStep] = useState<Step>(\"choose\");\n  const [dir, setDir] = useState(1);\n  const [period, setPeriod] = useState<\"monthly\" | \"yearly\">(\"yearly\");\n  const firstPaid = plans.find((p) => p.id !== currentPlan)?.id ?? plans[0]?.id;\n  const [planId, setPlanId] = useState(firstPaid);\n  const [method, setMethod] = useState(methods.find((m) => !m.disabled)?.id ?? \"\");\n  const [reference, setReference] = useState(\"\");\n  const plan = plans.find((p) => p.id === planId)!;\n  const perMonth = period === \"yearly\" ? plan.yearly : plan.monthly;\n  const charge = period === \"yearly\" ? plan.yearly * 12 : plan.monthly;\n  const fmt = (n: number) => `${currency}${n.toLocaleString(locale)}`;\n  const go = (s: Step, d: number) => {\n    setDir(d);\n    setStep(s);\n  };\n\n  let body: ReactNode;\n  if (step === \"choose\") {\n    body = (\n      <div>\n        <div className=\"flex justify-center\">\n          <PricingToggle value={period} onChange={setPeriod} badge={badge} />\n        </div>\n        <div role=\"radiogroup\" aria-label=\"Plan\" className=\"mt-4 flex flex-col gap-2\">\n          {plans.map((p) => {\n            const isCurrent = p.id === currentPlan;\n            const on = p.id === planId;\n            return (\n              <button\n                key={p.id}\n                type=\"button\"\n                role=\"radio\"\n                aria-checked={on}\n                disabled={isCurrent}\n                onClick={() => setPlanId(p.id)}\n                className={`rounded-xl p-3.5 text-left outline-none transition-shadow focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${\n                  on ? \"ring-[1.5px] ring-[var(--hop-ink)]\" : \"ring-1 ring-[var(--hop-line)]\"\n                } ${isCurrent ? \"opacity-60\" : \"\"}`}\n              >\n                <span className=\"flex items-baseline justify-between gap-3\">\n                  <span className=\"text-[14px] font-medium text-[var(--hop-ink)]\">\n                    {p.name} {isCurrent && <span className=\"text-[12px] font-normal text-[var(--hop-muted)]\">Current plan</span>}\n                  </span>\n                  <span className=\"flex items-baseline gap-1\">\n                    <NumberTicker value={period === \"yearly\" ? p.yearly : p.monthly} prefix={currency} locale={locale} className=\"text-[18px] font-semibold text-[var(--hop-ink)]\" />\n                    <span className=\"text-[12px] text-[var(--hop-muted)]\">/mo</span>\n                  </span>\n                </span>\n                <span className=\"mt-2 flex flex-col gap-1\">\n                  {p.features.map((f) => (\n                    <span key={f} className=\"flex items-center gap-2 text-[12px] text-[var(--hop-body)]\">\n                      <Check className=\"size-3.5 text-[var(--hop-success-text,#0b7a4c)]\" aria-hidden /> {f}\n                    </span>\n                  ))}\n                </span>\n              </button>\n            );\n          })}\n        </div>\n        <motion.button\n          type=\"button\"\n          whileTap={{ scale: 0.97 }}\n          onClick={() => go(\"pay\", 1)}\n          className=\"mt-5 h-12 w-full rounded-full bg-[var(--hop-ink)] text-[14px] font-medium text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40\"\n        >\n          Continue with {plan.name}\n        </motion.button>\n      </div>\n    );\n  } else if (step === \"pay\") {\n    body = (\n      <div>\n        <div className=\"rounded-xl bg-[var(--hop-mist)] p-3.5\">\n          <p className=\"flex items-baseline justify-between gap-3 text-[14px] font-medium text-[var(--hop-ink)]\">\n            {plan.name}, {period}\n            <span className=\"tabular-nums\">{fmt(charge)}</span>\n          </p>\n          <p className=\"mt-1 text-[12px] text-[var(--hop-muted)]\">\n            {period === \"yearly\" ? `${fmt(perMonth)} a month, billed once a year. ` : \"Billed every month. \"}\n            Renews automatically; cancel any time.\n          </p>\n        </div>\n        <div className=\"mt-5\">\n          <PaymentPicker methods={methods} value={method} onChange={setMethod} label=\"Pay with\" />\n        </div>\n        <SwipeButton\n          className=\"mt-5\"\n          label={`Slide to pay ${fmt(charge)}`}\n          loadingLabel=\"Setting up\"\n          successLabel=\"Subscribed\"\n          resetAfter={0}\n          onConfirm={async () => {\n            const r = await subscribe(plan.id, period, method);\n            setReference(r.reference);\n            window.setTimeout(() => go(\"done\", 1), 500);\n          }}\n        />\n      </div>\n    );\n  } else {\n    body = (\n      <PaymentReceipt\n        status=\"success\"\n        amount={charge}\n        currency={currency}\n        locale={locale}\n        title={`You're on ${plan.name}`}\n        subtitle={period === \"yearly\" ? \"Renews in a year\" : \"Renews next month\"}\n        rows={[{ label: \"Reference\", value: reference, copy: reference }]}\n        actions={\n          <button\n            type=\"button\"\n            onClick={onDone}\n            className=\"h-11 w-full rounded-full bg-[var(--hop-ink)] text-[14px] font-medium text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40\"\n          >\n            Start using {plan.name}\n          </button>\n        }\n      />\n    );\n  }\n\n  return (\n    <div className={className}>\n      <div className=\"mb-4 flex h-8 items-center gap-2\">\n        {step === \"pay\" && (\n          <button\n            type=\"button\"\n            onClick={() => go(\"choose\", -1)}\n            aria-label=\"Back to plans\"\n            className=\"grid size-8 place-items-center rounded-full text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40\"\n          >\n            <ArrowLeft className=\"size-4\" aria-hidden />\n          </button>\n        )}\n        <p className=\"flex-1 truncate text-[14px] font-medium text-[var(--hop-ink)]\">{step === \"choose\" ? \"Choose a plan\" : step === \"pay\" ? \"Pay\" : \"Upgraded\"}</p>\n      </div>\n      <AutoHeight>\n        <AnimatePresence mode=\"popLayout\" initial={false} custom={dir}>\n          <motion.div\n            key={step}\n            custom={dir}\n            initial={{ opacity: 0, x: 24 * dir, filter: \"blur(4px)\" }}\n            animate={{ opacity: 1, x: 0, filter: \"blur(0px)\" }}\n            exit={{ opacity: 0, x: -24 * dir, filter: \"blur(4px)\" }}\n            transition={spring}\n          >\n            {body}\n          </motion.div>\n        </AnimatePresence>\n      </AutoHeight>\n    </div>\n  );\n}\n\n/** Animates its height to fit whatever step is inside. */\nfunction AutoHeight({ children }: { children: ReactNode }) {\n  const ref = useRef<HTMLDivElement>(null);\n  const [h, setH] = useState<number | \"auto\">(\"auto\");\n  useLayoutEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    const ro = new ResizeObserver(() => setH(el.offsetHeight));\n    ro.observe(el);\n    return () => ro.disconnect();\n  }, []);\n  return (\n    <motion.div animate={{ height: h }} transition={spring} className=\"overflow-clip [overflow-clip-margin:8px]\">\n      <div ref={ref}>{children}</div>\n    </motion.div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hop-mist": "#f5f5f5",
+      "hop-ink": "#111111",
+      "hop-muted": "#6b6b6b",
+      "hop-accent": "#2480ed",
+      "hop-success": "#12a66a",
+      "hop-danger": "#e5484d",
+      "hop-line": "rgba(0, 0, 0, 0.06)",
+      "hop-accent-text": "#1a6fd6",
+      "hop-success-text": "#0b7a4c",
+      "hop-surface": "#ffffff",
+      "hop-on-ink": "#ffffff",
+      "hop-warn-bg": "#fff4e5",
+      "hop-warn-text": "#8a4b00",
+      "hop-dim": "rgba(17, 17, 17, 0.18)"
+    },
+    "dark": {
+      "hop-page": "#0d0d0f",
+      "hop-mist": "#18181b",
+      "hop-surface": "#1c1c1f",
+      "hop-ink": "#f4f4f5",
+      "hop-body": "#d4d4d8",
+      "hop-muted": "#a1a1aa",
+      "hop-line": "rgba(255, 255, 255, 0.09)",
+      "hop-accent": "#3b8cf0",
+      "hop-accent-text": "#79b0f7",
+      "hop-success": "#1fb978",
+      "hop-success-text": "#4fd99b",
+      "hop-danger": "#f0595e",
+      "hop-on-ink": "#111111",
+      "hop-warn-bg": "#3a2a10",
+      "hop-warn-text": "#f5c26b",
+      "hop-dim": "rgba(255, 255, 255, 0.22)"
+    }
+  },
+  "type": "registry:block"
+}

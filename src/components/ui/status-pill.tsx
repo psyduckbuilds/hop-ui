@@ -20,15 +20,15 @@ export interface StatusPillProps {
 const spring = { type: "spring", bounce: 0.25, duration: 0.5 } as const;
 
 const toneIcon: Record<StatusTone, ReactNode> = {
-  neutral: <span className="size-2 rounded-full bg-white/60" />,
+  neutral: <span className="size-2 rounded-full bg-[var(--hop-on-ink)]/60" />,
   working: <Loader2 className="size-4 animate-spin" />,
   success: <Check className="size-4" strokeWidth={3} />,
   danger: <AlertTriangle className="size-4" strokeWidth={2.5} />,
 };
 
 const toneDot: Record<StatusTone, string> = {
-  neutral: "bg-white/10 text-white",
-  working: "bg-white/10 text-white",
+  neutral: "bg-[var(--hop-on-ink)]/10 text-[var(--hop-on-ink)]",
+  working: "bg-[var(--hop-on-ink)]/10 text-[var(--hop-on-ink)]",
   success: "bg-[var(--hop-success)] text-white",
   danger: "bg-[var(--hop-danger)] text-white",
 };
@@ -53,7 +53,7 @@ export function StatusPill({ label, detail, tone = "neutral", icon, className = 
       transition={spring}
       role="status"
       aria-live="polite"
-      className={`inline-flex items-center overflow-hidden bg-[var(--hop-ink)] py-2 pr-4 pl-2 text-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)] ${className}`}
+      className={`inline-flex items-center overflow-hidden bg-[var(--hop-ink)] py-2 pr-4 pl-2 text-[var(--hop-on-ink)] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)] ${className}`}
       style={{ borderRadius: 999 }}
     >
       <AnimatePresence mode="popLayout" initial={false}>
@@ -77,7 +77,7 @@ export function StatusPill({ label, detail, tone = "neutral", icon, className = 
           </motion.span>
           <span className="flex flex-col leading-tight whitespace-nowrap">
             <span className="text-[14px] font-semibold">{label}</span>
-            {detail && <span className="text-[12px] text-white/60">{detail}</span>}
+            {detail && <span className="text-[12px] text-[var(--hop-on-ink)]/60">{detail}</span>}
           </span>
         </motion.div>
       </AnimatePresence>

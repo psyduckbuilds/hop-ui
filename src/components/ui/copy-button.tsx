@@ -39,7 +39,7 @@ export function CopyButton({ value, label = "Copy", className = "" }: CopyButton
       onClick={copy}
       whileTap={{ scale: 0.9 }}
       aria-label={copied ? "Copied" : label}
-      className={`relative grid size-9 place-items-center rounded-xl text-current outline-none hover:bg-black/5 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${className}`}
+      className={`relative grid size-9 place-items-center rounded-xl text-current outline-none hover:bg-[var(--hop-ink)]/5 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${className}`}
     >
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span

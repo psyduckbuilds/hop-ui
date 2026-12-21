@@ -39,7 +39,7 @@ export function ExpandCardList({ items }: { items: ExpandItem[] }) {
     <div className="relative w-full">
       <ul className="flex flex-col gap-2">
         {items.map((item) => (
-          <motion.li key={item.id} layoutId={`${scope}-card-${item.id}`} transition={spring} className="rounded-2xl bg-white" style={{ borderRadius: 16 }}>
+          <motion.li key={item.id} layoutId={`${scope}-card-${item.id}`} transition={spring} className="rounded-2xl bg-[var(--hop-surface)]" style={{ borderRadius: 16 }}>
             <button
               type="button"
               onClick={() => {
@@ -82,7 +82,7 @@ export function ExpandCardList({ items }: { items: ExpandItem[] }) {
               role="dialog"
               aria-modal="true"
               aria-label={open.title}
-              className="absolute inset-x-0 top-0 z-20 overflow-hidden bg-white p-5 shadow-[0_20px_50px_-20px_rgba(27,31,42,0.4)]"
+              className="absolute inset-x-0 top-0 z-20 overflow-hidden bg-[var(--hop-surface)] p-5 shadow-[0_20px_50px_-20px_rgba(27,31,42,0.4)]"
               style={{ borderRadius: 24 }}
             >
               <div className="flex items-start gap-4">

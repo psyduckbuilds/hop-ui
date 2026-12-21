@@ -21,7 +21,30 @@
       "hop-danger": "#e5484d",
       "hop-line": "rgba(0, 0, 0, 0.06)",
       "hop-accent-text": "#1a6fd6",
-      "hop-success-text": "#0b7a4c"
+      "hop-success-text": "#0b7a4c",
+      "hop-surface": "#ffffff",
+      "hop-on-ink": "#ffffff",
+      "hop-warn-bg": "#fff4e5",
+      "hop-warn-text": "#8a4b00",
+      "hop-dim": "rgba(17, 17, 17, 0.18)"
+    },
+    "dark": {
+      "hop-page": "#0d0d0f",
+      "hop-mist": "#18181b",
+      "hop-surface": "#1c1c1f",
+      "hop-ink": "#f4f4f5",
+      "hop-body": "#d4d4d8",
+      "hop-muted": "#a1a1aa",
+      "hop-line": "rgba(255, 255, 255, 0.09)",
+      "hop-accent": "#3b8cf0",
+      "hop-accent-text": "#79b0f7",
+      "hop-success": "#1fb978",
+      "hop-success-text": "#4fd99b",
+      "hop-danger": "#f0595e",
+      "hop-on-ink": "#111111",
+      "hop-warn-bg": "#3a2a10",
+      "hop-warn-text": "#f5c26b",
+      "hop-dim": "rgba(255, 255, 255, 0.22)"
     }
   },
   "type": "registry:ui"

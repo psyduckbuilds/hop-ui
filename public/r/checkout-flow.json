@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkout-flow",
+  "title": "Checkout flow",
+  "description": "Order and payment method on one screen, slide to pay, approval status, then a receipt.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://hop-ui.pages.dev/r/payment-picker.json",
+    "https://hop-ui.pages.dev/r/payment-receipt.json",
+    "https://hop-ui.pages.dev/r/status-pill.json",
+    "https://hop-ui.pages.dev/r/swipe-button.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/checkout-flow.tsx",
+      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { ArrowLeft } from \"lucide-react\";\nimport { useLayoutEffect, useRef, useState, type ReactNode } from \"react\";\nimport { PaymentPicker, type PaymentMethod } from \"./payment-picker\";\nimport { PaymentReceipt } from \"./payment-receipt\";\nimport { StatusPill } from \"./status-pill\";\nimport { SwipeButton } from \"./swipe-button\";\n\nexport interface CheckoutLine {\n  label: string;\n  amount: number;\n}\n\nexport interface CheckoutFlowProps {\n  /** Who is being paid, e.g. \"Swiggy Instamart\". */\n  merchant: string;\n  /** Order lines; the total is their sum. */\n  lines: CheckoutLine[];\n  methods: PaymentMethod[];\n  defaultMethod?: string;\n  /**\n   * Take the payment through your gateway or UPI: open the app or secure page,\n   * then resolve with a reference once your backend confirms. Reject if it fails.\n   * Hop never sees card details or UPI PINs.\n   */\n  pay: (methodId: string, total: number) => Promise<{ reference: string }>;\n  onDone?: () => void;\n  currency?: string;\n  locale?: string;\n  className?: string;\n}\n\ntype Step = \"review\" | \"paying\" | \"done\" | \"failed\";\nconst spring = { type: \"spring\", bounce: 0.15, duration: 0.5 } as const;\n\n/**\n * A checkout built from Hop parts: the order and how to pay on one screen,\n * slide to pay, a status pill while the payment app or bank approves, then a\n * receipt. A failure gets its own calm receipt and a way back.\n */\nexport function CheckoutFlow({ merchant, lines, methods, defaultMethod, pay, onDone, currency = \"₹\", locale = \"en-IN\", className = \"\" }: CheckoutFlowProps) {\n  const [step, setStep] = useState<Step>(\"review\");\n  const [method, setMethod] = useState(defaultMethod ?? methods.find((m) => !m.disabled)?.id ?? \"\");\n  const [phase, setPhase] = useState(0);\n  const [reference, setReference] = useState(\"\");\n  const total = lines.reduce((s, l) => s + l.amount, 0);\n  const fmt = (n: number) => `${currency}${n.toLocaleString(locale)}`;\n  const chosen = methods.find((m) => m.id === method);\n  const via = chosen?.kind === \"card\" ? \"card\" : chosen?.title ?? \"UPI\";\n\n  async function start() {\n    setStep(\"paying\");\n    setPhase(0);\n    const t1 = window.setTimeout(() => setPhase(1), 900);\n    const t2 = window.setTimeout(() => setPhase(2), 2000);\n    try {\n      const [res] = await Promise.all([pay(method, total), new Promise((r) => setTimeout(r, 2600))]);\n      setReference(res.reference);\n      setStep(\"done\");\n    } catch {\n      setStep(\"failed\");\n    } finally {\n      window.clearTimeout(t1);\n      window.clearTimeout(t2);\n    }\n  }\n\n  const phases = [`Opening ${via}`, \"Waiting for your approval\", \"Confirming with the bank\"];\n\n  let body: ReactNode;\n  if (step === \"review\") {\n    body = (\n      <div>\n        <dl className=\"flex flex-col gap-1.5 text-[13px]\">\n          {lines.map((l) => (\n            <div key={l.label} className=\"flex justify-between gap-3\">\n              <dt className=\"text-[var(--hop-body)]\">{l.label}</dt>\n              <dd className=\"tabular-nums text-[var(--hop-ink)]\">{fmt(l.amount)}</dd>\n            </div>\n          ))}\n          <div className=\"mt-1 flex justify-between gap-3 border-t border-[var(--hop-line)] pt-2.5 text-[15px] font-semibold text-[var(--hop-ink)]\">\n            <dt>Total</dt>\n            <dd className=\"tabular-nums\">{fmt(total)}</dd>\n          </div>\n        </dl>\n        <div className=\"mt-5\">\n          <PaymentPicker methods={methods} value={method} onChange={setMethod} label=\"Pay with\" />\n        </div>\n        <SwipeButton\n          key={method}\n          className=\"mt-5\"\n          label={`Slide to pay ${fmt(total)}`}\n          loadingLabel=\"Starting\"\n          successLabel=\"Starting\"\n          resetAfter={0}\n          onConfirm={() => new Promise((r) => setTimeout(r, 350)).then(start)}\n        />\n      </div>\n    );\n  } else if (step === \"paying\") {\n    body = (\n      <div className=\"flex flex-col items-center py-10 text-center\" aria-live=\"polite\">\n        <StatusPill label={phases[phase]} detail={`${fmt(total)} to ${merchant}`} tone=\"working\" />\n        <p className=\"mt-5 max-w-[17rem] text-[13px] text-[var(--hop-muted)]\">\n          {chosen?.kind === \"upi\" ? \"Approve the payment in your UPI app with your PIN. Hop never sees it.\" : \"Finish on your bank's secure page if it asks.\"}\n        </p>\n      </div>\n    );\n  } else {\n    const ok = step === \"done\";\n    body = (\n      <PaymentReceipt\n        status={ok ? \"success\" : \"failed\"}\n        amount={total}\n        currency={currency}\n        locale={locale}\n        title={ok ? `Paid to ${merchant}` : \"Payment didn't go through\"}\n        subtitle={ok ? `With ${via}` : \"No money left your account.\"}\n        rows={ok ? [{ label: \"Reference\", value: reference, copy: reference }] : undefined}\n        actions={\n          <button\n            type=\"button\"\n            onClick={() => (ok ? onDone?.() : setStep(\"review\"))}\n            className=\"h-11 w-full rounded-full bg-[var(--hop-ink)] text-[14px] font-medium text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40\"\n          >\n            {ok ? \"Done\" : \"Try again\"}\n          </button>\n        }\n      />\n    );\n  }\n\n  return (\n    <div className={className}>\n      <div className=\"mb-4 flex h-8 items-center gap-2\">\n        <p className=\"flex-1 truncate text-[14px] font-medium text-[var(--hop-ink)]\">{step === \"review\" ? `Pay ${merchant}` : step === \"paying\" ? \"Paying\" : \"Checkout\"}</p>\n        {step === \"failed\" && (\n          <button\n            type=\"button\"\n            onClick={() => setStep(\"review\")}\n            className=\"inline-flex h-8 items-center gap-1 rounded-full px-2 text-[13px] text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40\"\n          >\n            <ArrowLeft className=\"size-4\" aria-hidden /> Back\n          </button>\n        )}\n      </div>\n      <AutoHeight>\n        <AnimatePresence mode=\"popLayout\" initial={false}>\n          <motion.div\n            key={step}\n            initial={{ opacity: 0, x: 24, filter: \"blur(4px)\" }}\n            animate={{ opacity: 1, x: 0, filter: \"blur(0px)\" }}\n            exit={{ opacity: 0, x: -24, filter: \"blur(4px)\" }}\n            transition={spring}\n          >\n            {body}\n          </motion.div>\n        </AnimatePresence>\n      </AutoHeight>\n    </div>\n  );\n}\n\n/** Animates its height to fit whatever step is inside. */\nfunction AutoHeight({ children }: { children: ReactNode }) {\n  const ref = useRef<HTMLDivElement>(null);\n  const [h, setH] = useState<number | \"auto\">(\"auto\");\n  useLayoutEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    const ro = new ResizeObserver(() => setH(el.offsetHeight));\n    ro.observe(el);\n    return () => ro.disconnect();\n  }, []);\n  return (\n    <motion.div animate={{ height: h }} transition={spring} className=\"overflow-clip [overflow-clip-margin:8px]\">\n      <div ref={ref}>{children}</div>\n    </motion.div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hop-mist": "#f5f5f5",
+      "hop-ink": "#111111",
+      "hop-muted": "#6b6b6b",
+      "hop-accent": "#2480ed",
+      "hop-success": "#12a66a",
+      "hop-danger": "#e5484d",
+      "hop-line": "rgba(0, 0, 0, 0.06)",
+      "hop-accent-text": "#1a6fd6",
+      "hop-success-text": "#0b7a4c",
+      "hop-surface": "#ffffff",
+      "hop-on-ink": "#ffffff",
+      "hop-warn-bg": "#fff4e5",
+      "hop-warn-text": "#8a4b00",
+      "hop-dim": "rgba(17, 17, 17, 0.18)"
+    },
+    "dark": {
+      "hop-page": "#0d0d0f",
+      "hop-mist": "#18181b",
+      "hop-surface": "#1c1c1f",
+      "hop-ink": "#f4f4f5",
+      "hop-body": "#d4d4d8",
+      "hop-muted": "#a1a1aa",
+      "hop-line": "rgba(255, 255, 255, 0.09)",
+      "hop-accent": "#3b8cf0",
+      "hop-accent-text": "#79b0f7",
+      "hop-success": "#1fb978",
+      "hop-success-text": "#4fd99b",
+      "hop-danger": "#f0595e",
+      "hop-on-ink": "#111111",
+      "hop-warn-bg": "#3a2a10",
+      "hop-warn-text": "#f5c26b",
+      "hop-dim": "rgba(255, 255, 255, 0.22)"
+    }
+  },
+  "type": "registry:block"
+}

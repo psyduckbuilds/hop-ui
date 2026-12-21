@@ -97,7 +97,7 @@ export function SavingsGoal({
                 cy={c + r * Math.sin(a)}
                 r={2.5}
                 initial={false}
-                animate={{ fill: lit ? "#ffffff" : "rgba(17,17,17,0.18)", scale: lit ? [1, 1.6, 1] : 1 }}
+                animate={{ fill: lit ? "var(--hop-surface, #ffffff)" : "var(--hop-dim, rgba(17,17,17,0.18))", scale: lit ? [1, 1.6, 1] : 1 }}
                 transition={{ duration: 0.4 }}
               />
             );

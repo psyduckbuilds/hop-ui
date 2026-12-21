@@ -26,6 +26,9 @@ import {
   CardStackPreview,
   AutopayPreview,
   QuickActionsPreview,
+  CheckoutFlowPreview,
+  UpgradeFlowPreview,
+  WalletHomePreview,
 } from "./previews";
 
 import actionButtonSrc from "../components/ui/action-button.tsx?raw";
@@ -53,6 +56,9 @@ import pickerSrc from "../components/ui/payment-picker.tsx?raw";
 import cardStackSrc from "../components/ui/card-stack.tsx?raw";
 import autopaySrc from "../components/ui/autopay-list.tsx?raw";
 import quickActionsSrc from "../components/ui/quick-actions.tsx?raw";
+import checkoutFlowSrc from "../components/ui/checkout-flow.tsx?raw";
+import upgradeFlowSrc from "../components/ui/upgrade-flow.tsx?raw";
+import walletHomeSrc from "../components/ui/wallet-home.tsx?raw";
 
 /** GitHub owner/repo where registry.json lives. Update when the GitHub username changes. */
 export const REPO = "psyduckbuilds/hop-ui";
@@ -143,6 +149,116 @@ export const COMPONENTS: ComponentDoc[] = [
       "While waiting, Back cancels; a late answer from an abandoned attempt is ignored.",
       "The paying step waits at least 2.4 seconds so people can read where their money is, even if your API is faster.",
       "Installs Amount input, Swipe button, Status pill and Payment receipt with it.",
+    ],
+  },
+  {
+    id: "checkout-flow",
+    group: "Flows",
+    sounds: [
+      { event: "Method, slide and receipt, from its parts", sound: "tap" },
+      { event: "Paid", sound: "paid" },
+      { event: "Failed", sound: "failed" },
+    ],
+    name: "Checkout",
+    summary: "Order and payment method on one screen, slide to pay, a status pill while the app approves, then a receipt.",
+    file: "checkout-flow.tsx",
+    source: checkoutFlowSrc,
+    Preview: CheckoutFlowPreview,
+    caption: "Pick a method and slide to pay. Tick Make the payment fail to see the failed receipt and Try again.",
+    usage: `import { CheckoutFlow } from "@/components/ui/checkout-flow";
+
+<CheckoutFlow
+  merchant="Swiggy Instamart"
+  lines={[{ label: "14 items", amount: 1240 }, { label: "Delivery", amount: 30 }]}
+  methods={methods}
+  // Open the UPI app or your gateway, then confirm with your backend.
+  pay={async (methodId, total) => {
+    const { reference } = await payments.start({ methodId, total });
+    return { reference };
+  }}
+  onDone={() => router.push("/orders")}
+/>`,
+    props: [
+      { name: "merchant", type: "string", description: "Who is being paid." },
+      { name: "lines", type: "{ label, amount }[]", description: "Order lines; the total is their sum." },
+      { name: "methods", type: "PaymentMethod[]", description: "Same shape as Payment picker." },
+      { name: "pay", type: "(methodId, total) => Promise<{ reference }>", description: "Take the payment through your gateway or UPI. Reject to show the failed receipt." },
+      { name: "defaultMethod / onDone", type: "string / () => void", default: "—", description: "Preselected method; called from Done." },
+    ],
+    notes: [
+      "Built from Payment picker, Swipe button, Status pill and Payment receipt, which install with it.",
+      "The status pill walks through opening the app, waiting for approval and confirming, and waits at least 2.6 seconds so people can read it.",
+      "UI only: pay is where your gateway or the UPI app does the real work. Hop never sees card details or UPI PINs.",
+    ],
+  },
+  {
+    id: "upgrade-flow",
+    group: "Flows",
+    sounds: [
+      { event: "Billing period switched", sound: "snap" },
+      { event: "Slide reaches the end", sound: "latch" },
+    ],
+    name: "Plan upgrade",
+    summary: "Pick a plan with prices that roll, choose how to pay with the renewal spelled out, then a receipt.",
+    file: "upgrade-flow.tsx",
+    source: upgradeFlowSrc,
+    Preview: UpgradeFlowPreview,
+    caption: "Switch Monthly and Yearly, pick a plan, continue and slide to pay. Back returns to the plans.",
+    usage: `import { UpgradeFlow } from "@/components/ui/upgrade-flow";
+
+<UpgradeFlow
+  currentPlan="free"
+  plans={plans}
+  methods={methods}
+  // Start the subscription, e.g. a UPI AutoPay mandate or a card subscription.
+  subscribe={(planId, period, methodId) => billing.subscribe({ planId, period, methodId })}
+/>`,
+    props: [
+      { name: "plans", type: "{ id, name, monthly, yearly, features }[]", description: "Prices are per month; yearly is the per-month price when billed yearly." },
+      { name: "currentPlan", type: "string", default: "—", description: "Shown as Current plan and can't be picked." },
+      { name: "methods", type: "PaymentMethod[]", description: "Same shape as Payment picker." },
+      { name: "subscribe", type: "(planId, period, methodId) => Promise<{ reference }>", description: "Start the subscription. Reject to keep them on the pay step." },
+      { name: "badge / onDone", type: "string / () => void", default: '"Save 20%"', description: "Badge on Yearly; called from the receipt button." },
+    ],
+    notes: [
+      "Built from Pricing toggle, Number ticker, Payment picker, Swipe button and Payment receipt.",
+      "The pay step says what will be charged, how often, and that it renews, before anyone slides.",
+      "Steps slide forward and back in the direction you're going.",
+    ],
+  },
+  {
+    id: "wallet-home",
+    group: "Flows",
+    sounds: [
+      { event: "Balance shown or hidden", sound: "reveal" },
+      { event: "Money arrives in the feed", sound: "drip" },
+    ],
+    name: "Wallet home",
+    summary: "A wallet's home screen: hidden balance, the four things people do most, a savings goal and live activity.",
+    file: "wallet-home.tsx",
+    source: walletHomeSrc,
+    Preview: WalletHomePreview,
+    caption: "Tap the eye to show the balance, then Add money: the credit slides into activity and the balance updates.",
+    usage: `import { WalletHome } from "@/components/ui/wallet-home";
+
+<WalletHome
+  name="Meera"
+  balance={balance}
+  transactions={transactions}
+  goal={{ label: "Goa trip in March", saved: 32500, goal: 50000 }}
+  onAction={(id) => router.push(\`/\${id}\`)}
+/>`,
+    props: [
+      { name: "name / balance", type: "string / number", description: "Greeting name and wallet balance." },
+      { name: "transactions", type: "Transaction[]", description: "Newest first, same shape as Transaction feed." },
+      { name: "goal", type: "{ label, saved, goal }", default: "—", description: "Optional savings goal card." },
+      { name: "actions / onAction", type: "QuickAction[] / (id) => void", default: "Add money, Send, Request, Scan", description: "Replace the actions, or handle the defaults by id." },
+      { name: "trailing", type: "ReactNode", default: "—", description: "Shown next to the greeting, e.g. an avatar." },
+    ],
+    notes: [
+      "Built from Balance reveal, Quick actions, Savings goal and Transaction feed.",
+      "The greeting follows the time of day.",
+      "Everything is a prop, so it's a starting point: copy it and rearrange.",
     ],
   },
   {
@@ -367,7 +483,7 @@ const [method, setMethod] = useState("phonepe");
   value={method}
   onChange={setMethod}
   methods={[
-    { id: "phonepe", kind: "upi", title: "PhonePe", subtitle: "anand@ybl",
+    { id: "phonepe", kind: "upi", title: "PhonePe", subtitle: "meera@ybl",
       detail: "PhonePe opens next. Approve there with your UPI PIN." },
     { id: "hdfc", kind: "card", title: "HDFC Millennia •• 4417", subtitle: "Expires 08/28" },
     { id: "nb", kind: "netbanking", title: "Netbanking" },
@@ -669,7 +785,7 @@ toast({ title: "Payment received", description: "₹1,200 from Aditi" });`,
     caption: "Copy the link. Falls back to a hidden text area where the clipboard API is blocked.",
     usage: `import { CopyButton } from "@/components/ui/copy-button";
 
-<CopyButton value="https://hopui.dev/r/anand-7Q2X" label="Copy referral link" />`,
+<CopyButton value="https://hopui.dev/r/meera-7Q2X" label="Copy referral link" />`,
     props: [
       { name: "value", type: "string", description: "The text to put on the clipboard." },
       { name: "label", type: "string", default: '"Copy"', description: "Accessible name, e.g. Copy install command." },

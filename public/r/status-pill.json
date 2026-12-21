@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "src/components/ui/status-pill.tsx",
-      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { AlertTriangle, Check, Loader2 } from \"lucide-react\";\nimport { useEffect, useRef, type ReactNode } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\nexport type StatusTone = \"neutral\" | \"working\" | \"success\" | \"danger\";\n\nexport interface StatusPillProps {\n  /** Short state name, e.g. \"Analyzing\". A new label animates in. */\n  label: string;\n  /** Optional second line, e.g. \"Checking the contract\". */\n  detail?: string;\n  /** Sets the icon and colour. */\n  tone?: StatusTone;\n  /** Replace the tone's default icon. */\n  icon?: ReactNode;\n  className?: string;\n}\n\nconst spring = { type: \"spring\", bounce: 0.25, duration: 0.5 } as const;\n\nconst toneIcon: Record<StatusTone, ReactNode> = {\n  neutral: <span className=\"size-2 rounded-full bg-white/60\" />,\n  working: <Loader2 className=\"size-4 animate-spin\" />,\n  success: <Check className=\"size-4\" strokeWidth={3} />,\n  danger: <AlertTriangle className=\"size-4\" strokeWidth={2.5} />,\n};\n\nconst toneDot: Record<StatusTone, string> = {\n  neutral: \"bg-white/10 text-white\",\n  working: \"bg-white/10 text-white\",\n  success: \"bg-[var(--hop-success)] text-white\",\n  danger: \"bg-[var(--hop-danger)] text-white\",\n};\n\n/**\n * A dark pill that follows something through its states, like a payment going\n * from Sending to Checking to Safe. It reshapes to fit each label and the new\n * state rolls in, so a glance tells you what changed.\n */\nexport function StatusPill({ label, detail, tone = \"neutral\", icon, className = \"\" }: StatusPillProps) {\n  const play = useHopSound();\n  const prev = useRef(label);\n  useEffect(() => {\n    if (prev.current === label) return;\n    prev.current = label;\n    play(tone === \"success\" ? \"success\" : tone === \"danger\" ? \"wrong\" : \"detent\", 0.4);\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [label]);\n  return (\n    <motion.div\n      layout\n      transition={spring}\n      role=\"status\"\n      aria-live=\"polite\"\n      className={`inline-flex items-center overflow-hidden bg-[var(--hop-ink)] py-2 pr-4 pl-2 text-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)] ${className}`}\n      style={{ borderRadius: 999 }}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.div\n          key={label}\n          layout\n          initial={{ y: 20, opacity: 0, filter: \"blur(4px)\" }}\n          animate={{ y: 0, opacity: 1, filter: \"blur(0px)\" }}\n          exit={{ y: -20, opacity: 0, filter: \"blur(4px)\" }}\n          transition={spring}\n          className=\"flex items-center gap-2.5\"\n        >\n          <motion.span\n            initial={{ scale: 0.5 }}\n            animate={{ scale: 1 }}\n            transition={{ type: \"spring\", bounce: 0.5, duration: 0.4 }}\n            className={`grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-300 ${toneDot[tone]}`}\n            aria-hidden\n          >\n            {icon ?? toneIcon[tone]}\n          </motion.span>\n          <span className=\"flex flex-col leading-tight whitespace-nowrap\">\n            <span className=\"text-[14px] font-semibold\">{label}</span>\n            {detail && <span className=\"text-[12px] text-white/60\">{detail}</span>}\n          </span>\n        </motion.div>\n      </AnimatePresence>\n    </motion.div>\n  );\n}\n",
+      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { AlertTriangle, Check, Loader2 } from \"lucide-react\";\nimport { useEffect, useRef, type ReactNode } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\nexport type StatusTone = \"neutral\" | \"working\" | \"success\" | \"danger\";\n\nexport interface StatusPillProps {\n  /** Short state name, e.g. \"Analyzing\". A new label animates in. */\n  label: string;\n  /** Optional second line, e.g. \"Checking the contract\". */\n  detail?: string;\n  /** Sets the icon and colour. */\n  tone?: StatusTone;\n  /** Replace the tone's default icon. */\n  icon?: ReactNode;\n  className?: string;\n}\n\nconst spring = { type: \"spring\", bounce: 0.25, duration: 0.5 } as const;\n\nconst toneIcon: Record<StatusTone, ReactNode> = {\n  neutral: <span className=\"size-2 rounded-full bg-[var(--hop-on-ink)]/60\" />,\n  working: <Loader2 className=\"size-4 animate-spin\" />,\n  success: <Check className=\"size-4\" strokeWidth={3} />,\n  danger: <AlertTriangle className=\"size-4\" strokeWidth={2.5} />,\n};\n\nconst toneDot: Record<StatusTone, string> = {\n  neutral: \"bg-[var(--hop-on-ink)]/10 text-[var(--hop-on-ink)]\",\n  working: \"bg-[var(--hop-on-ink)]/10 text-[var(--hop-on-ink)]\",\n  success: \"bg-[var(--hop-success)] text-white\",\n  danger: \"bg-[var(--hop-danger)] text-white\",\n};\n\n/**\n * A dark pill that follows something through its states, like a payment going\n * from Sending to Checking to Safe. It reshapes to fit each label and the new\n * state rolls in, so a glance tells you what changed.\n */\nexport function StatusPill({ label, detail, tone = \"neutral\", icon, className = \"\" }: StatusPillProps) {\n  const play = useHopSound();\n  const prev = useRef(label);\n  useEffect(() => {\n    if (prev.current === label) return;\n    prev.current = label;\n    play(tone === \"success\" ? \"success\" : tone === \"danger\" ? \"wrong\" : \"detent\", 0.4);\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [label]);\n  return (\n    <motion.div\n      layout\n      transition={spring}\n      role=\"status\"\n      aria-live=\"polite\"\n      className={`inline-flex items-center overflow-hidden bg-[var(--hop-ink)] py-2 pr-4 pl-2 text-[var(--hop-on-ink)] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)] ${className}`}\n      style={{ borderRadius: 999 }}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.div\n          key={label}\n          layout\n          initial={{ y: 20, opacity: 0, filter: \"blur(4px)\" }}\n          animate={{ y: 0, opacity: 1, filter: \"blur(0px)\" }}\n          exit={{ y: -20, opacity: 0, filter: \"blur(4px)\" }}\n          transition={spring}\n          className=\"flex items-center gap-2.5\"\n        >\n          <motion.span\n            initial={{ scale: 0.5 }}\n            animate={{ scale: 1 }}\n            transition={{ type: \"spring\", bounce: 0.5, duration: 0.4 }}\n            className={`grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-300 ${toneDot[tone]}`}\n            aria-hidden\n          >\n            {icon ?? toneIcon[tone]}\n          </motion.span>\n          <span className=\"flex flex-col leading-tight whitespace-nowrap\">\n            <span className=\"text-[14px] font-semibold\">{label}</span>\n            {detail && <span className=\"text-[12px] text-[var(--hop-on-ink)]/60\">{detail}</span>}\n          </span>\n        </motion.div>\n      </AnimatePresence>\n    </motion.div>\n  );\n}\n",
       "type": "registry:ui"
     }
   ],
@@ -27,7 +27,30 @@
       "hop-danger": "#e5484d",
       "hop-line": "rgba(0, 0, 0, 0.06)",
       "hop-accent-text": "#1a6fd6",
-      "hop-success-text": "#0b7a4c"
+      "hop-success-text": "#0b7a4c",
+      "hop-surface": "#ffffff",
+      "hop-on-ink": "#ffffff",
+      "hop-warn-bg": "#fff4e5",
+      "hop-warn-text": "#8a4b00",
+      "hop-dim": "rgba(17, 17, 17, 0.18)"
+    },
+    "dark": {
+      "hop-page": "#0d0d0f",
+      "hop-mist": "#18181b",
+      "hop-surface": "#1c1c1f",
+      "hop-ink": "#f4f4f5",
+      "hop-body": "#d4d4d8",
+      "hop-muted": "#a1a1aa",
+      "hop-line": "rgba(255, 255, 255, 0.09)",
+      "hop-accent": "#3b8cf0",
+      "hop-accent-text": "#79b0f7",
+      "hop-success": "#1fb978",
+      "hop-success-text": "#4fd99b",
+      "hop-danger": "#f0595e",
+      "hop-on-ink": "#111111",
+      "hop-warn-bg": "#3a2a10",
+      "hop-warn-text": "#f5c26b",
+      "hop-dim": "rgba(255, 255, 255, 0.22)"
     }
   },
   "type": "registry:ui"

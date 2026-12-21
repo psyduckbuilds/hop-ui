@@ -13,7 +13,7 @@
   "files": [
     {
       "path": "src/components/ui/action-button.tsx",
-      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { Check, Loader2, X } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\ntype Status = \"idle\" | \"loading\" | \"success\" | \"error\";\n\nexport interface ActionButtonProps {\n  /** Label shown before the action runs, e.g. \"Pay ₹499\". */\n  label: string;\n  /** Label while the action runs, e.g. \"Paying\". */\n  loadingLabel?: string;\n  /** Label after success, e.g. \"Paid\". Keep it the past tense of `label`. */\n  successLabel?: string;\n  /** Label after failure, e.g. \"Try again\". */\n  errorLabel?: string;\n  /** The async work. Resolve for success, reject for error. */\n  onAction: () => Promise<unknown>;\n  /** How long the success or error state stays before resetting (ms). */\n  resetAfter?: number;\n  className?: string;\n}\n\nconst spring = { type: \"spring\", bounce: 0.25, duration: 0.45 } as const;\n\n/**\n * One button, three states. The button resizes smoothly to fit each label\n * and the content swaps vertically, so the person always sees what changed.\n */\nexport function ActionButton({\n  label,\n  loadingLabel = \"Working\",\n  successLabel = \"Done\",\n  errorLabel = \"Try again\",\n  onAction,\n  resetAfter = 1800,\n  className = \"\",\n}: ActionButtonProps) {\n  const [status, setStatus] = useState<Status>(\"idle\");\n  const play = useHopSound();\n\n  async function run() {\n    if (status === \"loading\") return;\n    setStatus(\"loading\");\n    play(\"tap\");\n    try {\n      await onAction();\n      setStatus(\"success\");\n      play(\"success\");\n    } catch {\n      setStatus(\"error\");\n      play(\"wrong\");\n    }\n    window.setTimeout(() => setStatus(\"idle\"), resetAfter);\n  }\n\n  const content = {\n    idle: { icon: null, text: label },\n    loading: { icon: <Loader2 className=\"size-4 animate-spin\" aria-hidden />, text: loadingLabel },\n    success: { icon: <Check className=\"size-4\" strokeWidth={3} aria-hidden />, text: successLabel },\n    error: { icon: <X className=\"size-4\" strokeWidth={3} aria-hidden />, text: errorLabel },\n  }[status];\n\n  const tone = {\n    idle: \"bg-[var(--hop-ink)] text-white\",\n    loading: \"bg-[var(--hop-ink)] text-white/80\",\n    success: \"bg-[var(--hop-success)] text-white\",\n    error: \"bg-[var(--hop-danger)] text-white\",\n  }[status];\n\n  return (\n    <motion.button\n      type=\"button\"\n      layout\n      transition={spring}\n      onClick={run}\n      aria-live=\"polite\"\n      aria-busy={status === \"loading\"}\n      whileTap={{ scale: 0.96 }}\n      className={`relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full px-6 font-semibold transition-colors duration-300 outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${tone} ${className}`}\n      style={{ borderRadius: 999 }}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={status}\n          layout\n          initial={{ y: 24, opacity: 0, filter: \"blur(4px)\" }}\n          animate={{ y: 0, opacity: 1, filter: \"blur(0px)\" }}\n          exit={{ y: -24, opacity: 0, filter: \"blur(4px)\" }}\n          transition={spring}\n          className=\"flex items-center gap-2 whitespace-nowrap\"\n        >\n          {content.icon}\n          {content.text}\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n",
+      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { Check, Loader2, X } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\ntype Status = \"idle\" | \"loading\" | \"success\" | \"error\";\n\nexport interface ActionButtonProps {\n  /** Label shown before the action runs, e.g. \"Pay ₹499\". */\n  label: string;\n  /** Label while the action runs, e.g. \"Paying\". */\n  loadingLabel?: string;\n  /** Label after success, e.g. \"Paid\". Keep it the past tense of `label`. */\n  successLabel?: string;\n  /** Label after failure, e.g. \"Try again\". */\n  errorLabel?: string;\n  /** The async work. Resolve for success, reject for error. */\n  onAction: () => Promise<unknown>;\n  /** How long the success or error state stays before resetting (ms). */\n  resetAfter?: number;\n  className?: string;\n}\n\nconst spring = { type: \"spring\", bounce: 0.25, duration: 0.45 } as const;\n\n/**\n * One button, three states. The button resizes smoothly to fit each label\n * and the content swaps vertically, so the person always sees what changed.\n */\nexport function ActionButton({\n  label,\n  loadingLabel = \"Working\",\n  successLabel = \"Done\",\n  errorLabel = \"Try again\",\n  onAction,\n  resetAfter = 1800,\n  className = \"\",\n}: ActionButtonProps) {\n  const [status, setStatus] = useState<Status>(\"idle\");\n  const play = useHopSound();\n\n  async function run() {\n    if (status === \"loading\") return;\n    setStatus(\"loading\");\n    play(\"tap\");\n    try {\n      await onAction();\n      setStatus(\"success\");\n      play(\"success\");\n    } catch {\n      setStatus(\"error\");\n      play(\"wrong\");\n    }\n    window.setTimeout(() => setStatus(\"idle\"), resetAfter);\n  }\n\n  const content = {\n    idle: { icon: null, text: label },\n    loading: { icon: <Loader2 className=\"size-4 animate-spin\" aria-hidden />, text: loadingLabel },\n    success: { icon: <Check className=\"size-4\" strokeWidth={3} aria-hidden />, text: successLabel },\n    error: { icon: <X className=\"size-4\" strokeWidth={3} aria-hidden />, text: errorLabel },\n  }[status];\n\n  const tone = {\n    idle: \"bg-[var(--hop-ink)] text-[var(--hop-on-ink)]\",\n    loading: \"bg-[var(--hop-ink)] text-[var(--hop-on-ink)]/80\",\n    success: \"bg-[var(--hop-success)] text-white\",\n    error: \"bg-[var(--hop-danger)] text-white\",\n  }[status];\n\n  return (\n    <motion.button\n      type=\"button\"\n      layout\n      transition={spring}\n      onClick={run}\n      aria-live=\"polite\"\n      aria-busy={status === \"loading\"}\n      whileTap={{ scale: 0.96 }}\n      className={`relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full px-6 font-semibold transition-colors duration-300 outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${tone} ${className}`}\n      style={{ borderRadius: 999 }}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={status}\n          layout\n          initial={{ y: 24, opacity: 0, filter: \"blur(4px)\" }}\n          animate={{ y: 0, opacity: 1, filter: \"blur(0px)\" }}\n          exit={{ y: -24, opacity: 0, filter: \"blur(4px)\" }}\n          transition={spring}\n          className=\"flex items-center gap-2 whitespace-nowrap\"\n        >\n          {content.icon}\n          {content.text}\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n",
       "type": "registry:ui"
     }
   ],
@@ -27,7 +27,30 @@
       "hop-danger": "#e5484d",
       "hop-line": "rgba(0, 0, 0, 0.06)",
       "hop-accent-text": "#1a6fd6",
-      "hop-success-text": "#0b7a4c"
+      "hop-success-text": "#0b7a4c",
+      "hop-surface": "#ffffff",
+      "hop-on-ink": "#ffffff",
+      "hop-warn-bg": "#fff4e5",
+      "hop-warn-text": "#8a4b00",
+      "hop-dim": "rgba(17, 17, 17, 0.18)"
+    },
+    "dark": {
+      "hop-page": "#0d0d0f",
+      "hop-mist": "#18181b",
+      "hop-surface": "#1c1c1f",
+      "hop-ink": "#f4f4f5",
+      "hop-body": "#d4d4d8",
+      "hop-muted": "#a1a1aa",
+      "hop-line": "rgba(255, 255, 255, 0.09)",
+      "hop-accent": "#3b8cf0",
+      "hop-accent-text": "#79b0f7",
+      "hop-success": "#1fb978",
+      "hop-success-text": "#4fd99b",
+      "hop-danger": "#f0595e",
+      "hop-on-ink": "#111111",
+      "hop-warn-bg": "#3a2a10",
+      "hop-warn-text": "#f5c26b",
+      "hop-dim": "rgba(255, 255, 255, 0.22)"
     }
   },
   "type": "registry:ui"

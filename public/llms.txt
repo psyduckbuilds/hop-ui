@@ -13,6 +13,9 @@
 ## Components
 
 - [Send money flow](https://hop-ui.pages.dev/r/send-money-flow.json): The whole send flow in one component: amount, review, slide to pay, UPI approval handoff, progress and receipt. Install: `npx hop-ui add send-money-flow`
+- [Checkout flow](https://hop-ui.pages.dev/r/checkout-flow.json): Order and payment method on one screen, slide to pay, approval status, then a receipt. Install: `npx hop-ui add checkout-flow`
+- [Plan upgrade flow](https://hop-ui.pages.dev/r/upgrade-flow.json): Pick a plan with rolling prices, choose how to pay with the renewal spelled out, then a receipt. Install: `npx hop-ui add upgrade-flow`
+- [Wallet home](https://hop-ui.pages.dev/r/wallet-home.json): A wallet home screen: hidden balance, quick actions, savings goal and live activity. Install: `npx hop-ui add wallet-home`
 - [Action button](https://hop-ui.pages.dev/r/action-button.json): One button for the whole life of an action: ready, working, done. Install: `npx hop-ui add action-button`
 - [Number ticker](https://hop-ui.pages.dev/r/number-ticker.json): Numbers roll to their new value digit by digit, like an odometer. Install: `npx hop-ui add number-ticker`
 - [Expand card](https://hop-ui.pages.dev/r/expand-card.json): A list row grows into a full card right where it was tapped. Install: `npx hop-ui add expand-card`

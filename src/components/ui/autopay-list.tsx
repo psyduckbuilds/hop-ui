@@ -178,7 +178,7 @@ export function AutopayList({
                                   <button
                                     type="button"
                                     onClick={() => setConfirmId(null)}
-                                    className="h-9 rounded-full px-3.5 text-[13px] font-medium text-[var(--hop-ink)] outline-none hover:bg-white focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+                                    className="h-9 rounded-full px-3.5 text-[13px] font-medium text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-surface)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
                                   >
                                     Keep it
                                   </button>

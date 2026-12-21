@@ -133,11 +133,11 @@ export function OtpInput({
             status === "success"
               ? "bg-[var(--hop-success)] text-white ring-[var(--hop-success)]"
               : status === "error"
-                ? "bg-white text-[var(--hop-danger)] ring-[var(--hop-danger)]"
+                ? "bg-[var(--hop-surface)] text-[var(--hop-danger)] ring-[var(--hop-danger)]"
                 : isActive
-                  ? "bg-white text-[var(--hop-ink)] ring-[var(--hop-accent)] ring-2"
+                  ? "bg-[var(--hop-surface)] text-[var(--hop-ink)] ring-[var(--hop-accent)] ring-2"
                   : ch
-                    ? "bg-white text-[var(--hop-ink)] ring-black/15"
+                    ? "bg-[var(--hop-surface)] text-[var(--hop-ink)] ring-[var(--hop-ink)]/15"
                     : "bg-[var(--hop-mist)] text-[var(--hop-ink)] ring-transparent";
           return (
             <motion.div

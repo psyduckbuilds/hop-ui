@@ -100,4 +100,16 @@ export const GUIDANCE: Record<string, { use: string[]; avoid: string[] }> = {
     use: ["Three to five actions on a payment, receipt or contact: pay again, split, share, report", "Tight spaces where icons fit but labels don't, all the time"],
     avoid: ["One main action: use a normal button", "Actions people need to read before choosing: show full labels"],
   },
+  "checkout-flow": {
+    use: ["Paying for an order or cart in one go", "A starting point for your own checkout: copy it and change the steps"],
+    avoid: ["Person-to-person transfers: use Send money", "Collecting card details yourself: keep those in your gateway's secure fields"],
+  },
+  "upgrade-flow": {
+    use: ["Moving from a free plan to a paid one, monthly or yearly", "Any plan change where people should see the renewal before they pay"],
+    avoid: ["One-off purchases: use Checkout", "Complex plan builders with add-ons and seats: start from Pricing toggle instead"],
+  },
+  "wallet-home": {
+    use: ["The home screen of a wallet or UPI app", "A demo or prototype that needs a believable money app quickly"],
+    avoid: ["Bank dashboards with many accounts: compose your own from the parts", "Desktop admin screens: it's sized for phones"],
+  },
 };

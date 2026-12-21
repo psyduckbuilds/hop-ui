@@ -84,7 +84,7 @@ export function ToastProvider({
               exit={{ opacity: 0, y: 24, scale: 0.9, transition: { duration: 0.2 } }}
               transition={spring}
               style={{ zIndex: MAX_VISIBLE - index }}
-              className="pointer-events-auto absolute right-0 bottom-0 left-0 flex items-start gap-3 rounded-2xl bg-white p-4 text-[var(--hop-ink)] shadow-[0_8px_30px_-12px_rgba(27,31,42,0.35)] ring-1 ring-black/5"
+              className="pointer-events-auto absolute right-0 bottom-0 left-0 flex items-start gap-3 rounded-2xl bg-[var(--hop-surface)] p-4 text-[var(--hop-ink)] shadow-[0_8px_30px_-12px_rgba(27,31,42,0.35)] ring-1 ring-[var(--hop-ink)]/5"
             >
               {t.icon && <span className="mt-0.5 shrink-0">{t.icon}</span>}
               <div className="min-w-0 flex-1">
@@ -95,7 +95,7 @@ export function ToastProvider({
                 type="button"
                 onClick={() => dismiss(t.id)}
                 aria-label="Dismiss"
-                className="grid size-7 place-items-center rounded-lg text-[var(--hop-muted)] outline-none hover:bg-black/5 focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]"
+                className="grid size-7 place-items-center rounded-lg text-[var(--hop-muted)] outline-none hover:bg-[var(--hop-ink)]/5 focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]"
               >
                 <X className="size-4" />
               </button>

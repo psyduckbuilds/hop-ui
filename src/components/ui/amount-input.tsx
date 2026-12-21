@@ -136,7 +136,7 @@ export function AmountInput({
           animate={{ fontSize: size }}
           transition={spring}
           className={`flex h-[1.25em] items-center font-semibold tracking-[-0.04em] tabular-nums transition-colors duration-200 ${
-            over ? "text-[var(--hop-danger)]" : value ? "text-[var(--hop-ink)]" : "text-black/25"
+            over ? "text-[var(--hop-danger)]" : value ? "text-[var(--hop-ink)]" : "text-[var(--hop-ink)]/25"
           }`}
           aria-hidden
         >
@@ -191,7 +191,7 @@ export function AmountInput({
                 }}
                 aria-pressed={on}
                 className={`h-8 rounded-full px-3 text-[13px] font-medium tabular-nums outline-none transition-colors focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${
-                  on ? "bg-[var(--hop-ink)] text-white" : "bg-[var(--hop-mist)] text-[var(--hop-ink)] hover:bg-black/[0.07]"
+                  on ? "bg-[var(--hop-ink)] text-[var(--hop-on-ink)]" : "bg-[var(--hop-mist)] text-[var(--hop-ink)] hover:bg-[var(--hop-ink)]/[0.07]"
                 }`}
               >
                 {currency}
@@ -213,7 +213,7 @@ export function AmountInput({
                 type="button"
                 tabIndex={-1}
                 aria-label={back ? "Delete, hold to clear" : k === "." ? "Decimal point" : k}
-                whileTap={{ scale: 0.9, backgroundColor: "rgba(0,0,0,0.06)" }}
+                whileTap={{ scale: 0.9, backgroundColor: "var(--hop-line, rgba(0,0,0,0.06))" }}
                 transition={{ type: "spring", bounce: 0.3, duration: 0.25 }}
                 onClick={() => press(k)}
                 onPointerDown={() => {

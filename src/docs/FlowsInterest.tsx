@@ -89,7 +89,7 @@ export function FlowsInterest() {
 
   const pill = (on: boolean) =>
     `flex min-h-11 w-full items-start gap-3 rounded-xl px-3.5 py-2.5 text-left ring-1 transition-colors ${
-      on ? "bg-[var(--hop-ink)] text-white ring-[var(--hop-ink)]" : "bg-white text-[var(--hop-ink)] ring-[var(--hop-line)] hover:ring-black/15"
+      on ? "bg-[var(--hop-ink)] text-[var(--hop-on-ink)] ring-[var(--hop-ink)]" : "bg-[var(--hop-surface)] text-[var(--hop-ink)] ring-[var(--hop-line)] hover:ring-[var(--hop-ink)]/15"
     } has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[var(--hop-accent)]/40`;
 
   return (
@@ -104,7 +104,7 @@ export function FlowsInterest() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -24, filter: "blur(4px)" }}
             transition={spring}
-            className="flex flex-col items-center rounded-lg bg-white px-5 py-10 text-center outline-none ring-1 ring-[var(--hop-line)]"
+            className="flex flex-col items-center rounded-lg bg-[var(--hop-surface)] px-5 py-10 text-center outline-none ring-1 ring-[var(--hop-line)]"
             role="status"
           >
             <motion.span
@@ -132,7 +132,7 @@ export function FlowsInterest() {
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: -24, filter: "blur(4px)" }}
             transition={spring}
-            className="flex flex-col gap-6 rounded-lg bg-white p-4 ring-1 ring-[var(--hop-line)] sm:p-5"
+            className="flex flex-col gap-6 rounded-lg bg-[var(--hop-surface)] p-4 ring-1 ring-[var(--hop-line)] sm:p-5"
             aria-describedby={problem ? `${ids}-problem` : undefined}
           >
             <fieldset>
@@ -189,7 +189,7 @@ export function FlowsInterest() {
                     <label
                       key={p}
                       className={`relative inline-flex min-h-10 items-center rounded-full px-4 text-[13px] font-medium ring-1 transition-colors ${
-                        on ? "bg-[var(--hop-ink)] text-white ring-[var(--hop-ink)]" : "bg-white text-[var(--hop-ink)] ring-[var(--hop-line)] hover:ring-black/15"
+                        on ? "bg-[var(--hop-ink)] text-[var(--hop-on-ink)] ring-[var(--hop-ink)]" : "bg-[var(--hop-surface)] text-[var(--hop-ink)] ring-[var(--hop-line)] hover:ring-[var(--hop-ink)]/15"
                       } has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-[var(--hop-accent)]/40`}
                     >
                       <input
@@ -228,7 +228,7 @@ export function FlowsInterest() {
                 type="submit"
                 whileTap={{ scale: 0.96 }}
                 aria-busy={status === "sending"}
-                className={`inline-flex h-11 items-center gap-2 rounded-full bg-[var(--hop-ink)] px-5 text-[14px] font-medium text-white ${ring}`}
+                className={`inline-flex h-11 items-center gap-2 rounded-full bg-[var(--hop-ink)] px-5 text-[14px] font-medium text-[var(--hop-on-ink)] ${ring}`}
               >
                 {status === "sending" && <Loader2 className="size-4 animate-spin" aria-hidden />}
                 {status === "sending" ? "Sending" : "Send"}
@@ -249,7 +249,7 @@ function Tick({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden
-      className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md ring-1 transition-colors ${on ? "bg-white text-[var(--hop-ink)] ring-white" : "bg-white ring-black/15"}`}
+      className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md ring-1 transition-colors ${on ? "bg-[var(--hop-surface)] text-[var(--hop-ink)] ring-white" : "bg-[var(--hop-surface)] ring-[var(--hop-ink)]/15"}`}
     >
       <AnimatePresence initial={false}>
         {on && (

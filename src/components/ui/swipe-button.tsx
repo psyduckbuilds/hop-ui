@@ -107,7 +107,7 @@ export function SwipeButton({
             animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
             exit={{ y: -20, opacity: 0, filter: "blur(4px)" }}
             transition={spring}
-            className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-[15px] font-semibold text-white"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-[15px] font-semibold text-[var(--hop-on-ink)]"
           >
             {status === "loading" ? <Loader2 className="size-4 animate-spin" /> : <Check className="size-4" strokeWidth={3} />}
             {status === "loading" ? loadingLabel : successLabel}
@@ -139,7 +139,7 @@ export function SwipeButton({
         animate={{ opacity: done ? 0 : 1, scale: done ? 0.6 : 1 }}
         transition={spring}
         whileTap={{ scale: 0.94 }}
-        className="absolute grid cursor-grab touch-pan-y place-items-center rounded-full bg-white text-[var(--hop-ink)] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.25)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 active:cursor-grabbing"
+        className="absolute grid cursor-grab touch-pan-y place-items-center rounded-full bg-[var(--hop-surface)] text-[var(--hop-ink)] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.25)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 active:cursor-grabbing"
       >
         <ArrowRight className="size-5" />
       </motion.button>

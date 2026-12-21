@@ -24,6 +24,9 @@ import { PaymentPicker, type PaymentMethod } from "../components/ui/payment-pick
 import { CardStack, type SavedCard } from "../components/ui/card-stack";
 import { AutopayList, type Mandate } from "../components/ui/autopay-list";
 import { QuickActions } from "../components/ui/quick-actions";
+import { CheckoutFlow } from "../components/ui/checkout-flow";
+import { UpgradeFlow } from "../components/ui/upgrade-flow";
+import { WalletHome } from "../components/ui/wallet-home";
 import { SavingsGoal } from "../components/ui/savings-goal";
 import { TransactionFeed, type Transaction } from "../components/ui/transaction-feed";
 import { Building2, Download as DownloadIcon, Flag, Share2, Users, Coffee, CreditCard, Dumbbell, Music, Plane, ShoppingBag, Smartphone, Sparkles, Tv, Zap } from "lucide-react";
@@ -39,7 +42,7 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 function Surface({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div
-      className={`relative mx-auto w-full max-w-[420px] rounded-t-[14px] bg-white px-5 pt-5 pb-8 ring-1 ring-[var(--hop-line)] shadow-[0_12px_32px_-20px_rgba(0,0,0,0.18)] ${className}`}
+      className={`relative mx-auto w-full max-w-[420px] rounded-[18px] bg-[var(--hop-surface)] p-5 ring-1 ring-[var(--hop-line)] shadow-[0_1px_2px_rgba(17,17,17,0.04),0_24px_48px_-28px_rgba(17,17,17,0.28)] ${className}`}
     >
       {children}
     </div>
@@ -113,7 +116,7 @@ export function WalletPreview() {
         <button
           type="button"
           onClick={() => change(Math.round(Math.random() * 9000 + 1000), "Added from HDFC Bank")}
-          className="flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--hop-ink)] text-sm font-semibold text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+          className="flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--hop-ink)] text-sm font-semibold text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
         >
           <ArrowDownLeft className="size-4" aria-hidden /> Add money
         </button>
@@ -178,7 +181,7 @@ export function TransferPreview() {
   const [amount, setAmount] = useState(500);
   return (
     <Surface className="min-h-[400px] overflow-hidden">
-      <SurfaceHead title="Good evening, Anand" />
+      <SurfaceHead title="Good evening, Meera" />
       <p className="text-sm text-[var(--hop-muted)]">Recent</p>
       <div className="mt-3 flex gap-4">
         {[
@@ -197,7 +200,7 @@ export function TransferPreview() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--hop-ink)] font-semibold text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+        className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--hop-ink)] font-semibold text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
       >
         <Wallet className="size-4" aria-hidden /> Send money
       </button>
@@ -220,7 +223,7 @@ export function TransferPreview() {
                     onClick={() => setAmount(v)}
                     aria-pressed={amount === v}
                     className={`h-10 rounded-full px-4 text-sm font-semibold outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${
-                      amount === v ? "bg-[var(--hop-ink)] text-white" : "bg-[var(--hop-mist)] text-[var(--hop-ink)]"
+                      amount === v ? "bg-[var(--hop-ink)] text-[var(--hop-on-ink)]" : "bg-[var(--hop-mist)] text-[var(--hop-ink)]"
                     }`}
                   >
                     {inr(v)}
@@ -250,7 +253,7 @@ export function TransferPreview() {
             <button
               type="button"
               onClick={next}
-              className="h-12 w-full rounded-full bg-[var(--hop-ink)] font-semibold text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+              className="h-12 w-full rounded-full bg-[var(--hop-ink)] font-semibold text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
             >
               Continue
             </button>
@@ -291,7 +294,7 @@ export function EventsPreview() {
               onClick={() => toast(e.toast)}
               className="flex w-full items-center gap-3 rounded-2xl bg-[var(--hop-mist)]/60 p-3 text-left font-medium outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
             >
-              <span className="grid size-9 place-items-center rounded-xl bg-white">{e.icon}</span>
+              <span className="grid size-9 place-items-center rounded-xl bg-[var(--hop-surface)]">{e.icon}</span>
               {e.label}
             </button>
           </li>
@@ -318,9 +321,9 @@ export function ReferralPreview() {
       <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-[var(--hop-mist)]/60 p-2 pl-4">
         <div className="min-w-0">
           <p className="text-sm text-[var(--hop-muted)]">Your link</p>
-          <p className="truncate font-semibold">hopui.dev/r/anand-7Q2X</p>
+          <p className="truncate font-semibold">hopui.dev/r/meera-7Q2X</p>
         </div>
-        <CopyButton value="https://hopui.dev/r/anand-7Q2X" label="Copy referral link" className="bg-white" />
+        <CopyButton value="https://hopui.dev/r/meera-7Q2X" label="Copy referral link" className="bg-[var(--hop-surface)]" />
       </div>
       <div className="mt-5">
         <div className="flex justify-between text-sm">
@@ -351,7 +354,7 @@ export function TabsPreview() {
     send: (
       <PanelRow title="Send to a UPI ID" detail="priya@okhdfc · last sent ₹1,200" />
     ),
-    receive: <PanelRow title="Your UPI ID" detail="anand@okaxis · share or show QR" />,
+    receive: <PanelRow title="Your UPI ID" detail="meera@okaxis · share or show QR" />,
     swap: <PanelRow title="Move between wallets" detail="Savings → Spending, instant" />,
   };
   return (
@@ -403,7 +406,7 @@ export function StatusPreview() {
           type="button"
           onClick={step === 3 ? () => setStep(0) : run}
           disabled={running}
-          className="h-10 rounded-full bg-[var(--hop-mist)] px-4 text-sm font-medium text-[var(--hop-ink)] outline-none hover:bg-black/[0.07] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:opacity-50"
+          className="h-10 rounded-full bg-[var(--hop-mist)] px-4 text-sm font-medium text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-ink)]/[0.07] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:opacity-50"
         >
           {step === 3 ? "Reset" : "Check payment"}
         </button>
@@ -497,10 +500,10 @@ export function ReorderPreview() {
                 aria-pressed={on}
                 whileTap={{ scale: 0.8 }}
                 onClick={() => setStarred((s) => (on ? s.filter((x) => x !== t.id) : [...s, t.id]))}
-                className="grid size-8 place-items-center rounded-full outline-none hover:bg-black/5 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+                className="grid size-8 place-items-center rounded-full outline-none hover:bg-[var(--hop-ink)]/5 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
               >
                 <motion.span key={String(on)} initial={{ scale: on ? 0.4 : 1 }} animate={{ scale: 1 }} transition={{ type: "spring", bounce: 0.6, duration: 0.4 }}>
-                  <Star className={`size-4 ${on ? "fill-[#f5b400] text-[#f5b400]" : "text-black/30"}`} />
+                  <Star className={`size-4 ${on ? "fill-[#f5b400] text-[#f5b400]" : "text-[var(--hop-ink)]/30"}`} />
                 </motion.span>
               </motion.button>
             </div>
@@ -578,7 +581,7 @@ export function ReceiptPreview() {
           <button
             type="button"
             onClick={() => setRun((r) => r + 1)}
-            className="h-11 w-full rounded-full bg-[var(--hop-mist)] text-sm font-medium outline-none hover:bg-black/[0.07] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+            className="h-11 w-full rounded-full bg-[var(--hop-mist)] text-sm font-medium outline-none hover:bg-[var(--hop-ink)]/[0.07] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
           >
             Replay
           </button>
@@ -669,7 +672,7 @@ export function SavingsPreview() {
             whileTap={{ scale: 0.96 }}
             disabled={saved >= goal}
             onClick={() => setSaved((s) => Math.min(goal, s + n))}
-            className="h-10 rounded-full bg-[var(--hop-ink)] px-4 text-[13px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:bg-[var(--hop-mist)] disabled:text-[var(--hop-muted)]"
+            className="h-10 rounded-full bg-[var(--hop-ink)] px-4 text-[13px] font-medium text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:bg-[var(--hop-mist)] disabled:text-[var(--hop-muted)]"
           >
             Add {inr(n)}
           </motion.button>
@@ -715,7 +718,7 @@ export function FeedPreview() {
               setItems((list) => [{ ...next, id: `n${n}` }, ...list]);
               setN(n + 1);
             }}
-            className="h-8 rounded-full bg-[var(--hop-ink)] px-3 text-[12px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+            className="h-8 rounded-full bg-[var(--hop-ink)] px-3 text-[12px] font-medium text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
           >
             New payment
           </motion.button>
@@ -772,8 +775,8 @@ const Mono = ({ t, bg, fg = "#fff" }: { t: string; bg: string; fg?: string }) =>
 );
 
 const METHODS: PaymentMethod[] = [
-  { id: "phonepe", kind: "upi", title: "PhonePe", subtitle: "anand@ybl", tag: "Last used", icon: <Mono t="P" bg="#ece9f6" fg="#3d2a73" />, detail: "PhonePe opens next. Approve ₹1,299 there with your UPI PIN." },
-  { id: "gpay", kind: "upi", title: "Google Pay", subtitle: "anand@okhdfcbank", icon: <Mono t="G" bg="#e9eef6" fg="#23406e" />, detail: "Google Pay opens next. Approve ₹1,299 there with your UPI PIN." },
+  { id: "phonepe", kind: "upi", title: "PhonePe", subtitle: "meera@ybl", tag: "Last used", icon: <Mono t="P" bg="var(--hop-mist)" fg="var(--hop-ink)" />, detail: "PhonePe opens next. Approve ₹1,299 there with your UPI PIN." },
+  { id: "gpay", kind: "upi", title: "Google Pay", subtitle: "meera@okhdfcbank", icon: <Mono t="G" bg="var(--hop-mist)" fg="var(--hop-ink)" />, detail: "Google Pay opens next. Approve ₹1,299 there with your UPI PIN." },
   { id: "upi-id", kind: "upi", title: "Another UPI ID", subtitle: "We'll send a request to it", icon: <Smartphone className="size-4" />, detail: "Enter your UPI ID on the next screen. The request expires in 5 minutes." },
   { id: "hdfc", kind: "card", title: "HDFC Millennia •• 4417", subtitle: "Visa, expires 08/28", icon: <CreditCard className="size-4" />, detail: "Your bank may ask for an OTP on its own secure page." },
   { id: "nb", kind: "netbanking", title: "Netbanking", subtitle: "All major banks", icon: <Building2 className="size-4" />, detail: "You'll sign in on your bank's website to approve." },
@@ -790,7 +793,7 @@ export function PickerPreview() {
       <motion.button
         type="button"
         whileTap={{ scale: 0.97 }}
-        className="mt-4 h-12 w-full rounded-full bg-[var(--hop-ink)] text-[14px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+        className="mt-4 h-12 w-full rounded-full bg-[var(--hop-ink)] text-[14px] font-medium text-[var(--hop-on-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
       >
         Pay ₹1,299 with {chosen.kind === "card" ? "card" : chosen.title}
       </motion.button>
@@ -822,9 +825,9 @@ export function CardStackPreview() {
 }
 
 const MANDATES: Mandate[] = [
-  { id: "netflix", name: "Netflix", amount: 649, frequency: "Monthly", next: "28 Dec", icon: <Tv className="size-4" />, details: [{ label: "Limit", value: "Up to ₹649 per debit" }, { label: "From", value: "anand@okhdfcbank" }, { label: "Since", value: "Mar 2025" }] },
-  { id: "spotify", name: "Spotify", amount: 139, frequency: "Monthly", next: "2 Jan", dueThisPeriod: false, icon: <Music className="size-4" />, details: [{ label: "Limit", value: "Up to ₹199 per debit" }, { label: "From", value: "anand@ybl" }] },
-  { id: "cult", name: "cult.fit", amount: 1499, frequency: "Monthly", next: "30 Dec", icon: <Dumbbell className="size-4" />, details: [{ label: "Limit", value: "Up to ₹2,000 per debit" }, { label: "From", value: "anand@okhdfcbank" }] },
+  { id: "netflix", name: "Netflix", amount: 649, frequency: "Monthly", next: "28 Dec", icon: <Tv className="size-4" />, details: [{ label: "Limit", value: "Up to ₹649 per debit" }, { label: "From", value: "meera@okhdfcbank" }, { label: "Since", value: "Mar 2025" }] },
+  { id: "spotify", name: "Spotify", amount: 139, frequency: "Monthly", next: "2 Jan", dueThisPeriod: false, icon: <Music className="size-4" />, details: [{ label: "Limit", value: "Up to ₹199 per debit" }, { label: "From", value: "meera@ybl" }] },
+  { id: "cult", name: "cult.fit", amount: 1499, frequency: "Monthly", next: "30 Dec", icon: <Dumbbell className="size-4" />, details: [{ label: "Limit", value: "Up to ₹2,000 per debit" }, { label: "From", value: "meera@okhdfcbank" }] },
   { id: "sip", name: "Axis Bluechip SIP", amount: 5000, frequency: "Monthly", next: "24 Dec", icon: <Zap className="size-4" />, details: [{ label: "Limit", value: "Up to ₹15,000 per debit" }, { label: "From", value: "HDFC •• 4417" }] },
 ];
 
@@ -873,6 +876,76 @@ export function QuickActionsPreview() {
           ]}
         />
       </div>
+    </Surface>
+  );
+}
+
+const ref = () => `HOP${Math.floor(100000 + Math.random() * 900000)}`;
+
+export function CheckoutFlowPreview() {
+  const [fail, setFail] = useState(false);
+  return (
+    <Surface>
+      <CheckoutFlow
+        merchant="Swiggy Instamart"
+        lines={[
+          { label: "14 items", amount: 1240 },
+          { label: "Delivery", amount: 30 },
+          { label: "Handling fee", amount: 29 },
+        ]}
+        methods={METHODS}
+        // In a real app: open the UPI app or your gateway, then confirm with your backend.
+        pay={() => fakeWork(1200).then(() => {
+          if (fail) throw new Error("declined");
+          return { reference: ref() };
+        })}
+      />
+      <label className="mt-4 flex items-center justify-center gap-2 text-[12px] text-[var(--hop-muted)]">
+        <input type="checkbox" checked={fail} onChange={(e) => setFail(e.target.checked)} className="accent-[var(--hop-accent)]" /> Make the payment fail
+      </label>
+    </Surface>
+  );
+}
+
+export function UpgradeFlowPreview() {
+  return (
+    <Surface>
+      <UpgradeFlow
+        currentPlan="free"
+        plans={[
+          { id: "free", name: "Free", monthly: 0, yearly: 0, features: ["3 projects", "Community help"] },
+          { id: "pro", name: "Pro", monthly: 499, yearly: 399, features: ["Unlimited projects", "Priority support", "Custom domain"] },
+          { id: "team", name: "Team", monthly: 999, yearly: 799, features: ["Everything in Pro", "5 seats", "Shared billing"] },
+        ]}
+        methods={METHODS.filter((m) => m.id !== "upi-id").map((m) =>
+          m.kind === "upi" ? { ...m, detail: `${m.title} opens next to set up AutoPay. Approve it there with your UPI PIN.` } : m,
+        )}
+        subscribe={() => fakeWork(1200).then(() => ({ reference: ref() }))}
+      />
+    </Surface>
+  );
+}
+
+export function WalletHomePreview() {
+  const [balance, setBalance] = useState(48250);
+  const [txns, setTxns] = useState<Transaction[]>(FEED_SEED);
+  const [n, setN] = useState(0);
+  return (
+    <Surface>
+      <WalletHome
+        name="Meera"
+        balance={balance}
+        transactions={txns}
+        goal={{ label: "Goa trip in March", saved: 32500, goal: 50000 }}
+        onAction={async (id) => {
+          if (id !== "add") return fakeWork(300);
+          await fakeWork(400);
+          const amount = 2000;
+          setBalance((b) => b + amount);
+          setTxns((t) => [{ id: `add${n}`, title: "Added from HDFC •• 4417", subtitle: "Just now", amount }, ...t]);
+          setN((x) => x + 1);
+        }}
+      />
     </Surface>
   );
 }
