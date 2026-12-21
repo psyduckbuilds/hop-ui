@@ -8,10 +8,10 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/amount-input.json",
-    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/payment-receipt.json",
-    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/status-pill.json",
-    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/swipe-button.json"
+    "https://hop-ui.pages.dev/r/amount-input.json",
+    "https://hop-ui.pages.dev/r/payment-receipt.json",
+    "https://hop-ui.pages.dev/r/status-pill.json",
+    "https://hop-ui.pages.dev/r/swipe-button.json"
   ],
   "files": [
     {

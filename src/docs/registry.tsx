@@ -40,7 +40,8 @@ import flowSrc from "../components/ui/send-money-flow.tsx?raw";
 
 /** GitHub owner/repo where registry.json lives. Update when the GitHub username changes. */
 export const REPO = "psyduckbuilds/hop-ui";
-export const RAW_REGISTRY = `https://raw.githubusercontent.com/${REPO}/main/public/r`;
+export const SITE = "https://hop-ui.pages.dev";
+export const RAW_REGISTRY = `${SITE}/r`;
 
 export interface PropDoc {
   name: string;

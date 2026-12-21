@@ -31,10 +31,8 @@ Demo copy is local and believable: ₹ with en-IN grouping, UPI, Bengaluru place
 
 ## Known gaps / next steps
 
-- [ ] Flow packs (paid): Checkout, Split bill, Subscription upgrade, Request money.
-- [ ] Publish the `cli/` package to npm and make the registry reachable (repo is private).
+- [ ] Ready-made flows (Checkout, Split bill, Subscription upgrade, Request money): interest is collected on the `#request-flows` page (`src/docs/FlowsInterest.tsx`), which posts to a Google Form in the background (no redirect). Hop is free; nothing is sold.
 - [ ] Check the hero's compact (phone) layout on a real narrow screen, and every component at 360px with reduced motion on.
-- [ ] Decide the licence split (README: MIT components and sounds, commercial flow packs). LICENSE is all-rights-reserved until then.
 
 ## Responsive and accessible by default
 
@@ -51,7 +49,7 @@ Click through every state in a browser, check nothing clips after height changes
 ## Distribution
 
 - `registry.json` (shadcn format) builds to `public/r/*.json` and `public/llms.txt` with `npm run registry:build`.
-- `cli/` is the `hop-ui` npm package: `npx hop-ui add <name>` reads `public/r` from GitHub raw. Test locally with `--registry ./public/r`.
+- The repo is private. The site (Cloudflare Pages, https://hop-ui.pages.dev) serves the registry at `/r/*.json`; `cli/` is the `hop-ui` npm package and `npx hop-ui add <name>` reads from there. Test locally with `--registry ./public/r`.
 - Sidebar groups: Getting started, Flows, Money, Confirm, Feedback, Layout, Growth (icons in `GROUP_ICONS` in `App.tsx`).
 - Sound: `src/components/ui/hop-sound.tsx`. Components call `useHopSound()`; add new events to the component's `sounds` entry in `src/docs/registry.tsx`. `npm run sounds` regenerates `sounds/*.wav|mp3`. Keep the rules on the Sounds page (off by default, quieter when frequent, passcode digits share one note, nothing on hover or scroll).
 - README screenshots live in `docs/screenshots/`.

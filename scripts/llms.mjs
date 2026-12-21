@@ -3,8 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const reg = JSON.parse(readFileSync("registry.json", "utf8"));
-const repo = reg.homepage.replace("https://github.com/", "");
-const raw = `https://raw.githubusercontent.com/${repo}/main/public/r`;
+const raw = `${reg.homepage}/r`;
 
 const lines = [
   "# Hop UI",
@@ -15,7 +14,7 @@ const lines = [
   "",
   "- One component: `npx hop-ui add <name>` (copies the file, installs dependencies, adds the colour tokens)",
   "- Everything: `npx hop-ui add --all`. List: `npx hop-ui list`",
-  `- With the shadcn CLI: \`npx shadcn@latest add ${repo}/<name>\``,
+  `- With the shadcn CLI: \`npx shadcn@latest add ${raw}/<name>.json\``,
   `- As a namespace, add to components.json registries: "@hop": "${raw}/{name}.json", then \`npx shadcn@latest add @hop/<name>\``,
   "- Wrap the app once in <MotionConfig reducedMotion=\"user\"> from motion/react.",
   "",

@@ -7,7 +7,7 @@
     "motion"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+    "https://hop-ui.pages.dev/r/hop-sound.json"
   ],
   "files": [
     {

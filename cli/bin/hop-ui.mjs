@@ -15,7 +15,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname, resolve, basename } from "node:path";
 import { spawnSync } from "node:child_process";
 
-const DEFAULT_REGISTRY = "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r";
+const DEFAULT_REGISTRY = "https://hop-ui.pages.dev/r";
 const VERSION = "0.1.0";
 
 // ---------- tiny helpers ----------
@@ -234,7 +234,7 @@ Options
   --no-install       Print the install command instead of running it
   --registry <url>   Use another registry (also HOP_REGISTRY)
 
-Already use shadcn? This works too: npx shadcn@latest add psyduckbuilds/hop-ui/<name>`;
+Already use shadcn? This works too: npx shadcn@latest add https://hop-ui.pages.dev/r/<name>.json`;
 
 const { _: [cmd, ...rest], flags } = parseArgs(process.argv.slice(2));
 if (flags.version) log(VERSION);

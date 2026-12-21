@@ -1,6 +1,6 @@
 # hop-ui
 
-Add [Hop UI](https://github.com/psyduckbuilds/hop-ui) components to a React project.
+Add [Hop UI](https://hop-ui.pages.dev) components to a React project.
 
 ```bash
 npx hop-ui list
@@ -12,7 +12,7 @@ Each component is copied into your components folder as source you own. The CLI 
 
 Options: `--dir`, `--css`, `--overwrite`, `--no-install`, `--registry`.
 
-The registry uses the shadcn format, so `npx shadcn@latest add psyduckbuilds/hop-ui/<name>` works too.
+The registry uses the shadcn format, so `npx shadcn@latest add https://hop-ui.pages.dev/r/<name>.json` works too.
 
 ## Publishing
 

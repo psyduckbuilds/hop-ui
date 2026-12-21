@@ -28,7 +28,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CopyButton } from "./components/ui/copy-button";
 import { ToastProvider } from "./components/ui/toast-stack";
 import { WalletHero } from "./hero/WalletHero";
-import { COMPONENTS, RAW_REGISTRY, REPO, type ComponentDoc } from "./docs/registry";
+import { FlowsInterest } from "./docs/FlowsInterest";
+import { COMPONENTS, RAW_REGISTRY, type ComponentDoc } from "./docs/registry";
 
 const VERSION = "v0.1.0";
 const INSTALL = "npm i motion lucide-react";
@@ -41,6 +42,7 @@ const PAGES: Page[] = [
   { id: "install", name: "Install", group: "Getting started" },
   { id: "principles", name: "Principles", group: "Getting started" },
   { id: "sounds", name: "Sounds", group: "Getting started" },
+  { id: "request-flows", name: "Request a flow", group: "Getting started" },
   ...(["Flows", "Money", "Confirm", "Feedback", "Layout", "Growth"] as const).flatMap((g) =>
     COMPONENTS.filter((c) => c.group === g).map((c) => ({ id: c.id, name: c.name, group: g })),
   ),
@@ -125,6 +127,7 @@ export function App() {
             {page === "install" && <Install />}
             {page === "principles" && <Principles />}
             {page === "sounds" && <Sounds />}
+            {page === "request-flows" && <RequestFlows />}
             {doc && <ComponentPage doc={doc} />}
             <PrevNext prev={PAGES[index - 1]} next={PAGES[index + 1]} />
           </main>
@@ -402,7 +405,7 @@ function Overview() {
             ["Made for money screens", "Not landing-page effects. Amount entry, slide to pay, UPI approval, payment status, receipts, balances."],
             ["Every state, not just the happy one", "Ready, working, done, pending, failed and cancelled all have their own motion and copy."],
             ["India-first defaults", "₹, lakh and crore grouping and UPI wording out of the box. Pass $ and en-US for anywhere else."],
-            ["Whole flows, not just parts", "Send money ships as one component built from the others. Checkout and split bill are next."],
+            ["Whole flows, not just parts", "Send money ships as one component built from the others. Want others? Request a flow."],
             ["Sound, if you want it", "A coin that settles and rings when money lands, a note per keypad digit, a soft shake of the head when something goes wrong. Made in code, off by default."],
           ].map(([t, d]) => (
             <li key={t}>
@@ -415,6 +418,18 @@ function Overview() {
           className="mt-5 inline-flex h-10 items-center rounded-full bg-[var(--hop-ink)] px-4 text-[13px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
         >
           Try the send money flow
+        </a>
+      </Section>
+      <Section title="Ready-made flows">
+        <p>
+          Hop is free. Next could be complete flows like Checkout, Split bill or Subscription upgrade, each with every state
+          designed. Tell us which you'd use and the most-asked get built first.
+        </p>
+        <a
+          href="#request-flows"
+          className="mt-4 inline-flex h-10 items-center rounded-full bg-white px-4 text-[13px] font-medium text-[var(--hop-ink)] ring-1 ring-[var(--hop-line)] outline-none hover:ring-black/15 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+        >
+          Request a flow
         </a>
       </Section>
       <Section title="How you use it">
@@ -467,7 +482,7 @@ function Install() {
       </Section>
       <Section title="Already use shadcn?">
         <p className="mb-3">Hop's registry uses the shadcn format, so the shadcn CLI installs it too:</p>
-        <Code code={`npx shadcn@latest add ${REPO}/step-tray`} label="Copy shadcn example" />
+        <Code code={`npx shadcn@latest add ${RAW_REGISTRY}/step-tray.json`} label="Copy shadcn example" />
         <p className="mt-3 mb-3">Or add Hop as a namespace in your components.json:</p>
         <Code
           label="Copy registry config"
@@ -777,6 +792,15 @@ const { enabled, setEnabled } = useSoundSettings();`}
   );
 }
 
+function RequestFlows() {
+  return (
+    <>
+      <PageHead title="Request a flow" summary="Hop is free. Tell us which complete flows you'd use, and whether a paid version would interest you." />
+      <FlowsInterest />
+    </>
+  );
+}
+
 function Principles() {
   const ideas = [
     { name: "Simplicity", body: "Show one decision at a time. The interface reveals more only when the person asks for it." },
@@ -813,7 +837,7 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="text-[13px] text-[var(--hop-muted)]">
             Adds <code>components/ui/{doc.file}</code>, its dependencies and the colour tokens. With shadcn:{" "}
-            <code>npx shadcn@latest add {REPO}/{doc.id}</code>
+            <code>npx shadcn@latest add {RAW_REGISTRY}/{doc.id}.json</code>
           </p>
           <PromptButton doc={doc} />
         </div>
@@ -934,7 +958,7 @@ function promptFor(doc: ComponentDoc) {
 
 1. Run: npx hop-ui add ${doc.id}
    It adds components/ui/${doc.file}, installs what it needs, and adds the --hop-* CSS variables.
-   (If the project already uses shadcn, npx shadcn@latest add ${REPO}/${doc.id} does the same.)
+   (If the project already uses shadcn, npx shadcn@latest add ${RAW_REGISTRY}/${doc.id}.json does the same.)
 2. Make sure the app is wrapped once in <MotionConfig reducedMotion="user"> from motion/react.
 3. Use it like this:
 

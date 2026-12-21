@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "hop",
-  "homepage": "https://github.com/psyduckbuilds/hop-ui",
+  "homepage": "https://hop-ui.pages.dev",
   "items": [
     {
       "name": "send-money-flow",
@@ -32,10 +32,10 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/amount-input.json",
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/payment-receipt.json",
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/status-pill.json",
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/swipe-button.json"
+        "https://hop-ui.pages.dev/r/amount-input.json",
+        "https://hop-ui.pages.dev/r/payment-receipt.json",
+        "https://hop-ui.pages.dev/r/status-pill.json",
+        "https://hop-ui.pages.dev/r/swipe-button.json"
       ]
     },
     {
@@ -67,7 +67,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -128,7 +128,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -160,7 +160,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -192,7 +192,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -224,7 +224,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -255,7 +255,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -287,7 +287,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -318,8 +318,8 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json",
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/number-ticker.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json",
+        "https://hop-ui.pages.dev/r/number-ticker.json"
       ]
     },
     {
@@ -351,7 +351,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -383,7 +383,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -415,7 +415,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -447,7 +447,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -479,7 +479,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {
@@ -511,8 +511,8 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json",
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/copy-button.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json",
+        "https://hop-ui.pages.dev/r/copy-button.json"
       ]
     },
     {
@@ -544,7 +544,7 @@
         }
       },
       "registryDependencies": [
-        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+        "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
     },
     {

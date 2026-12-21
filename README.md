@@ -33,7 +33,7 @@ Most animated component libraries are built for landing pages: marquees, glowing
 |---|---|
 | **Made for money screens** | Amount entry, slide to pay, UPI approval, payment status, receipts, balances. Not decoration. |
 | **Every state, not just the happy one** | Ready, working, done, pending, failed and cancelled each have their own motion and copy. |
-| **Whole flows, not just parts** | Send money ships as one component built from the others. Checkout and split bill are next. |
+| **Whole flows, not just parts** | Send money ships as one component built from the others. |
 | **India-first defaults** | ₹, lakh and crore grouping (2,48,250) and UPI wording out of the box. Pass `$` and `en-US` for anywhere else. |
 | **Sound, if you want it** | A coin that settles and rings when money lands, a note per keypad digit, soft notes when something goes wrong. Generated in code, off by default. |
 | **You own the code** | One file per component, copied into your project by the CLI. Only `react`, `motion` and `lucide-react`. |
@@ -159,10 +159,10 @@ The CLI copies source files into your components folder (`components.json`'s ui 
 The registry uses the shadcn format, so this works too:
 
 ```bash
-npx shadcn@latest add psyduckbuilds/hop-ui/send-money-flow
+npx shadcn@latest add https://hop-ui.pages.dev/r/send-money-flow.json
 ```
 
-Or add `"@hop": "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/{name}.json"` to `registries` in `components.json` and run `npx shadcn@latest add @hop/send-money-flow`.
+Or add `"@hop": "https://hop-ui.pages.dev/r/{name}.json"` to `registries` in `components.json` and run `npx shadcn@latest add @hop/send-money-flow`.
 
 > The repo is private for now, so both CLIs need it public (or a token) before they can fetch the registry.
 
@@ -239,9 +239,9 @@ docs/screenshots/    images in this README
 
 ## Roadmap
 
-- [ ] **Flow packs (paid):** Checkout, Split bill, Subscription upgrade, Request money
-- [ ] Publish the `hop-ui` CLI to npm (the name was free when checked)
-- [ ] Make the registry public and host the docs on a domain
+- [x] Docs and registry live at [hop-ui.pages.dev](https://hop-ui.pages.dev)
+- [x] `hop-ui` CLI on npm
+- [ ] **Ready-made flows** (Checkout, Split bill, Subscription upgrade, Request money): gauging interest. [Tell us what you'd use](https://hop-ui.pages.dev/#request-flows)
 - [ ] Pricing toggle and morphing icon button
 - [ ] Explore a lighter build without Motion
 
@@ -249,7 +249,7 @@ docs/screenshots/    images in this README
 
 ## Licence and credits
 
-Copyright © 2026 psyduckbuilds. All rights reserved for now; see [LICENSE](LICENSE). The plan is free components and sounds under MIT, with flow packs under a commercial licence.
+Free to use. Components, Hop Sound, the sound files and the CLI are MIT licensed; see [LICENSE](LICENSE). Copyright © 2026 psyduckbuilds.
 
 - `src/stageshow-kit/` is the Stageshow kit by Benji Taylor, MIT licensed (see its `LICENSE`). Brand marks and app icons with other licences were left out.
 - The three design ideas (Simplicity, Fluidity, Delight) come from Benji Taylor's essay "Family Values".

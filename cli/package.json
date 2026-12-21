@@ -20,11 +20,6 @@
     "shadcn",
     "registry"
   ],
-  "homepage": "https://github.com/psyduckbuilds/hop-ui",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/psyduckbuilds/hop-ui.git",
-    "directory": "cli"
-  },
+  "homepage": "https://hop-ui.pages.dev",
   "license": "MIT"
 }

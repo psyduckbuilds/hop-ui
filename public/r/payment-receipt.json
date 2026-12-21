@@ -8,8 +8,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json",
-    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/copy-button.json"
+    "https://hop-ui.pages.dev/r/hop-sound.json",
+    "https://hop-ui.pages.dev/r/copy-button.json"
   ],
   "files": [
     {
