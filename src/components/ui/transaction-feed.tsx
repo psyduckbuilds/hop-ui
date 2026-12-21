@@ -48,8 +48,15 @@ export function TransactionFeed({
   const seen = useRef<Set<string> | null>(null);
   const [fresh, setFresh] = useState<Set<string>>(new Set());
   const [announce, setAnnounce] = useState("");
+  const timers = useRef<number[]>([]);
 
-  const fmt = (n: number) => `${n < 0 ? "−" : "+"}${currency}${Math.abs(n).toLocaleString(locale)}`;
+  useEffect(
+    () => () => timers.current.forEach((t) => window.clearTimeout(t)),
+    [],
+  );
+
+  const fmt = (n: number) =>
+    `${n < 0 ? "−" : "+"}${currency}${Math.abs(n).toLocaleString(locale)}`;
 
   useEffect(() => {
     if (!seen.current) {
@@ -61,11 +68,19 @@ export function TransactionFeed({
     if (!added.length) return;
     const first = added[0];
     play(first.amount >= 0 ? "drip" : "tock");
-    setAnnounce(`${first.amount >= 0 ? "Received" : "Paid"} ${fmt(first.amount).slice(1)} ${first.amount >= 0 ? "from" : "to"} ${first.title}`);
+    setAnnounce(
+      `${first.amount >= 0 ? "Received" : "Paid"} ${fmt(first.amount).slice(1)} ${first.amount >= 0 ? "from" : "to"} ${first.title}`,
+    );
     setFresh((f) => new Set([...f, ...added.map((t) => t.id)]));
+    // Each new row glows for a moment on its own timer, even if more arrive meanwhile.
     const ids = added.map((t) => t.id);
-    const timer = window.setTimeout(() => setFresh((f) => new Set([...f].filter((id) => !ids.includes(id)))), 1600);
-    return () => window.clearTimeout(timer);
+    timers.current.push(
+      window.setTimeout(
+        () =>
+          setFresh((f) => new Set([...f].filter((id) => !ids.includes(id)))),
+        1600,
+      ),
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items]);
 
@@ -77,45 +92,72 @@ export function TransactionFeed({
         {announce}
       </p>
       {shown.length === 0 ? (
-        <p className="py-8 text-center text-[13px] text-[var(--hop-muted)]">{emptyLabel}</p>
+        <p className="py-8 text-center text-[13px] text-[var(--hop-muted)]">
+          {emptyLabel}
+        </p>
       ) : (
         <ul aria-label={label} className="flex flex-col">
-          <AnimatePresence initial={false} mode="popLayout">
+          <AnimatePresence initial={false}>
             {shown.map((t) => {
               const isNew = fresh.has(t.id);
               const credit = t.amount >= 0;
               return (
                 <motion.li
                   key={t.id}
-                  layout
-                  initial={{ opacity: 0, y: -18, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: 10, filter: "blur(4px)" }}
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
                   transition={spring}
-                  className="relative -mx-2 flex items-center gap-3 rounded-xl px-2 py-2.5"
+                  className="-mx-2 overflow-hidden"
                 >
-                  <motion.span
-                    aria-hidden
-                    className="absolute inset-0 rounded-xl"
-                    initial={false}
-                    animate={{ backgroundColor: isNew ? "rgba(36,128,237,0.08)" : "rgba(36,128,237,0)" }}
-                    transition={{ duration: isNew ? 0.2 : 1.2 }}
-                  />
-                  <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--hop-mist)] text-[var(--hop-ink)]">
-                    {t.icon ?? <span className="text-[13px] font-semibold">{t.title.slice(0, 1)}</span>}
-                  </span>
-                  <span className="relative min-w-0 flex-1">
-                    <span className="block truncate text-[14px] font-medium text-[var(--hop-ink)]">{t.title}</span>
-                    {t.subtitle && <span className="block truncate text-[12px] text-[var(--hop-muted)]">{t.subtitle}</span>}
-                  </span>
-                  <span
-                    className={`relative shrink-0 text-[14px] font-semibold tabular-nums ${
-                      credit ? "text-[var(--hop-success-text,#0b7a4c)]" : "text-[var(--hop-ink)]"
-                    }`}
+                  <motion.div
+                    initial={{ y: -14, filter: "blur(4px)" }}
+                    animate={{ y: 0, filter: "blur(0px)" }}
+                    exit={{ y: 8, filter: "blur(4px)" }}
+                    transition={spring}
+                    className="relative flex items-center gap-3 rounded-xl px-2 py-2.5"
                   >
-                    <span className="sr-only">{credit ? "Received " : "Paid "}</span>
-                    {fmt(t.amount)}
-                  </span>
+                    <motion.span
+                      aria-hidden
+                      className="absolute inset-0 rounded-xl"
+                      initial={false}
+                      animate={{
+                        backgroundColor: isNew
+                          ? "rgba(36,128,237,0.08)"
+                          : "rgba(36,128,237,0)",
+                      }}
+                      transition={{ duration: isNew ? 0.2 : 1.2 }}
+                    />
+                    <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--hop-mist)] text-[var(--hop-ink)]">
+                      {t.icon ?? (
+                        <span className="text-[13px] font-semibold">
+                          {t.title.slice(0, 1)}
+                        </span>
+                      )}
+                    </span>
+                    <span className="relative min-w-0 flex-1">
+                      <span className="block truncate text-[14px] font-medium text-[var(--hop-ink)]">
+                        {t.title}
+                      </span>
+                      {t.subtitle && (
+                        <span className="block truncate text-[12px] text-[var(--hop-muted)]">
+                          {t.subtitle}
+                        </span>
+                      )}
+                    </span>
+                    <span
+                      className={`relative shrink-0 text-[14px] font-semibold tabular-nums ${
+                        credit
+                          ? "text-[var(--hop-success-text,#0b7a4c)]"
+                          : "text-[var(--hop-ink)]"
+                      }`}
+                    >
+                      <span className="sr-only">
+                        {credit ? "Received " : "Paid "}
+                      </span>
+                      {fmt(t.amount)}
+                    </span>
+                  </motion.div>
                 </motion.li>
               );
             })}
