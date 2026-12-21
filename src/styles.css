@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@plugin "tailwind-scrollbar-hide";
 
 /* Docs look: Inter on an off-white page, quiet greys, hairline rules.
    Components only read the --hop-* tokens, so changing these rebrands everything. */
@@ -9,9 +10,11 @@
   --hop-paper: #ffffff;
   --hop-ink: #111111; /* headings, primary buttons */
   --hop-body: #333333; /* body text */
-  --hop-muted: #737373; /* secondary text */
+  --hop-muted: #6b6b6b; /* secondary text */
   --hop-line: rgba(0, 0, 0, 0.06); /* hairlines */
-  --hop-accent: #2480ed; /* links, focus rings */
+  --hop-accent: #2480ed;
+  /* Accent for text and links: the brighter accent is below 4.5:1 on white. */
+  --hop-accent-text: #1a6fd6; /* links, focus rings */
   --hop-success: #12a66a;
   --hop-danger: #e5484d;
 }
@@ -43,4 +46,111 @@ pre {
 ::selection {
   background: #ededed;
   color: #111111;
+}
+
+
+/* ---------- Scrollers without scrollbars ----------
+   Scrollbars are hidden with tailwind-scrollbar-hide (`scrollbar-hide`), so every
+   scroller that hides one shows where more content is instead. Horizontal rows
+   fade at the edges; vertical panels get a soft shadow. Both are drawn from the
+   scroller's own scroll position, with a class-based fallback (`more-start`,
+   `more-end`) set by useScrollHints() where scroll-driven animations are missing. */
+
+@property --fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.scroll-fade-x {
+  overflow-x: auto;
+  --fade-size: 2rem;
+  scroll-padding-inline: var(--fade-size);
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-fade-x {
+    animation: hop-fade-start linear both, hop-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+}
+@keyframes hop-fade-start { to { --fade-start: var(--fade-size); } }
+@keyframes hop-fade-end { from { --fade-end: var(--fade-size); } }
+.scroll-fade-x { transition: --fade-start 0.2s, --fade-end 0.2s; }
+.scroll-fade-x.more-start { --fade-start: var(--fade-size); }
+.scroll-fade-x.more-end { --fade-end: var(--fade-size); }
+
+.scroll-shadow-y { overflow-y: auto; }
+.scroll-shadow-y::before,
+.scroll-shadow-y::after {
+  content: "";
+  display: block;
+  position: sticky;
+  block-size: 0.75rem;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+.scroll-shadow-y::before {
+  inset-block-start: 0;
+  margin-block-end: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.12), transparent);
+}
+.scroll-shadow-y::after {
+  inset-block-end: 0;
+  margin-block-start: -0.75rem;
+  background: radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.12), transparent);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-shadow-y::before,
+  .scroll-shadow-y::after { animation: hop-show linear both; animation-timeline: scroll(); }
+  .scroll-shadow-y::before { animation-range: 0 2rem; }
+  .scroll-shadow-y::after { animation-direction: reverse; animation-range: calc(100% - 2rem) 100%; }
+}
+@keyframes hop-show { to { opacity: 1; } }
+.scroll-shadow-y.more-start::before,
+.scroll-shadow-y.more-end::after { opacity: 1; }
+
+/* ---------- Skip link ---------- */
+.skip-link:where(:not(:focus-visible)) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ---------- Text ---------- */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+body { overflow-wrap: break-word; }
+
+/* Keyboard focus that shows in Windows high-contrast mode too (rings are box-shadows). */
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid CanvasText; outline-offset: 2px; }
+}
+
+/* ---------- Phone docs menu (native popover) ---------- */
+.docs-menu {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.18s, translate 0.25s cubic-bezier(0.22, 1, 0.36, 1), display 0.25s, overlay 0.25s;
+  transition-behavior: allow-discrete;
+  overscroll-behavior: contain;
+}
+.docs-menu:not(:popover-open) { opacity: 0; translate: 0 -6px; }
+@starting-style {
+  .docs-menu:popover-open { opacity: 0; translate: 0 -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-menu { transition: none; }
+}
+
+/* The phone header is sticky, so keep focused elements clear of it. */
+@media (width < 48rem) {
+  html { scroll-padding-top: 5.5rem; }
 }

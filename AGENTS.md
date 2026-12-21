@@ -34,6 +34,14 @@ Demo copy is local and believable: ₹ with en-IN grouping, UPI, Bengaluru place
 - [ ] Check the hero's compact (phone) layout on a real narrow screen, and every component at 360px with reduced motion on.
 - [ ] Decide the licence split (README: MIT components and sounds, commercial flow packs). LICENSE is all-rights-reserved until then.
 
+## Responsive and accessible by default
+
+- Scrollbars are hidden with `tailwind-scrollbar-hide` (`scrollbar-hide`), and every hidden-scrollbar scroller shows a hint instead: `scroll-fade-x` for rows and code, `scroll-shadow-y` for the sidebar and phone menu (styles.css), with `useScrollHints()` as the fallback. Code blocks that overflow become focusable regions.
+- Phones get a native-popover page menu from the top bar (`DocsMenu`); the sidebar rail shows from `md`.
+- Components adapt with container queries (`@container`) rather than viewport breakpoints. Drag gestures use `touch-pan-*`, never `touch-none`.
+- Page changes update `document.title` and move focus to `#page-title`; there's a skip link. Use `--hop-accent-text` for accent-coloured text.
+- Audits used: axe-core at 375 and 1280 px, overflow checks from 320 to 1536 px, a keyboard walk-through. The Modern Web Guidance plugin (GoogleChrome) informed the patterns.
+
 ## Before calling any change done
 
 Click through every state in a browser, check nothing clips after height changes, open/close overlays without the page jumping, tab through with a keyboard, check 360px, and run `npm run build` with no errors.

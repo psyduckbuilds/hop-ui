@@ -139,7 +139,7 @@ export function SwipeButton({
         animate={{ opacity: done ? 0 : 1, scale: done ? 0.6 : 1 }}
         transition={spring}
         whileTap={{ scale: 0.94 }}
-        className="absolute grid cursor-grab touch-none place-items-center rounded-full bg-white text-[var(--hop-ink)] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.25)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 active:cursor-grabbing"
+        className="absolute grid cursor-grab touch-pan-y place-items-center rounded-full bg-white text-[var(--hop-ink)] shadow-[0_2px_8px_-2px_rgba(0,0,0,0.25)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 active:cursor-grabbing"
       >
         <ArrowRight className="size-5" />
       </motion.button>

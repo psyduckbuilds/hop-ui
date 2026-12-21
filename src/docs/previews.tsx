@@ -599,7 +599,7 @@ export function FlowPreview() {
   return (
     <Surface className="flex justify-center">
       <SendMoneyFlow
-        recipient={{ name: "Priya Sharma", handle: "priya@okhdfc", color: "#7c5cff" }}
+        recipient={{ name: "Priya Sharma", handle: "priya@okhdfc", color: "#6a46f5" }}
         balance={48250}
         fromAccount="HDFC ••4417"
         verifyPin={(pin) => fakeWork(700).then(() => pin !== "0000")}

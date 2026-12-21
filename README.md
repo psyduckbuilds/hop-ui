@@ -66,7 +66,16 @@ Most animated component libraries are built for landing pages: marquees, glowing
 | | `reorder-list` | Drag rows by a handle; Alt + arrow keys move them too. |
 | **Growth** | `waitlist-input` | Email field that shakes on a bad address and folds into its own confirmation. |
 
-Every component respects `prefers-reduced-motion` through `<MotionConfig reducedMotion="user">`, uses real buttons and inputs, announces state changes, and was checked at 360 px.
+### Accessibility and screen sizes
+
+![Docs on a phone: page menu, rail navigation and stacked props](docs/screenshots/mobile.png)
+
+- Works from 320 px phones to wide desktops; components adapt to the space they're given (container queries), not just the window.
+- Everything works with a keyboard: real buttons and inputs, visible focus rings, arrow keys for tabs, chart and reordering, Enter or Space to slide to pay, Escape to close overlays.
+- The amount field is a real read-only input with `inputMode="none"`, so screen readers announce the amount and phones keep their own keyboard closed in favour of the keypad.
+- Text meets WCAG AA contrast; state changes are announced with live regions; `prefers-reduced-motion` is respected through `<MotionConfig reducedMotion="user">`.
+- Drag gestures only claim the axis they use, so pages still scroll on touch screens.
+- Checked with axe-core at 375 and 1280 px and a keyboard walk-through on every page.
 
 ---
 
@@ -156,9 +165,10 @@ import { MotionConfig } from "motion/react";
 :root {
   --hop-mist: #f5f5f5;    /* quiet fills */
   --hop-ink: #111111;     /* text, primary buttons */
-  --hop-muted: #737373;   /* secondary text */
+  --hop-muted: #6b6b6b;   /* secondary text (4.5:1 on white and mist) */
   --hop-line: rgba(0, 0, 0, 0.06);
   --hop-accent: #2480ed;  /* focus rings, highlights */
+  --hop-accent-text: #1a6fd6; /* accent for text and links */
   --hop-success: #12a66a;
   --hop-danger: #e5484d;
 }

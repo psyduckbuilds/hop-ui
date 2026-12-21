@@ -338,7 +338,7 @@ function PrimaryButton({
       onClick={onClick}
       disabled={disabled}
       whileTap={disabled ? undefined : { scale: 0.97 }}
-      className={`h-12 w-full rounded-full bg-[var(--hop-ink)] text-[15px] font-semibold text-white outline-none transition-opacity focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:opacity-30 ${className}`}
+      className={`h-12 w-full rounded-full bg-[var(--hop-ink)] text-[15px] font-semibold text-white outline-none transition-opacity focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:bg-[var(--hop-mist)] disabled:text-[var(--hop-muted)] ${className}`}
     >
       {children}
     </motion.button>

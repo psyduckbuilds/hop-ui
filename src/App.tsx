@@ -4,6 +4,8 @@ import { SoundProvider, SOUNDS, useHopSound, useSoundSettings, type SoundName, t
 import { Download, Play, RotateCcw, Upload, Volume2, VolumeX } from "lucide-react";
 import { createContext, useContext } from "react";
 import { canSave, saveFile, zip } from "./docs/save-file";
+import { useOverflowsX, useScrollHints } from "./docs/scroll-hints";
+import { ChevronDown, Menu } from "lucide-react";
 
 /** The rendered sound files (sounds/*.mp3), inlined so the docs work offline. */
 const MP3 = import.meta.glob("../sounds/*.mp3", { query: "?inline", import: "default", eager: true }) as Record<string, string>;
@@ -67,6 +69,9 @@ function useHashPage() {
     const on = () => {
       setPage(read());
       window.scrollTo({ top: 0 });
+      document.getElementById("docs-menu")?.hidePopover?.();
+      // Move focus to the new page's heading so keyboard and screen reader users start there.
+      requestAnimationFrame(() => document.getElementById("page-title")?.focus({ preventScroll: true }));
     };
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
@@ -93,11 +98,25 @@ export function App() {
   const index = PAGES.findIndex((p) => p.id === page);
   const doc = COMPONENTS.find((c) => c.id === page);
 
+  useEffect(() => {
+    document.title = page === "overview" ? "Hop UI · Animated React components for money moments" : `${PAGES[index]?.name} · Hop UI`;
+  }, [page, index]);
+
   return (
     <OverrideContext.Provider value={{ overrides, setOverride }}>
     <SoundProvider storageKey="hop-sound" haptics sounds={overrides}>
     <ToastProvider>
-      <div className="mx-auto flex max-w-[960px] gap-14 px-5 sm:px-8">
+      <a
+        href="#page-title"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("page-title")?.focus();
+        }}
+        className="skip-link fixed top-3 left-3 z-50 rounded-full bg-[var(--hop-ink)] px-4 py-2 text-[13px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+      >
+        Skip to content
+      </a>
+      <div className="mx-auto flex max-w-[960px] gap-10 px-5 sm:px-8 lg:gap-14">
         <Sidebar page={page} />
         <div className="min-w-0 flex-1 pb-24">
           <TopBar page={page} />
@@ -119,8 +138,14 @@ export function App() {
 
 function Sidebar({ page }: { page: string }) {
   const groups = [...new Set(PAGES.map((p) => p.group))];
+  const ref = useRef<HTMLElement>(null);
+  useScrollHints(ref, "y");
   return (
-    <aside className="sticky top-0 hidden h-dvh w-[168px] shrink-0 flex-col overflow-y-auto py-10 md:flex">
+    <aside
+      ref={ref}
+      aria-label="Docs sidebar"
+      className="scroll-shadow-y scrollbar-hide sticky top-0 hidden h-dvh w-[168px] shrink-0 flex-col py-10 md:flex"
+    >
       <a href="#overview" className="text-[15px] font-semibold tracking-[-0.2px] text-[var(--hop-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40">
         Hop UI
       </a>
@@ -142,7 +167,20 @@ const RAIL_X = 6;
  * One sidebar group: an icon, a hairline rail with a small curve into each
  * link, and an accent line that grows from the icon down to the open page.
  */
-function RailGroup({ title, icon: Icon, pages, page }: { title: string; icon: LucideIcon; pages: Page[]; page: string }) {
+function RailGroup({
+  title,
+  icon: Icon,
+  pages,
+  page,
+  roomy = false,
+}: {
+  title: string;
+  icon: LucideIcon;
+  pages: Page[];
+  page: string;
+  /** Taller rows for touch, used in the phone menu. */
+  roomy?: boolean;
+}) {
   const list = useRef<HTMLUListElement>(null);
   const [mids, setMids] = useState<number[]>([]);
   const active = pages.findIndex((p) => p.id === page);
@@ -191,7 +229,7 @@ function RailGroup({ title, icon: Icon, pages, page }: { title: string; icon: Lu
               <a
                 href={`#${p.id}`}
                 aria-current={on ? "page" : undefined}
-                className={`block rounded-md py-[3px] pl-[22px] leading-[20px] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50 ${
+                className={`block rounded-md ${roomy ? "py-[10px]" : "py-[3px]"} pl-[22px] leading-[20px] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50 ${
                   on ? "font-medium text-[var(--hop-ink)]" : "text-[var(--hop-muted)] hover:text-[var(--hop-body)]"
                 }`}
               >
@@ -219,34 +257,54 @@ function RailGroup({ title, icon: Icon, pages, page }: { title: string; icon: Lu
 }
 
 function TopBar({ page }: { page: string }) {
+  const current = PAGES.find((p) => p.id === page);
   return (
-    <div className="sticky top-0 z-20 -mx-5 mb-8 bg-[var(--hop-page)]/85 px-5 pt-6 pb-3 backdrop-blur sm:-mx-8 sm:px-8 md:static md:mx-0 md:bg-transparent md:px-0 md:pt-10 md:backdrop-blur-none">
-      <div className="flex max-w-[560px] items-center justify-between gap-4">
-        <span className="text-[13px] text-[var(--hop-muted)]">
-          <span className="font-semibold text-[var(--hop-ink)] md:hidden">Hop UI · </span>
-          {COMPONENTS.length} components, free
+    <header className="sticky top-0 z-20 -mx-5 mb-8 bg-[var(--hop-page)]/85 px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-3 backdrop-blur sm:-mx-8 sm:px-8 md:static md:mx-0 md:bg-transparent md:px-0 md:pt-10 md:pb-0 md:backdrop-blur-none">
+      <div className="flex max-w-[560px] items-center justify-between gap-3">
+        <span className="flex min-w-0 items-center gap-2 text-[13px] text-[var(--hop-muted)]">
+          <a href="#overview" className="shrink-0 rounded font-semibold text-[var(--hop-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 md:hidden">
+            Hop UI
+          </a>
+          <span className="hidden md:inline">{COMPONENTS.length} components, free</span>
+          {/* Phones: the sidebar opens from here as a native popover. */}
+          <button
+            type="button"
+            {...({ popovertarget: "docs-menu" } as Record<string, string>)}
+            aria-controls="docs-menu"
+            className="flex h-9 min-w-0 items-center gap-1 rounded-full bg-[var(--hop-mist)] pr-2.5 pl-3 text-[13px] font-medium text-[var(--hop-ink)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 md:hidden"
+          >
+            <Menu aria-hidden className="size-3.5 shrink-0" />
+            <span className="truncate">{current?.name ?? "Menu"}</span>
+            <ChevronDown aria-hidden className="size-3.5 shrink-0 opacity-60" />
+          </button>
         </span>
-        <span className="flex items-center gap-1 text-[12px] text-[var(--hop-muted)]">
-          <code className="hidden sm:inline">{CLI}</code>
-          <span className="hidden sm:inline-flex">
+        <span className="flex shrink-0 items-center gap-1 text-[12px] text-[var(--hop-muted)]">
+          <code className="hidden lg:inline">{CLI}</code>
+          <span className="hidden lg:inline-flex">
             <CopyButton value={CLI} label="Copy CLI command" className="size-8" />
           </span>
           <SoundToggle />
         </span>
       </div>
-      {/* Phones: the sidebar becomes one scrolling row of pages. */}
-      <nav aria-label="Docs" className="-mx-5 mt-3 flex gap-1 overflow-x-auto px-5 pb-1 md:hidden">
-        {PAGES.map((p) => (
-          <a
-            key={p.id}
-            href={`#${p.id}`}
-            aria-current={p.id === page ? "page" : undefined}
-            className={`shrink-0 rounded-md px-2.5 py-1 text-[13px] whitespace-nowrap ${
-              p.id === page ? "bg-[var(--hop-mist)] text-[var(--hop-body)]" : "text-[var(--hop-muted)]"
-            }`}
-          >
-            {p.name}
-          </a>
+      <DocsMenu page={page} />
+    </header>
+  );
+}
+
+function DocsMenu({ page }: { page: string }) {
+  const groups = [...new Set(PAGES.map((p) => p.group))];
+  const ref = useRef<HTMLDivElement>(null);
+  useScrollHints(ref, "y");
+  return (
+    <div
+      id="docs-menu"
+      ref={ref}
+      {...({ popover: "auto" } as Record<string, string>)}
+      className="docs-menu scroll-shadow-y scrollbar-hide fixed inset-x-3 top-[calc(max(1rem,env(safe-area-inset-top))+3.25rem)] m-0 max-h-[calc(100dvh-5.5rem)] w-auto rounded-2xl bg-white p-5 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.25)] ring-1 ring-black/5 backdrop:bg-black/10 md:hidden"
+    >
+      <nav aria-label="Docs pages" className="flex flex-col gap-6 text-[14px]">
+        {groups.map((g) => (
+          <RailGroup key={g} roomy title={g} icon={GROUP_ICONS[g]} pages={PAGES.filter((p) => p.group === g)} page={page} />
         ))}
       </nav>
     </div>
@@ -256,7 +314,9 @@ function TopBar({ page }: { page: string }) {
 function PageHead({ title, summary }: { title: string; summary: string }) {
   return (
     <header className="mb-8">
-      <h1 className="text-[20px] leading-[28px] font-medium tracking-[-0.4px] text-black/85">{title}</h1>
+      <h1 id="page-title" tabIndex={-1} className="text-[20px] leading-[28px] font-medium tracking-[-0.4px] text-black/85 outline-none">
+        {title}
+      </h1>
       <p className="mt-0.5 text-[14px] text-[var(--hop-muted)]">{summary}</p>
     </header>
   );
@@ -284,9 +344,21 @@ function Stage({ children, caption }: { children: ReactNode; caption?: string })
 }
 
 function Code({ code, label }: { code: string; label: string }) {
+  const oneLine = !code.includes("\n");
+  const ref = useRef<HTMLPreElement>(null);
+  const [overflows, setOverflows] = useState(false);
+  useScrollHints(ref, "x");
+  useOverflowsX(ref, setOverflows);
   return (
     <div className="relative rounded-lg bg-black/[0.025] ring-1 ring-[var(--hop-line)]">
-      <pre className="overflow-x-auto p-4 pr-14 text-[12.5px] leading-[20px] text-black/75">
+      <pre
+        ref={ref}
+        // A block that scrolls sideways must be reachable by keyboard to scroll it.
+        {...(overflows ? { tabIndex: 0, role: "region", "aria-label": label.replace(/^Copy /, "") } : {})}
+        className={`p-4 pr-14 text-[12.5px] leading-[20px] text-black/75 outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 rounded-lg ${
+          oneLine ? "whitespace-pre-wrap [overflow-wrap:anywhere]" : "scroll-fade-x scrollbar-hide"
+        }`}
+      >
         <code>{code}</code>
       </pre>
       <div className="absolute top-2 right-2">
@@ -378,7 +450,7 @@ function Install() {
         <Code code={`npx hop-ui list\nnpx hop-ui add --all`} label="Copy list and add-all commands" />
         <p className="mt-3 text-[13px] text-[var(--hop-muted)]">
           Files land in your components.json ui folder if you have one, otherwise src/components/ui. Existing files are
-          kept unless you pass --overwrite.
+          kept unless you pass <code className="whitespace-nowrap">--overwrite</code>.
         </p>
       </Section>
       <Section title="Already use shadcn?">
@@ -421,9 +493,10 @@ function Install() {
   --hop-mist: #f5f5f5;
   --hop-ink: #111111;
   --hop-body: #333333;
-  --hop-muted: #737373;
+  --hop-muted: #6b6b6b;
   --hop-line: rgba(0, 0, 0, 0.06);
   --hop-accent: #2480ed;
+  --hop-accent-text: #1a6fd6;
   --hop-success: #12a66a;
   --hop-danger: #e5484d;
 }`}
@@ -527,7 +600,7 @@ function SoundRow({ name, meaning, character, first }: { name: SoundName; meanin
             <code className="text-[13px] font-medium text-[var(--hop-ink)]">{name}</code>
             <span className="text-[13px] text-[var(--hop-body)]">{meaning}</span>
             {replaced && (
-              <span className="rounded-full bg-[var(--hop-accent)]/10 px-2 py-px text-[11px] font-medium text-[var(--hop-accent)]">
+              <span className="rounded-full bg-[var(--hop-accent)]/10 px-2 py-px text-[11px] font-medium text-[var(--hop-accent-text)]">
                 Your file
               </span>
             )}
@@ -752,32 +825,54 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
         </Section>
       )}
       <Section title="Props">
-        <div className="overflow-x-auto rounded-lg bg-white ring-1 ring-[var(--hop-line)]">
-          <table className="w-full text-left text-[13px]">
-            <thead className="text-[12px] text-[var(--hop-muted)]">
-              <tr>
-                <th className="px-4 py-2.5 font-medium">Prop</th>
-                <th className="px-4 py-2.5 font-medium">Type</th>
-                <th className="px-4 py-2.5 font-medium">Default</th>
-              </tr>
-            </thead>
-            <tbody>
-              {doc.props.map((p) => (
-                <tr key={p.name} className="border-t border-[var(--hop-line)] align-top">
-                  <td className="px-4 py-3">
-                    <code className="font-medium text-[var(--hop-ink)]">{p.name}</code>
-                    <p className="mt-0.5 text-[12px] leading-[18px] text-[var(--hop-muted)]">{p.description}</p>
-                  </td>
-                  <td className="px-4 py-3">
-                    <code className="text-[12px] text-black/75">{p.type}</code>
-                  </td>
-                  <td className="px-4 py-3">
-                    <code className="text-[12px] text-[var(--hop-muted)]">{p.default ?? "required"}</code>
-                  </td>
+        {/* A table when there's room; stacked cards in a narrow column. */}
+        <div className="@container">
+          <div className="overflow-hidden rounded-lg bg-white ring-1 ring-[var(--hop-line)] @max-[30rem]:hidden">
+            <table className="w-full text-left text-[13px]">
+              <caption className="sr-only">{doc.name} props</caption>
+              <thead className="text-[12px] text-[var(--hop-muted)]">
+                <tr>
+                  <th scope="col" className="px-4 py-2.5 font-medium">Prop</th>
+                  <th scope="col" className="px-4 py-2.5 font-medium">Type</th>
+                  <th scope="col" className="px-4 py-2.5 font-medium">Default</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {doc.props.map((p) => (
+                  <tr key={p.name} className="border-t border-[var(--hop-line)] align-top">
+                    <th scope="row" className="px-4 py-3 font-normal">
+                      <code className="font-medium text-[var(--hop-ink)]">{p.name}</code>
+                      <p className="mt-0.5 text-[12px] leading-[18px] text-[var(--hop-muted)]">{p.description}</p>
+                    </th>
+                    <td className="px-4 py-3">
+                      <code className="text-[12px] [overflow-wrap:anywhere] text-black/75">{p.type}</code>
+                    </td>
+                    <td className="px-4 py-3">
+                      <code className="text-[12px] text-[var(--hop-muted)]">{p.default ?? "required"}</code>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <ul className="hidden flex-col gap-2 @max-[30rem]:flex" aria-label={`${doc.name} props`}>
+            {doc.props.map((p) => (
+              <li key={p.name} className="rounded-lg bg-white px-4 py-3 text-[13px] ring-1 ring-[var(--hop-line)]">
+                <code className="font-medium text-[var(--hop-ink)]">{p.name}</code>
+                <p className="mt-0.5 text-[12px] leading-[18px] text-[var(--hop-muted)]">{p.description}</p>
+                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[12px]">
+                  <dt className="text-[var(--hop-muted)]">Type</dt>
+                  <dd>
+                    <code className="[overflow-wrap:anywhere] text-black/75">{p.type}</code>
+                  </dd>
+                  <dt className="text-[var(--hop-muted)]">Default</dt>
+                  <dd>
+                    <code className="text-[var(--hop-muted)]">{p.default ?? "required"}</code>
+                  </dd>
+                </dl>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
       <Section title="Notes">
@@ -813,7 +908,7 @@ function PrevNext({ prev, next }: { prev?: Page; next?: Page }) {
         <span />
       )}
       {next && (
-        <a href={`#${next.id}`} className="flex items-center gap-1.5 text-[var(--hop-accent)] hover:text-[#0065d6]">
+        <a href={`#${next.id}`} className="flex items-center gap-1.5 text-[var(--hop-accent-text)] hover:underline underline-offset-2">
           {next.name} <ArrowRight className="size-4" aria-hidden />
         </a>
       )}

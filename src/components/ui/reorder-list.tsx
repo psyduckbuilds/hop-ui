@@ -78,7 +78,7 @@ function Row<T>({ item, label, onMove, children }: { item: T; label: string; onM
         aria-label={`${label}. Hold Alt and press up or down to move.`}
         onPointerDown={(e) => controls.start(e)}
         onKeyDown={onKeyDown}
-        className="grid h-9 w-7 shrink-0 cursor-grab touch-none place-items-center rounded-lg text-black/30 outline-none hover:text-black/60 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 active:cursor-grabbing"
+        className="grid h-9 w-7 shrink-0 cursor-grab touch-pan-x place-items-center rounded-lg text-black/30 outline-none hover:text-black/60 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 active:cursor-grabbing"
       >
         <GripVertical className="size-4" />
       </button>

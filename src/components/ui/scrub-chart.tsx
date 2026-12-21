@@ -130,7 +130,7 @@ export function ScrubChart({
         onPointerUp={(e) => e.pointerType !== "mouse" && setActive(null)}
         onKeyDown={onKeyDown}
         onBlur={() => setActive(null)}
-        className="relative cursor-crosshair touch-none rounded-lg outline-none select-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+        className="relative cursor-crosshair touch-pan-y rounded-lg outline-none select-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
         style={{ height }}
       >
         {width > 0 && (

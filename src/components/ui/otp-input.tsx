@@ -105,7 +105,7 @@ export function OtpInput({
 
   return (
     <div className={`flex flex-col items-center ${className}`}>
-      <div ref={scope} className="relative flex gap-2">
+      <div ref={scope} className="relative flex w-full max-w-[19.5rem] justify-center gap-1.5 sm:gap-2">
         <input
           ref={input}
           value={code}
@@ -140,7 +140,7 @@ export function OtpInput({
               key={i}
               animate={status === "success" ? { scale: [1, 1.12, 1] } : { scale: 1 }}
               transition={{ ...spring, delay: status === "success" ? i * 0.05 : 0 }}
-              className={`relative grid h-14 w-11 place-items-center rounded-xl text-[22px] font-semibold tabular-nums ring-1 transition-colors duration-200 ${tone}`}
+              className={`relative grid h-14 max-w-11 min-w-8 flex-1 place-items-center rounded-xl text-[22px] font-semibold tabular-nums ring-1 transition-colors duration-200 ${tone}`}
               style={{ transitionDelay: status === "success" ? `${i * 50}ms` : "0ms" }}
               aria-hidden
             >
@@ -208,7 +208,7 @@ export function OtpInput({
                     onResend?.();
                     setLeft(resendAfter);
                   }}
-                  className="rounded font-medium text-[var(--hop-accent)] outline-none hover:underline focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50"
+                  className="rounded font-medium text-[var(--hop-accent-text,#1a6fd6)] outline-none hover:underline focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50"
                 >
                   Resend code
                 </button>

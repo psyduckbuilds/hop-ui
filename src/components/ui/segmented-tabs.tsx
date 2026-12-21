@@ -45,7 +45,7 @@ export function SegmentedTabs<T extends string>({ tabs, value, onChange, label, 
     <div
       role="tablist"
       aria-label={label}
-      className={`inline-flex rounded-full bg-[var(--hop-mist)] p-1 ${className}`}
+      className={`@container inline-flex rounded-full bg-[var(--hop-mist)] p-1 ${className}`}
     >
       {tabs.map((tab, i) => {
         const selected = tab.value === value;
@@ -64,7 +64,7 @@ export function SegmentedTabs<T extends string>({ tabs, value, onChange, label, 
               onChange(tab.value);
             }}
             onKeyDown={(e) => onKeyDown(e, i)}
-            className={`relative flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap outline-none transition-colors duration-200 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${
+            className={`relative flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-2 text-sm @[20rem]:px-4 font-medium whitespace-nowrap outline-none transition-colors duration-200 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${
               selected ? "text-[var(--hop-ink)]" : "text-[var(--hop-muted)] hover:text-[var(--hop-ink)]"
             }`}
           >
@@ -76,9 +76,10 @@ export function SegmentedTabs<T extends string>({ tabs, value, onChange, label, 
                 style={{ borderRadius: 999 }}
               />
             )}
-            <span className="relative flex items-center gap-1.5">
-              {tab.icon}
-              {tab.label}
+            <span className="relative flex min-w-0 items-center gap-1.5">
+              {/* Icons step aside when the row is tight, so labels never clip. */}
+              {tab.icon && <span className="hidden shrink-0 @[22rem]:inline-flex">{tab.icon}</span>}
+              <span className="truncate">{tab.label}</span>
             </span>
           </button>
         );

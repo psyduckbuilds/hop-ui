@@ -117,16 +117,20 @@ export function AmountInput({
 
   return (
     <div className={`flex w-full flex-col items-center ${className}`}>
-      <div
-        role="textbox"
-        tabIndex={0}
-        aria-label={label}
-        aria-valuetext={`${currency}${text}`}
-        aria-invalid={over}
-        aria-describedby={hintId}
-        onKeyDown={onKeyDown}
-        className="rounded-2xl px-3 outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
-      >
+      <div className="relative rounded-2xl px-3 has-[input:focus-visible]:ring-4 has-[input:focus-visible]:ring-[var(--hop-accent)]/40">
+        {/* A real input, read-only, so screen readers announce the amount and
+            keyboards can type into it, while inputMode="none" keeps the phone's
+            own keyboard closed in favour of the keypad below. */}
+        <input
+          readOnly
+          inputMode="none"
+          value={`${currency}${text}`}
+          aria-label={label}
+          aria-invalid={over}
+          aria-describedby={hintId}
+          onKeyDown={onKeyDown}
+          className="absolute inset-0 z-10 w-full cursor-default bg-transparent text-transparent caret-transparent opacity-0 outline-none"
+        />
         <motion.div
           ref={scope}
           animate={{ fontSize: size }}

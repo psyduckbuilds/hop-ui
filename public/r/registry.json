@@ -22,11 +22,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -56,11 +57,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -86,11 +88,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       }
     },
@@ -113,11 +116,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -143,11 +147,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -173,11 +178,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -203,11 +209,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -232,11 +239,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -262,11 +270,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -291,11 +300,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -322,11 +332,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -352,11 +363,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -382,11 +394,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -412,11 +425,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -442,11 +456,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -472,11 +487,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -503,11 +519,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       },
       "registryDependencies": [
@@ -530,11 +547,12 @@
         "light": {
           "hop-mist": "#f5f5f5",
           "hop-ink": "#111111",
-          "hop-muted": "#737373",
+          "hop-muted": "#6b6b6b",
           "hop-accent": "#2480ed",
           "hop-success": "#12a66a",
           "hop-danger": "#e5484d",
-          "hop-line": "rgba(0, 0, 0, 0.06)"
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6"
         }
       }
     }
