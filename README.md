@@ -2,6 +2,8 @@
 
 **Animated React components for the moments money moves.**
 
+**[Docs and live demos](https://hop-ui.pages.dev)** · [Send money flow](https://hop-ui.pages.dev/#send-money-flow) · [Install](https://hop-ui.pages.dev/#install) · [Sounds](https://hop-ui.pages.dev/#sounds) · [Request a flow](https://hop-ui.pages.dev/#request-flows) · [llms.txt](https://hop-ui.pages.dev/llms.txt) · [@anandcodes on X](https://x.com/anandcodes)
+
 Amount keypads, slide to pay, a UPI approval handoff, payment status, receipts, balances and a complete send money flow, each with every state designed from ready to failed. Plus Hop Sound: small sounds made in code for those same moments.
 
 ![Hop UI docs overview](docs/screenshots/overview.png)
@@ -164,7 +166,7 @@ npx shadcn@latest add https://hop-ui.pages.dev/r/send-money-flow.json
 
 Or add `"@hop": "https://hop-ui.pages.dev/r/{name}.json"` to `registries` in `components.json` and run `npx shadcn@latest add @hop/send-money-flow`.
 
-> The repo is private for now, so both CLIs need it public (or a token) before they can fetch the registry.
+> The registry is served from the docs site, so both work without access to this repo.
 
 ### By hand
 
