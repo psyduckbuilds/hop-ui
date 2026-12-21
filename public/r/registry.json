@@ -668,6 +668,38 @@
       "registryDependencies": [
         "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
+    },
+    {
+      "name": "payment-approval",
+      "type": "registry:ui",
+      "title": "Payment approval",
+      "description": "A request to spend money that waits for a yes, then folds into a single row. UI only: onApprove hands off to your gateway or UPI.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/payment-approval.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#6b6b6b",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
+        }
+      },
+      "registryDependencies": [
+        "https://hop-ui.pages.dev/r/hop-sound.json"
+      ]
     }
   ],
   "description": "Animated React components for the moments money moves: amount entry, slide to pay, UPI approval, payment status, receipts. UI only; works with your payment gateway."

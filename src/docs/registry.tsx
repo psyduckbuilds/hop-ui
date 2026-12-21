@@ -21,6 +21,7 @@ import {
   PricingPreview,
   SavingsPreview,
   FeedPreview,
+  ApprovalPreview,
 } from "./previews";
 
 import actionButtonSrc from "../components/ui/action-button.tsx?raw";
@@ -43,6 +44,7 @@ import flowSrc from "../components/ui/send-money-flow.tsx?raw";
 import pricingSrc from "../components/ui/pricing-toggle.tsx?raw";
 import savingsSrc from "../components/ui/savings-goal.tsx?raw";
 import feedSrc from "../components/ui/transaction-feed.tsx?raw";
+import approvalSrc from "../components/ui/payment-approval.tsx?raw";
 
 /** GitHub owner/repo where registry.json lives. Update when the GitHub username changes. */
 export const REPO = "psyduckbuilds/hop-ui";
@@ -292,6 +294,51 @@ const [amount, setAmount] = useState("");
       "For sign-in codes and your app's own passcode only. Never collect a UPI PIN, ATM PIN or card OTP here: UPI PINs are entered on NPCI's secure screen (through your PSP SDK or UPI app) and card OTPs on the bank's 3-D Secure page.",
       'One real input under the boxes, with autocomplete="one-time-code", so iOS and Android offer the code from SMS.',
       "A wrong code clears itself after the shake and focus stays put, ready for the next try.",
+    ],
+  },
+  {
+    id: "payment-approval",
+    group: "Confirm",
+    sounds: [
+      { event: "Paid", sound: "paid" },
+      { event: "Declined or expired", sound: "tock" },
+      { event: "Payment failed", sound: "wrong" },
+    ],
+    name: "Payment approval",
+    summary: "A request to spend money that waits for a yes, then folds into a single row.",
+    file: "payment-approval.tsx",
+    source: approvalSrc,
+    Preview: ApprovalPreview,
+    caption: "An agent asks to pay ₹1,299. Pay or decline (or press Esc) and the card folds into one row. Reset to try again.",
+    usage: `import { PaymentApproval } from "@/components/ui/payment-approval";
+
+<PaymentApproval
+  requester={{ name: "Shopping agent", note: "Asked just now" }}
+  payee={{ name: "Swiggy Instamart", note: "swiggy@axl" }}
+  amount={1299}
+  reason="Weekly groceries"
+  limitNote="Over your ₹1,000 auto-pay limit, so it's asking you."
+  limitTone="over"
+  expiresIn={300}
+  // Hand off to your gateway or UPI approval. Hop never moves money.
+  onApprove={() => payments.approve(requestId)}
+  onDecline={() => payments.decline(requestId)}
+/>`,
+    props: [
+      { name: "requester / payee", type: "{ name, note?, icon? }", description: "Who is asking and who gets the money." },
+      { name: "amount", type: "number", description: "How much." },
+      { name: "onApprove", type: "() => Promise", description: "Do the payment through your gateway or UPI. Reject to show an error and keep the card open." },
+      { name: "onDecline / onExpire", type: "() => void", default: "—", description: "Called when they decline or time runs out." },
+      { name: "reason / details", type: "string / { label, value }[]", default: "—", description: "Why, and any extra rows." },
+      { name: "limitNote / limitTone", type: 'string / "ok" | "over"', default: "—", description: "A line about limits; over tints it as a warning." },
+      { name: "expiresIn", type: "number", default: "—", description: "Seconds until the request expires. Turns red in the last 30." },
+      { name: "currency / locale", type: "string / string", default: '"₹" / "en-IN"', description: "Formatting." },
+    ],
+    notes: [
+      "UI only: Pay calls onApprove, where your gateway or the person's UPI app does the real approval.",
+      "With focus inside the card, Esc declines and Cmd or Ctrl + Enter pays.",
+      "The button keeps one name through the action: Pay ₹1,299, Paying, then Paid ₹1,299.",
+      "After an answer the card becomes one row and takes focus, so screen readers hear the result.",
     ],
   },
   {

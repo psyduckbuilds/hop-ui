@@ -126,8 +126,12 @@ pre {
 }
 
 /* ---------- Text ---------- */
-h1, h2, h3 { text-wrap: balance; }
-p, li { text-wrap: pretty; }
+/* text-wrap-style, not the text-wrap shorthand: the shorthand also resets
+   text-wrap-mode, which would undo truncate and whitespace-nowrap. */
+@layer base {
+  h1, h2, h3 { text-wrap-style: balance; }
+  p, li { text-wrap-style: pretty; }
+}
 body { overflow-wrap: break-word; }
 
 /* Keyboard focus that shows in Windows high-contrast mode too (rings are box-shadows). */

@@ -79,6 +79,7 @@ Most animated component libraries are built for landing pages: marquees, glowing
 | | `transaction-feed` | Activity list where new payments slide in at the top; money in is green. |
 | **Confirm** | `otp-input` | Sign-in code or app passcode boxes. Paste and SMS autofill work, wrong shakes and clears, right goes green box by box. Not for UPI PINs or card OTPs. |
 | | `swipe-button` | Slide to confirm, springs back if you let go early. Enter or Space for keyboard users. |
+| | `payment-approval` | A request to spend money (an AI agent, family, a UPI collect) that waits for a yes, counts down, then folds into one row. |
 | | `action-button` | One button for ready → working → done or error. |
 | | `status-pill` | Dark pill that follows a task through its states, reshaping to fit each. |
 | **Feedback** | `toast-stack` | Stacked toasts that fan out on hover. |

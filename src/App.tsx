@@ -24,12 +24,13 @@ function useCanSave() {
   return ok;
 }
 import { Bell, Check, Compass, IndianRupee, LayoutPanelTop, Megaphone, MessageSquareText, ShieldCheck, Workflow, type LucideIcon } from "lucide-react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { CopyButton } from "./components/ui/copy-button";
 import { ToastProvider } from "./components/ui/toast-stack";
 import { WalletHero } from "./hero/WalletHero";
 import { FlowsInterest } from "./docs/FlowsInterest";
-import { COMPONENTS, RAW_REGISTRY, type ComponentDoc } from "./docs/registry";
+import { GUIDANCE } from "./docs/guidance";
+import { COMPONENTS, RAW_REGISTRY, SITE, type ComponentDoc } from "./docs/registry";
 
 const VERSION = "v0.1.0";
 const INSTALL = "npm i motion lucide-react";
@@ -845,6 +846,28 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
           <Preview />
         </Stage>
       </Section>
+      {GUIDANCE[doc.id] && (
+        <Section title="When to use">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg bg-white p-4 ring-1 ring-[var(--hop-line)]">
+              <p className="font-medium text-[var(--hop-ink)]">Use it for</p>
+              <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 marker:text-[var(--hop-muted)]">
+                {GUIDANCE[doc.id].use.map((u) => (
+                  <li key={u}>{u}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-lg bg-white p-4 ring-1 ring-[var(--hop-line)]">
+              <p className="font-medium text-[var(--hop-ink)]">Reach for something else</p>
+              <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 marker:text-[var(--hop-muted)]">
+                {GUIDANCE[doc.id].avoid.map((u) => (
+                  <li key={u}>{u}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Section>
+      )}
       <Section title="Install">
         <Code code={`npx hop-ui add ${doc.id}`} label={`Copy ${doc.name} install command`} />
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -967,11 +990,11 @@ function PrevNext({ prev, next }: { prev?: Page; next?: Page }) {
 }
 
 function promptFor(doc: ComponentDoc) {
-  return `Add the ${doc.name} component from Hop UI to this project.
+  return `Add the ${doc.name} component from Hop UI (free React motion components, ${SITE}) to this project.
 
-1. Run: npx hop-ui add ${doc.id}
-   It adds components/ui/${doc.file}, installs what it needs, and adds the --hop-* CSS variables.
-   (If the project already uses shadcn, npx shadcn@latest add ${RAW_REGISTRY}/${doc.id}.json does the same.)
+1. Run: npx shadcn@latest add ${RAW_REGISTRY}/${doc.id}.json
+   It adds components/ui/${doc.file}, the components it builds on, and the --hop-* CSS variables.
+   It needs motion and lucide-react; install them if the project doesn't have them.
 2. Make sure the app is wrapped once in <MotionConfig reducedMotion="user"> from motion/react.
 3. Use it like this:
 
@@ -980,31 +1003,82 @@ ${doc.usage}
 Keep its spring motion, labels and accessibility attributes as they are.`;
 }
 
-/** Copies a ready-made prompt for a coding agent. */
+const OPEN_IN = [
+  { name: "Claude", url: (p: string) => `https://claude.ai/new?q=${encodeURIComponent(p)}` },
+  { name: "ChatGPT", url: (p: string) => `https://chatgpt.com/?q=${encodeURIComponent(p)}` },
+  { name: "Cursor", url: (p: string) => `https://cursor.com/link/prompt?text=${encodeURIComponent(p)}` },
+  { name: "v0", url: (p: string) => `https://v0.dev/chat?q=${encodeURIComponent(p)}` },
+];
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const t = document.createElement("textarea");
+    t.value = text;
+    document.body.appendChild(t);
+    t.select();
+    document.execCommand("copy");
+    t.remove();
+  }
+}
+
+/** Copies a ready-made prompt for a coding agent, or opens it in one. */
 function PromptButton({ doc }: { doc: ComponentDoc }) {
   const [done, setDone] = useState(false);
+  const menuId = `open-in-${doc.id}`;
+  const btn =
+    "inline-flex h-8 items-center gap-1.5 rounded-md bg-white px-2.5 text-[13px] text-[var(--hop-body)] ring-1 ring-[var(--hop-line)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50";
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(promptFor(doc));
-    } catch {
-      const t = document.createElement("textarea");
-      t.value = promptFor(doc);
-      document.body.appendChild(t);
-      t.select();
-      document.execCommand("copy");
-      t.remove();
-    }
+    await copyText(promptFor(doc));
     setDone(true);
     window.setTimeout(() => setDone(false), 1600);
   }
   return (
-    <button
-      type="button"
-      onClick={copy}
-      className="inline-flex h-8 items-center gap-1.5 rounded-md bg-white px-2.5 text-[13px] text-[var(--hop-body)] ring-1 ring-[var(--hop-line)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-2 focus-visible:ring-[var(--hop-accent)]/50"
-    >
-      {done ? <Check className="size-3.5 text-[var(--hop-success)]" aria-hidden /> : <MessageSquareText className="size-3.5" aria-hidden />}
-      {done ? "Prompt copied" : "Copy prompt"}
-    </button>
+    <div className="flex items-center gap-1.5">
+      <button type="button" onClick={copy} className={btn}>
+        {done ? <Check className="size-3.5 text-[var(--hop-success)]" aria-hidden /> : <MessageSquareText className="size-3.5" aria-hidden />}
+        {done ? "Prompt copied" : "Copy prompt"}
+      </button>
+      <button
+        type="button"
+        {...({ popovertarget: menuId } as Record<string, string>)}
+        onClick={(e) => {
+          // Place the menu under the button; works without CSS anchor positioning.
+          const r = e.currentTarget.getBoundingClientRect();
+          const m = document.getElementById(menuId);
+          if (m) {
+            m.style.top = `${r.bottom + 6}px`;
+            m.style.left = `${Math.max(8, r.right - 176)}px`;
+          }
+        }}
+        className={btn}
+        aria-label={`Open in an AI tool, with the ${doc.name} prompt`}
+      >
+        Open in <ChevronDown className="size-3.5" aria-hidden />
+      </button>
+      <div
+        id={menuId}
+        {...({ popover: "auto" } as Record<string, string>)}
+        className="fixed m-0 w-44 rounded-lg bg-white p-1 text-[13px] shadow-[0_8px_30px_-8px_rgba(17,17,17,0.25)] ring-1 ring-[var(--hop-line)] [inset:auto]"
+      >
+        <p className="px-2 pt-1 pb-1.5 text-[11px] text-[var(--hop-muted)]">Opens with the prompt filled in. It's also copied, in case a tool doesn't fill it.</p>
+        {OPEN_IN.map((t) => (
+          <a
+            key={t.name}
+            href={t.url(promptFor(doc))}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => {
+              copyText(promptFor(doc));
+              document.getElementById(menuId)?.hidePopover?.();
+            }}
+            className="flex h-8 items-center justify-between rounded-md px-2 text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-mist)] focus-visible:bg-[var(--hop-mist)]"
+          >
+            {t.name} <ArrowUpRight className="size-3.5 text-[var(--hop-muted)]" aria-hidden />
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }

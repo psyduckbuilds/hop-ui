@@ -19,9 +19,10 @@ import { useToast } from "../components/ui/toast-stack";
 import { ExpandCardList } from "../components/ui/expand-card";
 import { StepTray } from "../components/ui/step-tray";
 import { PricingToggle } from "../components/ui/pricing-toggle";
+import { PaymentApproval } from "../components/ui/payment-approval";
 import { SavingsGoal } from "../components/ui/savings-goal";
 import { TransactionFeed, type Transaction } from "../components/ui/transaction-feed";
-import { Coffee, Plane, ShoppingBag, Zap } from "lucide-react";
+import { Coffee, Plane, ShoppingBag, Sparkles, Zap } from "lucide-react";
 
 // Small product previews that host each live component on its docs page.
 
@@ -717,6 +718,45 @@ export function FeedPreview() {
         }
       />
       <TransactionFeed items={items} max={4} />
+    </Surface>
+  );
+}
+
+export function ApprovalPreview() {
+  const [key, setKey] = useState(0);
+  return (
+    <Surface>
+      <SurfaceHead
+        title="Shopping agent"
+        meta={
+          <button
+            type="button"
+            onClick={() => setKey((k) => k + 1)}
+            className="h-8 rounded-full px-3 text-[12px] font-medium text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+          >
+            Reset
+          </button>
+        }
+      />
+      <p className="mb-3 w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-[var(--hop-mist)] px-3 py-2 text-[13px] text-[var(--hop-body)]">
+        Your weekly groceries are in the cart. I need your OK to pay.
+      </p>
+      <PaymentApproval
+        key={key}
+        requester={{ name: "Shopping agent", note: "Asked just now", icon: <Sparkles className="size-4" /> }}
+        payee={{ name: "Swiggy Instamart", note: "swiggy@axl", icon: <ShoppingBag className="size-5" /> }}
+        amount={1299}
+        reason="Weekly groceries, same as last time plus coffee beans."
+        details={[
+          { label: "Items", value: "14" },
+          { label: "Deliver to", value: "Home, Indiranagar" },
+        ]}
+        limitNote="Over your ₹1,000 auto-pay limit, so it's asking you."
+        limitTone="over"
+        expiresIn={300}
+        // In a real app: open your gateway or UPI approval here.
+        onApprove={() => fakeWork(1300)}
+      />
     </Surface>
   );
 }

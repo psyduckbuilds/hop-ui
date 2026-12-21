@@ -33,6 +33,7 @@
 - [Savings goal](https://hop-ui.pages.dev/r/savings-goal.json): A ring that fills toward a goal, lights up milestones and celebrates when you get there. Install: `npx hop-ui add savings-goal`
 - [Transaction feed](https://hop-ui.pages.dev/r/transaction-feed.json): An activity list where new payments slide in at the top and the list makes room. Install: `npx hop-ui add transaction-feed`
 - [Pricing toggle](https://hop-ui.pages.dev/r/pricing-toggle.json): The monthly / yearly switch: a sliding pill, a savings badge that pops, prices that roll. Install: `npx hop-ui add pricing-toggle`
+- [Payment approval](https://hop-ui.pages.dev/r/payment-approval.json): A request to spend money that waits for a yes, then folds into a single row. UI only: onApprove hands off to your gateway or UPI. Install: `npx hop-ui add payment-approval`
 
 ## Rules for agents
 
