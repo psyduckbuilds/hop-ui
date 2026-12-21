@@ -700,6 +700,135 @@
       "registryDependencies": [
         "https://hop-ui.pages.dev/r/hop-sound.json"
       ]
+    },
+    {
+      "name": "payment-picker",
+      "type": "registry:ui",
+      "title": "Payment picker",
+      "description": "Choose how to pay, UPI first. The chosen method opens to say what happens next.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/payment-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#6b6b6b",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
+        }
+      },
+      "registryDependencies": [
+        "https://hop-ui.pages.dev/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:ui",
+      "title": "Card stack",
+      "description": "Saved cards as a stack. Tap one and it slides to the top while the rest make room. Masked numbers only.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card-stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#6b6b6b",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
+        }
+      },
+      "registryDependencies": [
+        "https://hop-ui.pages.dev/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "autopay-list",
+      "type": "registry:ui",
+      "title": "AutoPay list",
+      "description": "Standing payments like UPI AutoPay, with what's due this month on top. Pause one and the total rolls down.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/autopay-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#6b6b6b",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
+        }
+      },
+      "registryDependencies": [
+        "https://hop-ui.pages.dev/r/hop-sound.json",
+        "https://hop-ui.pages.dev/r/number-ticker.json"
+      ]
+    },
+    {
+      "name": "quick-actions",
+      "type": "registry:ui",
+      "title": "Quick actions",
+      "description": "The things you can do with a payment in one row. The one you point at grows to show its name and confirms in place.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/quick-actions.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#6b6b6b",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)",
+          "hop-accent-text": "#1a6fd6",
+          "hop-success-text": "#0b7a4c"
+        }
+      },
+      "registryDependencies": [
+        "https://hop-ui.pages.dev/r/hop-sound.json"
+      ]
     }
   ],
   "description": "Animated React components for the moments money moves: amount entry, slide to pay, UPI approval, payment status, receipts. UI only; works with your payment gateway."

@@ -84,4 +84,20 @@ export const GUIDANCE: Record<string, { use: string[]; avoid: string[] }> = {
     use: ["Someone or something asks to spend money and a person should say yes first: an AI agent, a family member, a UPI collect request", "Requests that expire if nobody answers"],
     avoid: ["Payments the person started themselves: use Swipe button or Send money flow", "Many requests at once that people triage in bulk: use a list with bulk actions"],
   },
+  "payment-picker": {
+    use: ["Checkout screens where people choose UPI, a saved card or netbanking", "Settings where people pick a default way to pay"],
+    avoid: ["Typing a new card number: use your gateway's secure card fields", "Just two options: Segmented tabs is lighter"],
+  },
+  "card-stack": {
+    use: ["A wallet or cards screen where people pick which saved card to use or manage", "Showing a few cards with one in focus"],
+    avoid: ["More than about six cards: use a list", "Adding a new card: that's your gateway's secure form"],
+  },
+  "autopay-list": {
+    use: ["UPI AutoPay mandates, subscriptions and SIPs that debit on a schedule", "Letting people pause a standing payment and see the month change"],
+    avoid: ["Payments that already happened: use Transaction feed", "One-off scheduled payments: a simple list with a date is enough"],
+  },
+  "quick-actions": {
+    use: ["Three to five actions on a payment, receipt or contact: pay again, split, share, report", "Tight spaces where icons fit but labels don't, all the time"],
+    avoid: ["One main action: use a normal button", "Actions people need to read before choosing: show full labels"],
+  },
 };

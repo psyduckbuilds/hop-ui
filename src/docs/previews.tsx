@@ -20,9 +20,13 @@ import { ExpandCardList } from "../components/ui/expand-card";
 import { StepTray } from "../components/ui/step-tray";
 import { PricingToggle } from "../components/ui/pricing-toggle";
 import { PaymentApproval } from "../components/ui/payment-approval";
+import { PaymentPicker, type PaymentMethod } from "../components/ui/payment-picker";
+import { CardStack, type SavedCard } from "../components/ui/card-stack";
+import { AutopayList, type Mandate } from "../components/ui/autopay-list";
+import { QuickActions } from "../components/ui/quick-actions";
 import { SavingsGoal } from "../components/ui/savings-goal";
 import { TransactionFeed, type Transaction } from "../components/ui/transaction-feed";
-import { Coffee, Plane, ShoppingBag, Sparkles, Zap } from "lucide-react";
+import { Building2, Download as DownloadIcon, Flag, Share2, Users, Coffee, CreditCard, Dumbbell, Music, Plane, ShoppingBag, Smartphone, Sparkles, Tv, Zap } from "lucide-react";
 
 // Small product previews that host each live component on its docs page.
 
@@ -757,6 +761,118 @@ export function ApprovalPreview() {
         // In a real app: open your gateway or UPI approval here.
         onApprove={() => fakeWork(1300)}
       />
+    </Surface>
+  );
+}
+
+const Mono = ({ t, bg, fg = "#fff" }: { t: string; bg: string; fg?: string }) => (
+  <span className="grid size-full place-items-center text-[12px] font-bold" style={{ background: bg, color: fg }} aria-hidden>
+    {t}
+  </span>
+);
+
+const METHODS: PaymentMethod[] = [
+  { id: "phonepe", kind: "upi", title: "PhonePe", subtitle: "anand@ybl", tag: "Last used", icon: <Mono t="P" bg="#ece9f6" fg="#3d2a73" />, detail: "PhonePe opens next. Approve ₹1,299 there with your UPI PIN." },
+  { id: "gpay", kind: "upi", title: "Google Pay", subtitle: "anand@okhdfcbank", icon: <Mono t="G" bg="#e9eef6" fg="#23406e" />, detail: "Google Pay opens next. Approve ₹1,299 there with your UPI PIN." },
+  { id: "upi-id", kind: "upi", title: "Another UPI ID", subtitle: "We'll send a request to it", icon: <Smartphone className="size-4" />, detail: "Enter your UPI ID on the next screen. The request expires in 5 minutes." },
+  { id: "hdfc", kind: "card", title: "HDFC Millennia •• 4417", subtitle: "Visa, expires 08/28", icon: <CreditCard className="size-4" />, detail: "Your bank may ask for an OTP on its own secure page." },
+  { id: "nb", kind: "netbanking", title: "Netbanking", subtitle: "All major banks", icon: <Building2 className="size-4" />, detail: "You'll sign in on your bank's website to approve." },
+  { id: "paylater", kind: "other", title: "Pay later", subtitle: "Not available for this order", icon: <Sparkles className="size-4" />, disabled: true },
+];
+
+export function PickerPreview() {
+  const [value, setValue] = useState("phonepe");
+  const chosen = METHODS.find((m) => m.id === value)!;
+  return (
+    <Surface>
+      <SurfaceHead title="Pay ₹1,299" meta="Swiggy Instamart" />
+      <PaymentPicker methods={METHODS} value={value} onChange={setValue} />
+      <motion.button
+        type="button"
+        whileTap={{ scale: 0.97 }}
+        className="mt-4 h-12 w-full rounded-full bg-[var(--hop-ink)] text-[14px] font-medium text-white outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+      >
+        Pay ₹1,299 with {chosen.kind === "card" ? "card" : chosen.title}
+      </motion.button>
+    </Surface>
+  );
+}
+
+const CARDS: SavedCard[] = [
+  { id: "hdfc", name: "HDFC Millennia", last4: "4417", network: "VISA", expiry: "08/28", tag: "Default", background: "linear-gradient(135deg,#0f2f5c,#1d5fa8)" },
+  { id: "icici", name: "ICICI Amazon Pay", last4: "9021", network: "VISA", expiry: "02/29", background: "linear-gradient(135deg,#1c1c1e,#4a4a52)" },
+  { id: "sbi", name: "SBI SimplyCLICK", last4: "3310", network: "RuPay", expiry: "11/27", background: "linear-gradient(135deg,#0b6b63,#29a08f)" },
+  { id: "axis", name: "Axis Flipkart", last4: "7755", network: "Mastercard", expiry: "05/30", background: "linear-gradient(135deg,#7a1f3d,#c2456b)" },
+];
+
+export function CardStackPreview() {
+  const [value, setValue] = useState("hdfc");
+  const card = CARDS.find((c) => c.id === value)!;
+  return (
+    <Surface>
+      <SurfaceHead title="Your cards" meta={`${CARDS.length} saved`} />
+      <div className="mx-auto max-w-[320px]">
+        <CardStack cards={CARDS} value={value} onChange={setValue} />
+      </div>
+      <p className="mt-4 text-center text-[13px] text-[var(--hop-muted)]" aria-live="polite">
+        {card.name} •• {card.last4}
+      </p>
+    </Surface>
+  );
+}
+
+const MANDATES: Mandate[] = [
+  { id: "netflix", name: "Netflix", amount: 649, frequency: "Monthly", next: "28 Dec", icon: <Tv className="size-4" />, details: [{ label: "Limit", value: "Up to ₹649 per debit" }, { label: "From", value: "anand@okhdfcbank" }, { label: "Since", value: "Mar 2025" }] },
+  { id: "spotify", name: "Spotify", amount: 139, frequency: "Monthly", next: "2 Jan", dueThisPeriod: false, icon: <Music className="size-4" />, details: [{ label: "Limit", value: "Up to ₹199 per debit" }, { label: "From", value: "anand@ybl" }] },
+  { id: "cult", name: "cult.fit", amount: 1499, frequency: "Monthly", next: "30 Dec", icon: <Dumbbell className="size-4" />, details: [{ label: "Limit", value: "Up to ₹2,000 per debit" }, { label: "From", value: "anand@okhdfcbank" }] },
+  { id: "sip", name: "Axis Bluechip SIP", amount: 5000, frequency: "Monthly", next: "24 Dec", icon: <Zap className="size-4" />, details: [{ label: "Limit", value: "Up to ₹15,000 per debit" }, { label: "From", value: "HDFC •• 4417" }] },
+];
+
+export function AutopayPreview() {
+  const [list, setList] = useState(MANDATES);
+  return (
+    <Surface>
+      <SurfaceHead
+        title="UPI AutoPay"
+        meta={
+          <button
+            type="button"
+            onClick={() => setList(MANDATES)}
+            className="h-8 rounded-full px-3 text-[12px] font-medium text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+          >
+            Reset
+          </button>
+        }
+      />
+      <AutopayList
+        mandates={list}
+        onPauseChange={(id, paused) => setList((l) => l.map((m) => (m.id === id ? { ...m, paused } : m)))}
+        onRevoke={(id) => setList((l) => l.filter((m) => m.id !== id))}
+      />
+    </Surface>
+  );
+}
+
+export function QuickActionsPreview() {
+  return (
+    <Surface>
+      <div className="flex flex-col items-center py-2 text-center">
+        <span className="grid size-11 place-items-center rounded-full bg-[var(--hop-mist)] text-[15px] font-semibold text-[var(--hop-ink)]">R</span>
+        <p className="mt-3 text-[13px] text-[var(--hop-muted)]">Paid to Rahul Verma</p>
+        <p className="text-[28px] leading-tight font-semibold tracking-[-0.03em] text-[var(--hop-ink)]">₹450</p>
+        <p className="text-[12px] text-[var(--hop-muted)]">Today, 8:42 PM, cab split</p>
+        <QuickActions
+          className="mt-5"
+          label="Payment actions"
+          actions={[
+            { id: "again", label: "Pay again", icon: <Repeat />, done: "Opening", onSelect: () => fakeWork(400) },
+            { id: "split", label: "Split", icon: <Users />, done: "Split sent", onSelect: () => fakeWork(500) },
+            { id: "share", label: "Share receipt", icon: <Share2 />, done: "Receipt shared", onSelect: () => fakeWork(300) },
+            { id: "save", label: "Download", icon: <DownloadIcon />, done: "Saved", onSelect: () => fakeWork(300) },
+            { id: "report", label: "Report", icon: <Flag />, tone: "danger", done: "Reported", onSelect: () => fakeWork(400) },
+          ]}
+        />
+      </div>
     </Surface>
   );
 }

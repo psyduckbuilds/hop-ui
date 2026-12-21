@@ -22,6 +22,10 @@ import {
   SavingsPreview,
   FeedPreview,
   ApprovalPreview,
+  PickerPreview,
+  CardStackPreview,
+  AutopayPreview,
+  QuickActionsPreview,
 } from "./previews";
 
 import actionButtonSrc from "../components/ui/action-button.tsx?raw";
@@ -45,6 +49,10 @@ import pricingSrc from "../components/ui/pricing-toggle.tsx?raw";
 import savingsSrc from "../components/ui/savings-goal.tsx?raw";
 import feedSrc from "../components/ui/transaction-feed.tsx?raw";
 import approvalSrc from "../components/ui/payment-approval.tsx?raw";
+import pickerSrc from "../components/ui/payment-picker.tsx?raw";
+import cardStackSrc from "../components/ui/card-stack.tsx?raw";
+import autopaySrc from "../components/ui/autopay-list.tsx?raw";
+import quickActionsSrc from "../components/ui/quick-actions.tsx?raw";
 
 /** GitHub owner/repo where registry.json lives. Update when the GitHub username changes. */
 export const REPO = "psyduckbuilds/hop-ui";
@@ -339,6 +347,144 @@ const [amount, setAmount] = useState("");
       "With focus inside the card, Esc declines and Cmd or Ctrl + Enter pays.",
       "The button keeps one name through the action: Pay ₹1,299, Paying, then Paid ₹1,299.",
       "After an answer the card becomes one row and takes focus, so screen readers hear the result.",
+    ],
+  },
+  {
+    id: "payment-picker",
+    group: "Confirm",
+    sounds: [{ event: "Method chosen", sound: "tap" }],
+    name: "Payment picker",
+    summary: "Choose how to pay, UPI first. The chosen method opens to say what happens next.",
+    file: "payment-picker.tsx",
+    source: pickerSrc,
+    Preview: PickerPreview,
+    caption: "Pick a method. The highlight slides over and the row explains the next screen. Arrow keys work too.",
+    usage: `import { PaymentPicker } from "@/components/ui/payment-picker";
+
+const [method, setMethod] = useState("phonepe");
+
+<PaymentPicker
+  value={method}
+  onChange={setMethod}
+  methods={[
+    { id: "phonepe", kind: "upi", title: "PhonePe", subtitle: "anand@ybl",
+      detail: "PhonePe opens next. Approve there with your UPI PIN." },
+    { id: "hdfc", kind: "card", title: "HDFC Millennia •• 4417", subtitle: "Expires 08/28" },
+    { id: "nb", kind: "netbanking", title: "Netbanking" },
+  ]}
+/>`,
+    props: [
+      { name: "methods", type: "PaymentMethod[]", description: "{ id, kind, title, subtitle?, detail?, tag?, icon?, disabled? }. kind is upi, card, netbanking, wallet or other." },
+      { name: "value / onChange", type: "string / (id) => void", description: "The chosen method." },
+      { name: "headings", type: "Partial<Record<kind, string>>", default: "UPI, Cards…", description: "Rename group headings, or pass an empty string to hide one." },
+      { name: "label", type: "string", default: '"Payment method"', description: "Name for screen readers." },
+    ],
+    notes: [
+      "A radio group: arrow keys, Home and End move between methods, and disabled ones are skipped.",
+      "Show saved methods by name and last four digits only. Card numbers and UPI PINs are entered on your gateway's or the UPI app's own screen.",
+      "Put the method in the pay button too, e.g. Pay ₹1,299 with PhonePe.",
+    ],
+  },
+  {
+    id: "card-stack",
+    group: "Money",
+    sounds: [{ event: "Card pulled to the top", sound: "slot" }],
+    name: "Card stack",
+    summary: "Saved cards as a stack. Tap one and it slides to the top while the rest make room.",
+    file: "card-stack.tsx",
+    source: cardStackSrc,
+    Preview: CardStackPreview,
+    caption: "Tap a card below the top one. It slides up and opens; the others settle into tabs. Arrow keys cycle.",
+    usage: `import { CardStack } from "@/components/ui/card-stack";
+
+<CardStack
+  value={cardId}
+  onChange={setCardId}
+  cards={[
+    { id: "hdfc", name: "HDFC Millennia", last4: "4417", network: "VISA", expiry: "08/28",
+      tag: "Default", background: "linear-gradient(135deg,#0f2f5c,#1d5fa8)" },
+    { id: "sbi", name: "SBI SimplyCLICK", last4: "3310", network: "RuPay" },
+  ]}
+/>`,
+    props: [
+      { name: "cards", type: "SavedCard[]", description: "{ id, name, last4, network?, expiry?, background?, color?, tag? }. Last four digits only." },
+      { name: "value / onChange", type: "string / (id) => void", description: "The open card." },
+      { name: "peek", type: "number", default: "44", description: "How much of each closed card shows, in px." },
+      { name: "label", type: "string", default: '"Saved cards"', description: "Name for screen readers." },
+    ],
+    notes: [
+      "Sizes itself to its container (container query units), so it fits a phone or a sidebar.",
+      "Each card is a radio with a full spoken name, e.g. HDFC Millennia, VISA ending 4417, expires 08/28.",
+      "Never pass a full card number. The component only has room for the last four.",
+    ],
+  },
+  {
+    id: "autopay-list",
+    group: "Money",
+    sounds: [
+      { event: "Paused or revoked", sound: "tock" },
+      { event: "Resumed", sound: "pop" },
+    ],
+    name: "AutoPay list",
+    summary: "Standing payments like UPI AutoPay, with what's due this month on top. Pause one and the total rolls down.",
+    file: "autopay-list.tsx",
+    source: autopaySrc,
+    Preview: AutopayPreview,
+    caption: "Pause a mandate and watch the total roll. Open one to see its limit; Revoke asks once, inline.",
+    usage: `import { AutopayList } from "@/components/ui/autopay-list";
+
+<AutopayList
+  mandates={mandates}
+  // Do the real change with your PSP or bank here.
+  onPauseChange={(id, paused) => api.setMandatePaused(id, paused)}
+  onRevoke={(id) => api.revokeMandate(id)}
+/>`,
+    props: [
+      { name: "mandates", type: "Mandate[]", description: "{ id, name, amount, frequency, next, paused?, dueThisPeriod?, details?, icon? }." },
+      { name: "onPauseChange", type: "(id, paused) => void", description: "Pause or resume. Update your list when it succeeds." },
+      { name: "onRevoke", type: "(id) => void", default: "—", description: "Revoke for good. Leave out to hide Revoke." },
+      { name: "totalLabel", type: "string", default: '"Due this month"', description: "Label above the total." },
+      { name: "currency / locale", type: "string / string", default: '"₹" / "en-IN"', description: "Formatting." },
+    ],
+    notes: [
+      "The total counts mandates that aren't paused and are due this period, and rolls with Number ticker, which installs with it.",
+      "Pause buttons are toggle buttons (aria-pressed) with the mandate in their name, e.g. Pause Netflix.",
+      "Revoke is destructive, so it asks once inline and says what happens: future debits stop.",
+    ],
+  },
+  {
+    id: "quick-actions",
+    group: "Layout",
+    sounds: [
+      { event: "An action finished", sound: "pop" },
+      { event: "An action failed", sound: "wrong" },
+    ],
+    name: "Quick actions",
+    summary: "The things you can do with a payment in one row. The one you point at grows to show its name and confirms in place.",
+    file: "quick-actions.tsx",
+    source: quickActionsSrc,
+    Preview: QuickActionsPreview,
+    caption: "Point at or tab to an icon: it grows to show its name. Click it and the label confirms, like Receipt shared.",
+    usage: `import { QuickActions } from "@/components/ui/quick-actions";
+import { Repeat, Share2, Flag } from "lucide-react";
+
+<QuickActions
+  label="Payment actions"
+  actions={[
+    { id: "again", label: "Pay again", icon: <Repeat />, onSelect: payAgain },
+    { id: "share", label: "Share receipt", icon: <Share2 />, done: "Receipt shared", onSelect: share },
+    { id: "report", label: "Report", icon: <Flag />, tone: "danger", done: "Reported", onSelect: report },
+  ]}
+/>`,
+    props: [
+      { name: "actions", type: "QuickAction[]", description: "{ id, label, icon, done?, tone?, onSelect }. onSelect can return a promise; a rejection plays the error sound." },
+      { name: "primary", type: "string", default: "first action", description: "Whose label shows when nothing is pointed at." },
+      { name: "label", type: "string", default: '"Actions"', description: "Name for the toolbar." },
+    ],
+    notes: [
+      "A toolbar: Tab reaches it once, then arrow keys, Home and End move between actions.",
+      "Icon-only actions keep their name for screen readers, and the result is announced.",
+      "Keep it to five actions or fewer so it fits a phone.",
     ],
   },
   {

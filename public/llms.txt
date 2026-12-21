@@ -34,6 +34,10 @@
 - [Transaction feed](https://hop-ui.pages.dev/r/transaction-feed.json): An activity list where new payments slide in at the top and the list makes room. Install: `npx hop-ui add transaction-feed`
 - [Pricing toggle](https://hop-ui.pages.dev/r/pricing-toggle.json): The monthly / yearly switch: a sliding pill, a savings badge that pops, prices that roll. Install: `npx hop-ui add pricing-toggle`
 - [Payment approval](https://hop-ui.pages.dev/r/payment-approval.json): A request to spend money that waits for a yes, then folds into a single row. UI only: onApprove hands off to your gateway or UPI. Install: `npx hop-ui add payment-approval`
+- [Payment picker](https://hop-ui.pages.dev/r/payment-picker.json): Choose how to pay, UPI first. The chosen method opens to say what happens next. Install: `npx hop-ui add payment-picker`
+- [Card stack](https://hop-ui.pages.dev/r/card-stack.json): Saved cards as a stack. Tap one and it slides to the top while the rest make room. Masked numbers only. Install: `npx hop-ui add card-stack`
+- [AutoPay list](https://hop-ui.pages.dev/r/autopay-list.json): Standing payments like UPI AutoPay, with what's due this month on top. Pause one and the total rolls down. Install: `npx hop-ui add autopay-list`
+- [Quick actions](https://hop-ui.pages.dev/r/quick-actions.json): The things you can do with a payment in one row. The one you point at grows to show its name and confirms in place. Install: `npx hop-ui add quick-actions`
 
 ## Rules for agents
 

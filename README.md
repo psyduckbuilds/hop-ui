@@ -77,9 +77,12 @@ Most animated component libraries are built for landing pages: marquees, glowing
 | | `scrub-chart` | Drag across a price chart; the value rolls to the point under your finger. |
 | | `savings-goal` | A ring that fills toward a goal; milestones light up and reaching it gets a small burst. |
 | | `transaction-feed` | Activity list where new payments slide in at the top; money in is green. |
+| | `card-stack` | Saved cards as a stack; the one you tap slides to the top and opens. Masked numbers only. |
+| | `autopay-list` | UPI AutoPay and subscriptions with what's due this month; pausing one rolls the total down. |
 | **Confirm** | `otp-input` | Sign-in code or app passcode boxes. Paste and SMS autofill work, wrong shakes and clears, right goes green box by box. Not for UPI PINs or card OTPs. |
 | | `swipe-button` | Slide to confirm, springs back if you let go early. Enter or Space for keyboard users. |
 | | `payment-approval` | A request to spend money (an AI agent, family, a UPI collect) that waits for a yes, counts down, then folds into one row. |
+| | `payment-picker` | Choose how to pay, UPI first; the chosen method opens to say what happens next. |
 | | `action-button` | One button for ready → working → done or error. |
 | | `status-pill` | Dark pill that follows a task through its states, reshaping to fit each. |
 | **Feedback** | `toast-stack` | Stacked toasts that fan out on hover. |
@@ -88,6 +91,7 @@ Most animated component libraries are built for landing pages: marquees, glowing
 | | `step-tray` | Bottom tray for multi-step decisions; height follows content. |
 | | `expand-card` | A row grows into a full card in place. |
 | | `reorder-list` | Drag rows by a handle; Alt + arrow keys move them too. |
+| | `quick-actions` | A row of icon actions; the one you point at grows to show its name and confirms in place. |
 | **Growth** | `waitlist-input` | Email field that shakes on a bad address and folds into its own confirmation. |
 | | `pricing-toggle` | Monthly / yearly switch with a sliding pill and a savings badge that pops; pair with number-ticker. |
 
