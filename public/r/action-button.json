@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "action-button",
+  "title": "Action button",
+  "description": "One button for the whole life of an action: ready, working, done.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/action-button.tsx",
+      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { Check, Loader2, X } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\ntype Status = \"idle\" | \"loading\" | \"success\" | \"error\";\n\nexport interface ActionButtonProps {\n  /** Label shown before the action runs, e.g. \"Pay ₹499\". */\n  label: string;\n  /** Label while the action runs, e.g. \"Paying\". */\n  loadingLabel?: string;\n  /** Label after success, e.g. \"Paid\". Keep it the past tense of `label`. */\n  successLabel?: string;\n  /** Label after failure, e.g. \"Try again\". */\n  errorLabel?: string;\n  /** The async work. Resolve for success, reject for error. */\n  onAction: () => Promise<unknown>;\n  /** How long the success or error state stays before resetting (ms). */\n  resetAfter?: number;\n  className?: string;\n}\n\nconst spring = { type: \"spring\", bounce: 0.25, duration: 0.45 } as const;\n\n/**\n * One button, three states. The button resizes smoothly to fit each label\n * and the content swaps vertically, so the person always sees what changed.\n */\nexport function ActionButton({\n  label,\n  loadingLabel = \"Working\",\n  successLabel = \"Done\",\n  errorLabel = \"Try again\",\n  onAction,\n  resetAfter = 1800,\n  className = \"\",\n}: ActionButtonProps) {\n  const [status, setStatus] = useState<Status>(\"idle\");\n  const play = useHopSound();\n\n  async function run() {\n    if (status === \"loading\") return;\n    setStatus(\"loading\");\n    play(\"tap\");\n    try {\n      await onAction();\n      setStatus(\"success\");\n      play(\"success\");\n    } catch {\n      setStatus(\"error\");\n      play(\"wrong\");\n    }\n    window.setTimeout(() => setStatus(\"idle\"), resetAfter);\n  }\n\n  const content = {\n    idle: { icon: null, text: label },\n    loading: { icon: <Loader2 className=\"size-4 animate-spin\" aria-hidden />, text: loadingLabel },\n    success: { icon: <Check className=\"size-4\" strokeWidth={3} aria-hidden />, text: successLabel },\n    error: { icon: <X className=\"size-4\" strokeWidth={3} aria-hidden />, text: errorLabel },\n  }[status];\n\n  const tone = {\n    idle: \"bg-[var(--hop-ink)] text-white\",\n    loading: \"bg-[var(--hop-ink)] text-white/80\",\n    success: \"bg-[var(--hop-success)] text-white\",\n    error: \"bg-[var(--hop-danger)] text-white\",\n  }[status];\n\n  return (\n    <motion.button\n      type=\"button\"\n      layout\n      transition={spring}\n      onClick={run}\n      aria-live=\"polite\"\n      aria-busy={status === \"loading\"}\n      whileTap={{ scale: 0.96 }}\n      className={`relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full px-6 font-semibold transition-colors duration-300 outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${tone} ${className}`}\n      style={{ borderRadius: 999 }}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={status}\n          layout\n          initial={{ y: 24, opacity: 0, filter: \"blur(4px)\" }}\n          animate={{ y: 0, opacity: 1, filter: \"blur(0px)\" }}\n          exit={{ y: -24, opacity: 0, filter: \"blur(4px)\" }}\n          transition={spring}\n          className=\"flex items-center gap-2 whitespace-nowrap\"\n        >\n          {content.icon}\n          {content.text}\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hop-mist": "#f5f5f5",
+      "hop-ink": "#111111",
+      "hop-muted": "#737373",
+      "hop-accent": "#2480ed",
+      "hop-success": "#12a66a",
+      "hop-danger": "#e5484d",
+      "hop-line": "rgba(0, 0, 0, 0.06)"
+    }
+  },
+  "type": "registry:ui"
+}

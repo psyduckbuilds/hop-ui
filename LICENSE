@@ -1,0 +1,11 @@
+Copyright (c) 2026 psyduckbuilds. All rights reserved.
+
+This repository and its contents, including the components in src/components/ui,
+the Hop Sound engine and the files in sounds/, may not be copied, modified,
+distributed or used without written permission from the copyright holder.
+
+Third-party material keeps its own licence:
+
+- src/stageshow-kit/ is the Stageshow kit by Benji Taylor, MIT licensed.
+  See src/stageshow-kit/LICENSE.
+- Dependencies installed from npm are covered by their own licences.

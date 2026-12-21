@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-tabs",
+  "title": "Segmented tabs",
+  "description": "The selected pill slides between tabs, and the content follows in the same direction.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/segmented-tabs.tsx",
+      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { useId, useRef, type KeyboardEvent, type ReactNode } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\nexport interface SegmentedTab<T extends string> {\n  value: T;\n  label: string;\n  /** Optional icon shown before the label. */\n  icon?: ReactNode;\n}\n\nexport interface SegmentedTabsProps<T extends string> {\n  tabs: SegmentedTab<T>[];\n  /** The selected tab's value. */\n  value: T;\n  onChange: (value: T) => void;\n  /** Name for the tab list, read by screen readers, e.g. \"Wallet actions\". */\n  label: string;\n  className?: string;\n}\n\nconst spring = { type: \"spring\", bounce: 0.2, duration: 0.45 } as const;\n\n/**\n * A row of tabs where the selected pill slides to the tab you pick instead of\n * jumping. Arrow keys move between tabs. Pair it with TabSwap so the content\n * slides in the same direction as the pill.\n */\nexport function SegmentedTabs<T extends string>({ tabs, value, onChange, label, className = \"\" }: SegmentedTabsProps<T>) {\n  const pillId = useId();\n  const play = useHopSound();\n  const refs = useRef<(HTMLButtonElement | null)[]>([]);\n\n  function onKeyDown(e: KeyboardEvent, index: number) {\n    const step = e.key === \"ArrowRight\" ? 1 : e.key === \"ArrowLeft\" ? -1 : 0;\n    if (!step) return;\n    e.preventDefault();\n    const next = (index + step + tabs.length) % tabs.length;\n    onChange(tabs[next].value);\n    play(\"pop\", next);\n    refs.current[next]?.focus();\n  }\n\n  return (\n    <div\n      role=\"tablist\"\n      aria-label={label}\n      className={`inline-flex rounded-full bg-[var(--hop-mist)] p-1 ${className}`}\n    >\n      {tabs.map((tab, i) => {\n        const selected = tab.value === value;\n        return (\n          <button\n            key={tab.value}\n            ref={(el) => {\n              refs.current[i] = el;\n            }}\n            type=\"button\"\n            role=\"tab\"\n            aria-selected={selected}\n            tabIndex={selected ? 0 : -1}\n            onClick={() => {\n              if (!selected) play(\"pop\", i);\n              onChange(tab.value);\n            }}\n            onKeyDown={(e) => onKeyDown(e, i)}\n            className={`relative flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap outline-none transition-colors duration-200 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${\n              selected ? \"text-[var(--hop-ink)]\" : \"text-[var(--hop-muted)] hover:text-[var(--hop-ink)]\"\n            }`}\n          >\n            {selected && (\n              <motion.span\n                layoutId={pillId}\n                transition={spring}\n                className=\"absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06),0_2px_8px_-2px_rgba(0,0,0,0.08)]\"\n                style={{ borderRadius: 999 }}\n              />\n            )}\n            <span className=\"relative flex items-center gap-1.5\">\n              {tab.icon}\n              {tab.label}\n            </span>\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n\nexport interface TabSwapProps {\n  /** Index of the selected tab. Content slides left when it grows, right when it shrinks. */\n  index: number;\n  children: ReactNode;\n  className?: string;\n}\n\n/**\n * Swaps tab content with a slide whose direction matches the move: going to a\n * tab on the right slides the new content in from the right.\n */\nexport function TabSwap({ index, children, className = \"\" }: TabSwapProps) {\n  const prev = useRef(index);\n  const direction = index >= prev.current ? 1 : -1;\n  prev.current = index;\n\n  return (\n    <div className={`relative overflow-hidden ${className}`}>\n      <AnimatePresence mode=\"popLayout\" initial={false} custom={direction}>\n        <motion.div\n          key={index}\n          custom={direction}\n          variants={{\n            enter: (d: number) => ({ x: 48 * d, opacity: 0, filter: \"blur(4px)\" }),\n            center: { x: 0, opacity: 1, filter: \"blur(0px)\" },\n            exit: (d: number) => ({ x: -48 * d, opacity: 0, filter: \"blur(4px)\" }),\n          }}\n          initial=\"enter\"\n          animate=\"center\"\n          exit=\"exit\"\n          transition={spring}\n          role=\"tabpanel\"\n        >\n          {children}\n        </motion.div>\n      </AnimatePresence>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hop-mist": "#f5f5f5",
+      "hop-ink": "#111111",
+      "hop-muted": "#737373",
+      "hop-accent": "#2480ed",
+      "hop-success": "#12a66a",
+      "hop-danger": "#e5484d",
+      "hop-line": "rgba(0, 0, 0, 0.06)"
+    }
+  },
+  "type": "registry:ui"
+}

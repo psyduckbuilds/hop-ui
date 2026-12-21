@@ -1,0 +1,32 @@
+{
+  "name": "hop-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Copy-paste React components that feel alive. Built on simplicity, fluidity and delight.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "registry:build": "npx shadcn@latest build --output public/r && node scripts/llms.mjs",
+    "sounds": "node scripts/sounds.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "node-web-audio-api": "^2.3.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "vite-plugin-singlefile": "^2.1.0"
+  }
+}

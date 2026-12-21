@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy button",
+  "description": "The copy icon turns into a check, then quietly turns back.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/copy-button.tsx",
+      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { Check, Copy } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\nexport interface CopyButtonProps {\n  /** The text to put on the clipboard. */\n  value: string;\n  /** Accessible label, e.g. \"Copy install command\". */\n  label?: string;\n  className?: string;\n}\n\n/** Copies text and morphs its icon into a check, then back. */\nexport function CopyButton({ value, label = \"Copy\", className = \"\" }: CopyButtonProps) {\n  const [copied, setCopied] = useState(false);\n  const play = useHopSound();\n\n  async function copy() {\n    try {\n      await navigator.clipboard.writeText(value);\n    } catch {\n      // Clipboard can be blocked in some embeds; fall back to a hidden textarea.\n      const t = document.createElement(\"textarea\");\n      t.value = value;\n      document.body.appendChild(t);\n      t.select();\n      document.execCommand(\"copy\");\n      t.remove();\n    }\n    setCopied(true);\n    play(\"snap\");\n    window.setTimeout(() => setCopied(false), 1500);\n  }\n\n  return (\n    <motion.button\n      type=\"button\"\n      onClick={copy}\n      whileTap={{ scale: 0.9 }}\n      aria-label={copied ? \"Copied\" : label}\n      className={`relative grid size-9 place-items-center rounded-xl text-current outline-none hover:bg-black/5 focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 ${className}`}\n    >\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={copied ? \"check\" : \"copy\"}\n          initial={{ scale: 0.4, opacity: 0, rotate: copied ? -45 : 45 }}\n          animate={{ scale: 1, opacity: 1, rotate: 0 }}\n          exit={{ scale: 0.4, opacity: 0 }}\n          transition={{ type: \"spring\", bounce: 0.4, duration: 0.35 }}\n          className={copied ? \"text-[var(--hop-success)]\" : \"\"}\n        >\n          {copied ? <Check className=\"size-4\" strokeWidth={3} /> : <Copy className=\"size-4\" />}\n        </motion.span>\n      </AnimatePresence>\n    </motion.button>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hop-mist": "#f5f5f5",
+      "hop-ink": "#111111",
+      "hop-muted": "#737373",
+      "hop-accent": "#2480ed",
+      "hop-success": "#12a66a",
+      "hop-danger": "#e5484d",
+      "hop-line": "rgba(0, 0, 0, 0.06)"
+    }
+  },
+  "type": "registry:ui"
+}

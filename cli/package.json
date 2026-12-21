@@ -1,0 +1,30 @@
+{
+  "name": "hop-ui",
+  "version": "0.1.0",
+  "description": "Add Hop UI components to your React project: npx hop-ui add step-tray",
+  "type": "module",
+  "bin": {
+    "hop-ui": "bin/hop-ui.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "motion",
+    "tailwind",
+    "shadcn",
+    "registry"
+  ],
+  "homepage": "https://github.com/psyduckbuilds/hop-ui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/psyduckbuilds/hop-ui.git",
+    "directory": "cli"
+  },
+  "license": "MIT"
+}

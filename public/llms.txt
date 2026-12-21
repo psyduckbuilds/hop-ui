@@ -1,0 +1,38 @@
+# Hop UI
+
+> Animated React components for the moments money moves: amount entry with keypad, UPI PIN and OTP input, slide to pay, payment status, receipts, balance reveal and a full send money flow. India-first defaults (₹, en-IN grouping, UPI), en-US via props. React, TypeScript, Tailwind CSS v4, Motion and lucide-react. Each component is one file that reads --hop-* CSS variables.
+
+## Install
+
+- One component: `npx hop-ui add <name>` (copies the file, installs dependencies, adds the colour tokens)
+- Everything: `npx hop-ui add --all`. List: `npx hop-ui list`
+- With the shadcn CLI: `npx shadcn@latest add psyduckbuilds/hop-ui/<name>`
+- As a namespace, add to components.json registries: "@hop": "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/{name}.json", then `npx shadcn@latest add @hop/<name>`
+- Wrap the app once in <MotionConfig reducedMotion="user"> from motion/react.
+
+## Components
+
+- [Send money flow](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/send-money-flow.json): The whole send flow in one component: amount, review, slide to pay, PIN, progress and receipt. Install: `npx hop-ui add send-money-flow`
+- [Action button](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/action-button.json): One button for the whole life of an action: ready, working, done. Install: `npx hop-ui add action-button`
+- [Number ticker](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/number-ticker.json): Numbers roll to their new value digit by digit, like an odometer. Install: `npx hop-ui add number-ticker`
+- [Expand card](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/expand-card.json): A list row grows into a full card right where it was tapped. Install: `npx hop-ui add expand-card`
+- [Step tray](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/step-tray.json): A tray that walks people through one decision at a time. Install: `npx hop-ui add step-tray`
+- [Toast stack](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/toast-stack.json): Notifications pile into a tidy stack that fans out on hover. Install: `npx hop-ui add toast-stack`
+- [Copy button](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/copy-button.json): The copy icon turns into a check, then quietly turns back. Install: `npx hop-ui add copy-button`
+- [Segmented tabs](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/segmented-tabs.json): The selected pill slides between tabs, and the content follows in the same direction. Install: `npx hop-ui add segmented-tabs`
+- [Status pill](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/status-pill.json): A dark pill that follows a task through its states, reshaping to fit each one. Install: `npx hop-ui add status-pill`
+- [Scrub chart](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/scrub-chart.json): Drag across the chart and the value rolls to whatever sits under your finger. Install: `npx hop-ui add scrub-chart`
+- [Swipe button](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/swipe-button.json): Slide to confirm, for actions that deserve a deliberate gesture. Install: `npx hop-ui add swipe-button`
+- [Waitlist input](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/waitlist-input.json): An email field that folds into its own confirmation once someone joins. Install: `npx hop-ui add waitlist-input`
+- [Reorder list](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/reorder-list.json): Put things in your own order by dragging. The others slide out of the way. Install: `npx hop-ui add reorder-list`
+- [Amount input](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/amount-input.json): The big number on a pay screen, with its own keypad, grouping as you type and a limit that pushes back. Install: `npx hop-ui add amount-input`
+- [Balance reveal](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/balance-reveal.json): A balance hidden behind dots until you tap the eye, and it can hide itself again. Install: `npx hop-ui add balance-reveal`
+- [Payment receipt](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/payment-receipt.json): The screen after money moves: a self-drawing status mark, a burst for success and a copyable reference. Install: `npx hop-ui add payment-receipt`
+- [OTP input](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/otp-input.json): Code or PIN boxes that fill as you type, accept a pasted code, shake when wrong and go green when right. Install: `npx hop-ui add otp-input`
+- [Hop Sound](https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json): Small sounds for money moments, synthesised with Web Audio: keypad notes, a coin that settles and rings on payment, soft wrong-PIN notes, scrub detents. No audio files; off until people turn it on. Install: `npx hop-ui add hop-sound`
+
+## Rules for agents
+
+- Keep one action name through a flow: Pay, Paying, Paid.
+- Do not replace springs with linear or ease curves.
+- Keep the accessibility attributes (aria-live, aria-busy, role=dialog, Escape to close).

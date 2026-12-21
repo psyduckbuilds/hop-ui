@@ -1,0 +1,680 @@
+import type { SoundName } from "../components/ui/hop-sound";
+import type { ComponentType } from "react";
+import {
+  ActivityPreview,
+  CheckoutPreview,
+  EventsPreview,
+  ReferralPreview,
+  TransferPreview,
+  WalletPreview,
+  TabsPreview,
+  StatusPreview,
+  ChartPreview,
+  SwipePreview,
+  WaitlistPreview,
+  ReorderPreview,
+  AmountPreview,
+  OtpPreview,
+  ReceiptPreview,
+  BalancePreview,
+  FlowPreview,
+} from "./previews";
+
+import actionButtonSrc from "../components/ui/action-button.tsx?raw";
+import numberTickerSrc from "../components/ui/number-ticker.tsx?raw";
+import copyButtonSrc from "../components/ui/copy-button.tsx?raw";
+import toastSrc from "../components/ui/toast-stack.tsx?raw";
+import expandSrc from "../components/ui/expand-card.tsx?raw";
+import traySrc from "../components/ui/step-tray.tsx?raw";
+import tabsSrc from "../components/ui/segmented-tabs.tsx?raw";
+import statusSrc from "../components/ui/status-pill.tsx?raw";
+import chartSrc from "../components/ui/scrub-chart.tsx?raw";
+import swipeSrc from "../components/ui/swipe-button.tsx?raw";
+import waitlistSrc from "../components/ui/waitlist-input.tsx?raw";
+import reorderSrc from "../components/ui/reorder-list.tsx?raw";
+import amountSrc from "../components/ui/amount-input.tsx?raw";
+import otpSrc from "../components/ui/otp-input.tsx?raw";
+import receiptSrc from "../components/ui/payment-receipt.tsx?raw";
+import balanceSrc from "../components/ui/balance-reveal.tsx?raw";
+import flowSrc from "../components/ui/send-money-flow.tsx?raw";
+
+/** GitHub owner/repo where registry.json lives. Update when the GitHub username changes. */
+export const REPO = "psyduckbuilds/hop-ui";
+export const RAW_REGISTRY = `https://raw.githubusercontent.com/${REPO}/main/public/r`;
+
+export interface PropDoc {
+  name: string;
+  type: string;
+  default?: string;
+  description: string;
+}
+
+export type ComponentGroup = "Flows" | "Money" | "Confirm" | "Feedback" | "Layout" | "Growth";
+
+export interface SoundUse {
+  /** What happens, in plain words. */
+  event: string;
+  sound: SoundName;
+  /** Sample argument for the preview, e.g. a digit for tick. */
+  arg?: number;
+}
+
+export interface ComponentDoc {
+  /** Which sounds it plays, when a SoundProvider is on. */
+  sounds?: SoundUse[];
+  /** Used in the URL hash, e.g. #action-button. */
+  id: string;
+  /** Sidebar group. */
+  group: ComponentGroup;
+  name: string;
+  /** One line under the page title. */
+  summary: string;
+  file: string;
+  source: string;
+  Preview: ComponentType;
+  /** One line under the preview. */
+  caption: string;
+  usage: string;
+  props: PropDoc[];
+  /** Accessibility and behaviour notes. */
+  notes: string[];
+}
+
+export const COMPONENTS: ComponentDoc[] = [
+  {
+    id: "send-money-flow",
+    sounds: [
+      { event: "Every step below, from its parts", sound: "tick", arg: 5 },
+      { event: "Slide reaches the end", sound: "latch" },
+      { event: "Wrong PIN", sound: "wrong" },
+      { event: "Money sent", sound: "paid" },
+      { event: "Payment failed", sound: "failed" },
+    ],
+    group: "Flows",
+    name: "Send money",
+    summary: "The whole send flow in one component: amount, review, slide to pay, PIN, progress, receipt.",
+    file: "send-money-flow.tsx",
+    source: flowSrc,
+    Preview: FlowPreview,
+    caption: "Try it end to end. Any PIN works except 0000. Send exactly ₹13 to see a failed payment.",
+    usage: `import { SendMoneyFlow } from "@/components/ui/send-money-flow";
+
+<SendMoneyFlow
+  recipient={{ name: "Priya Sharma", handle: "priya@okhdfc" }}
+  balance={48250}
+  fromAccount="HDFC ••4417"
+  verifyPin={(pin) => api.verifyPin(pin)}
+  onPay={(amount) => api.sendUpi({ to: "priya@okhdfc", amount })}
+/>`,
+    props: [
+      { name: "recipient", type: "{ name, handle, color? }", description: "Who gets the money." },
+      { name: "balance", type: "number", description: "Most they can send. Going over is caught on the first step." },
+      { name: "fromAccount", type: "string", description: "Paying account, e.g. HDFC ••4417." },
+      { name: "verifyPin", type: "(pin) => Promise<boolean>", description: "Resolve false for a wrong PIN." },
+      { name: "onPay", type: "(amount) => Promise<{ reference }>", description: "Moves the money. Reject to show the failed receipt." },
+      { name: "onDone", type: "() => void", default: "—", description: "Called from the receipt's Done button." },
+      { name: "pinLength", type: "number", default: "4", description: "PIN boxes. UPI uses 4 or 6." },
+      { name: "quickAmounts", type: "number[]", default: "[100, 500, 1000]", description: "Chips on the amount step." },
+      { name: "currency / locale", type: "string", default: '"₹" / "en-IN"', description: "Use $ and en-US for US apps." },
+    ],
+    notes: [
+      "Installs Amount input, Swipe button, OTP input, Status pill and Payment receipt with it.",
+      "Back is available until the money leaves; after that the flow only moves forward.",
+      "The paying step waits at least 2.4 seconds so people can read where their money is, even if your API is faster.",
+    ],
+  },
+  {
+    id: "amount-input",
+    sounds: [
+      { event: "Digit typed (each digit its own note)", sound: "tick", arg: 2 },
+      { event: "Delete", sound: "tock" },
+      { event: "Over the limit", sound: "wrong" },
+      { event: "Quick amount chosen", sound: "pop", arg: 1 },
+      { event: "Hold delete to clear", sound: "hide" },
+    ],
+    group: "Money",
+    name: "Amount input",
+    summary: "The big number on a pay screen, with its own keypad, grouping as you type and a limit that pushes back.",
+    file: "amount-input.tsx",
+    source: amountSrc,
+    Preview: AmountPreview,
+    caption: "Type on the keypad or your keyboard. Go over ₹48,250 to see the limit. Hold delete to clear.",
+    usage: `import { AmountInput } from "@/components/ui/amount-input";
+
+const [amount, setAmount] = useState("");
+
+<AmountInput
+  value={amount}
+  onChange={setAmount}
+  max={48250}
+  quickAmounts={[100, 500, 2000]}
+  hint="₹48,250 available"
+/>`,
+    props: [
+      { name: "value", type: "string", description: 'Amount as typed, e.g. "1250" or "99.5".' },
+      { name: "onChange", type: "(value: string) => void", description: "Called on every key." },
+      { name: "max", type: "number", default: "—", description: "Limit, e.g. balance. Over it, the number shakes and turns red." },
+      { name: "overMessage", type: "(max) => string", default: "—", description: "What to say when over the limit." },
+      { name: "currency", type: "string", default: '"₹"', description: "Symbol before the amount." },
+      { name: "locale", type: "string", default: '"en-IN"', description: "en-IN groups as 1,25,000." },
+      { name: "decimals", type: "number", default: "2", description: "0 hides the decimal key." },
+      { name: "maxDigits", type: "number", default: "7", description: "Whole digits allowed." },
+      { name: "quickAmounts", type: "number[]", default: "—", description: "One-tap amount chips." },
+      { name: "keypad", type: "boolean", default: "true", description: "Show the on-screen keypad." },
+      { name: "hint", type: "ReactNode", default: "—", description: "Line under the amount." },
+    ],
+    notes: [
+      "The keypad never opens the phone's own keyboard, so the layout doesn't jump.",
+      "The number shrinks as it grows so large amounts still fit on one line.",
+      "Screen readers hear the formatted amount; the over-limit message is announced.",
+    ],
+  },
+  {
+    id: "balance-reveal",
+    sounds: [
+      { event: "Balance shown", sound: "reveal" },
+      { event: "Balance hidden, or hides itself", sound: "hide" },
+    ],
+    group: "Money",
+    name: "Balance reveal",
+    summary: "A balance hidden behind dots until you tap the eye, and it can hide itself again.",
+    file: "balance-reveal.tsx",
+    source: balanceSrc,
+    Preview: BalancePreview,
+    caption: "Tap the eye. Digits replace the dots left to right, then hide again after 8 seconds.",
+    usage: `import { BalanceReveal } from "@/components/ui/balance-reveal";
+
+<BalanceReveal amount={248250} autoHideAfter={10} />`,
+    props: [
+      { name: "amount", type: "number", description: "The balance." },
+      { name: "label", type: "string", default: '"Available balance"', description: "Line above the amount." },
+      { name: "defaultHidden", type: "boolean", default: "true", description: "Start hidden." },
+      { name: "hidden / onHiddenChange", type: "boolean / (h) => void", default: "—", description: "Control it yourself." },
+      { name: "autoHideAfter", type: "number", default: "10", description: "Seconds before it hides again. 0 keeps it showing." },
+      { name: "currency / locale / decimals", type: "string / string / number", default: '"₹" / "en-IN" / 0', description: "Formatting." },
+    ],
+    notes: [
+      'While hidden, screen readers hear "Balance hidden", never the number.',
+      "The eye is a toggle button with aria-pressed.",
+    ],
+  },
+  {
+    id: "payment-receipt",
+    sounds: [
+      { event: "Shown as success", sound: "paid" },
+      { event: "Shown as pending", sound: "pending" },
+      { event: "Shown as failed", sound: "failed" },
+    ],
+    group: "Money",
+    name: "Payment receipt",
+    summary: "The screen after money moves: a mark that draws itself, a small burst for success, details with a copyable reference.",
+    file: "payment-receipt.tsx",
+    source: receiptSrc,
+    Preview: ReceiptPreview,
+    caption: "Switch between paid, pending and failed. Only a success gets the burst.",
+    usage: `import { PaymentReceipt } from "@/components/ui/payment-receipt";
+
+<PaymentReceipt
+  status="success"
+  amount={2450}
+  title="Paid to Kavya Iyer"
+  subtitle="21 Dec, 7:42 pm"
+  rows={[
+    { label: "UPI ID", value: "kavya@oksbi" },
+    { label: "Reference", value: "435912087731", copy: "435912087731" },
+  ]}
+  actions={<button onClick={done}>Done</button>}
+/>`,
+    props: [
+      { name: "status", type: '"success" | "pending" | "failed"', default: '"success"', description: "Sets the mark and colour." },
+      { name: "amount", type: "number", description: "Amount paid. Struck through when failed." },
+      { name: "title", type: "string", description: "Headline, e.g. Paid to Kavya Iyer." },
+      { name: "subtitle", type: "string", default: "—", description: "Usually the date and time." },
+      { name: "rows", type: "{ label, value, copy? }[]", default: "[]", description: "Details. copy adds a copy button." },
+      { name: "actions", type: "ReactNode", default: "—", description: "Buttons under the receipt." },
+      { name: "currency / locale", type: "string", default: '"₹" / "en-IN"', description: "Formatting." },
+    ],
+    notes: [
+      "Installs Copy button with it.",
+      "It's a role status live region, so the outcome is announced.",
+      "Celebration is kept for success only; pending and failed stay calm.",
+    ],
+  },
+  {
+    id: "otp-input",
+    sounds: [
+      { event: "Digit typed", sound: "tick", arg: 4 },
+      { event: "PIN digit typed (mask), one fixed note", sound: "pin" },
+      { event: "Digit deleted", sound: "tock" },
+      { event: "Code right", sound: "success" },
+      { event: "Code wrong", sound: "wrong" },
+    ],
+    group: "Confirm",
+    name: "OTP input",
+    summary: "Code or PIN boxes that fill as you type, accept a pasted code, shake when wrong and go green when right.",
+    file: "otp-input.tsx",
+    source: otpSrc,
+    Preview: OtpPreview,
+    caption: "The right code here is 123456. Try a wrong one first, or paste the code.",
+    usage: `import { OtpInput } from "@/components/ui/otp-input";
+
+<OtpInput
+  length={6}
+  onComplete={(code) => api.verifyOtp(code)}
+  onResend={() => api.sendOtp()}
+/>
+
+// As a UPI PIN
+<OtpInput length={4} mask label="UPI PIN" resendAfter={0} onComplete={checkPin} />`,
+    props: [
+      { name: "onComplete", type: "(code) => Promise<boolean | void>", description: "Runs when every box is full. Resolve false if wrong." },
+      { name: "length", type: "number", default: "6", description: "Number of boxes." },
+      { name: "mask", type: "boolean", default: "false", description: "Dots instead of digits, for PINs." },
+      { name: "label", type: "string", default: '"One-time code"', description: "Accessible name." },
+      { name: "errorMessage", type: "string", default: "—", description: "Shown when the code is wrong." },
+      { name: "resendAfter", type: "number", default: "30", description: "Seconds before resend. 0 hides it." },
+      { name: "onResend", type: "() => void", default: "—", description: "Called on Resend code." },
+      { name: "autoFocus", type: "boolean", default: "false", description: "Focus without scrolling the page." },
+    ],
+    notes: [
+      'One real input under the boxes, with autocomplete="one-time-code", so iOS and Android offer the code from SMS.',
+      "A wrong code clears itself after the shake and focus stays put, ready for the next try.",
+    ],
+  },
+  {
+    id: "action-button",
+    sounds: [
+      { event: "Pressed", sound: "tap" },
+      { event: "Done", sound: "success" },
+      { event: "Failed", sound: "wrong" },
+    ],
+    group: "Confirm",
+    name: "Action button",
+    summary: "One button for the whole life of an action: ready, working, done.",
+    file: "action-button.tsx",
+    source: actionButtonSrc,
+    Preview: CheckoutPreview,
+    caption: "Pay, then tick the box to see the error state. The button resizes to fit each label.",
+    usage: `import { ActionButton } from "@/components/ui/action-button";
+
+<ActionButton
+  label="Pay ₹589"
+  loadingLabel="Paying"
+  successLabel="Paid"
+  errorLabel="Card declined"
+  onAction={() => fetch("/api/pay", { method: "POST" })}
+/>`,
+    props: [
+      { name: "label", type: "string", description: "What the button says before it runs." },
+      { name: "onAction", type: "() => Promise<unknown>", description: "The work. Resolve for success, reject for error." },
+      { name: "loadingLabel", type: "string", default: '"Working"', description: "Shown while the action runs." },
+      { name: "successLabel", type: "string", default: '"Done"', description: "Past tense of label, shown after success." },
+      { name: "errorLabel", type: "string", default: '"Try again"', description: "Shown after the action fails." },
+      { name: "resetAfter", type: "number", default: "1800", description: "Milliseconds before the button returns to ready." },
+      { name: "className", type: "string", default: "—", description: "Extra classes, e.g. w-full." },
+    ],
+    notes: [
+      "Uses aria-busy while working and aria-live so screen readers hear each new label.",
+      "Ignores extra clicks while an action is running.",
+      "Keep one action name through the flow: Pay, Paying, Paid.",
+    ],
+  },
+  {
+    id: "number-ticker",
+    sounds: [],
+    group: "Money",
+    name: "Number ticker",
+    summary: "Numbers roll to their new value digit by digit, like an odometer.",
+    file: "number-ticker.tsx",
+    source: numberTickerSrc,
+    Preview: WalletPreview,
+    caption: "Add money or spend. Only the digits that change roll, and Indian grouping is kept.",
+    usage: `import { NumberTicker } from "@/components/ui/number-ticker";
+
+<NumberTicker value={balance} prefix="₹" locale="en-IN" className="text-5xl font-bold" />`,
+    props: [
+      { name: "value", type: "number", description: "The number to show. Change it and the digits roll." },
+      { name: "prefix", type: "string", default: '""', description: "Text before the number, e.g. ₹ or $." },
+      { name: "suffix", type: "string", default: '""', description: "Text after the number, e.g. %." },
+      { name: "locale", type: "string", default: '"en-US"', description: "Grouping style. en-IN gives 1,00,000." },
+      { name: "decimals", type: "number", default: "0", description: "Decimal places to show." },
+      { name: "className", type: "string", default: "—", description: "Size and weight go here." },
+    ],
+    notes: [
+      "Screen readers get the plain formatted value; the rolling digits are hidden from them.",
+      "Uses tabular figures so the width stays steady while digits roll.",
+    ],
+  },
+  {
+    id: "expand-card",
+    sounds: [
+      { event: "Card opens", sound: "reveal" },
+    ],
+    group: "Layout",
+    name: "Expand card",
+    summary: "A list row grows into a full card right where it was tapped.",
+    file: "expand-card.tsx",
+    source: expandSrc,
+    Preview: ActivityPreview,
+    caption: "Open a row. The icon and title travel with the card, and Escape puts it back.",
+    usage: `import { ExpandCardList } from "@/components/ui/expand-card";
+
+<ExpandCardList
+  items={[
+    {
+      id: "coffee",
+      title: "Third Wave Coffee",
+      subtitle: "₹340, Indiranagar",
+      media: "☕",
+      details: <p>Paid with UPI.</p>,
+    },
+  ]}
+/>`,
+    props: [
+      { name: "items", type: "ExpandItem[]", description: "The rows. Each has id, title, subtitle, media and details." },
+      { name: "items[].media", type: "ReactNode", description: "A small visual: an icon, an image or an emoji." },
+      { name: "items[].details", type: "ReactNode", description: "Shown only once the card is open." },
+    ],
+    notes: [
+      "The open card is a dialog with aria-modal and a label; Escape and the scrim close it.",
+      "Focus moves to the close button without scrolling the page.",
+    ],
+  },
+  {
+    id: "step-tray",
+    sounds: [
+      { event: "Next or back", sound: "pop", arg: 2 },
+    ],
+    group: "Layout",
+    name: "Step tray",
+    summary: "A tray that walks people through one decision at a time.",
+    file: "step-tray.tsx",
+    source: traySrc,
+    Preview: TransferPreview,
+    caption: "Send money. The tray's height follows each step, and steps slide the way you're going.",
+    usage: `import { StepTray } from "@/components/ui/step-tray";
+
+<StepTray
+  open={open}
+  onClose={() => setOpen(false)}
+  steps={[
+    { title: "Who are you paying?", content: <ContactPicker /> },
+    { title: "How much?", content: <AmountChips /> },
+    { title: "Send ₹500 to Rahul?", content: <Summary /> },
+  ]}
+  footer={({ next, isLast }) =>
+    isLast ? <ActionButton label="Send ₹500" onAction={send} /> : <button onClick={next}>Continue</button>
+  }
+/>`,
+    props: [
+      { name: "open", type: "boolean", description: "Whether the tray is showing." },
+      { name: "onClose", type: "() => void", description: "Called by the close button and the scrim." },
+      { name: "steps", type: "{ title: string; content: ReactNode }[]", description: "One entry per step, in order." },
+      { name: "footer", type: "(api) => ReactNode", description: "The bottom action. Gets step, next, back and isLast." },
+    ],
+    notes: [
+      "Place it inside a positioned container; it fills that container, not the whole page.",
+      "The back button hides on the first step, and the dots show where you are.",
+    ],
+  },
+  {
+    id: "toast-stack",
+    sounds: [
+      { event: "Toast arrives", sound: "drip" },
+    ],
+    group: "Feedback",
+    name: "Toast stack",
+    summary: "Notifications pile into a tidy stack that fans out on hover.",
+    file: "toast-stack.tsx",
+    source: toastSrc,
+    Preview: EventsPreview,
+    caption: "Fire a few events, then hover the stack in the bottom-right corner.",
+    usage: `import { ToastProvider, useToast } from "@/components/ui/toast-stack";
+
+// Once, near the root:
+<ToastProvider>{children}</ToastProvider>
+
+// Anywhere inside it:
+const { toast } = useToast();
+toast({ title: "Payment received", description: "₹1,200 from Aditi" });`,
+    props: [
+      { name: "duration", type: "number", default: "5000", description: "Milliseconds each toast stays (on ToastProvider)." },
+      { name: "toast({ title })", type: "string", description: "Bold first line." },
+      { name: "toast({ description })", type: "string", default: "—", description: "Optional second line." },
+      { name: "toast({ icon })", type: "ReactNode", default: "—", description: "Optional icon on the left." },
+    ],
+    notes: [
+      "The stack is an aria-live region, so new toasts are announced.",
+      "Keyboard focus on the stack fans it out, the same as hover.",
+      "Shows three at a time; older ones wait their turn.",
+    ],
+  },
+  {
+    id: "copy-button",
+    sounds: [
+      { event: "Copied", sound: "snap" },
+    ],
+    group: "Feedback",
+    name: "Copy button",
+    summary: "The copy icon turns into a check, then quietly turns back.",
+    file: "copy-button.tsx",
+    source: copyButtonSrc,
+    Preview: ReferralPreview,
+    caption: "Copy the link. Falls back to a hidden text area where the clipboard API is blocked.",
+    usage: `import { CopyButton } from "@/components/ui/copy-button";
+
+<CopyButton value="https://hopui.dev/r/anand-7Q2X" label="Copy referral link" />`,
+    props: [
+      { name: "value", type: "string", description: "The text to put on the clipboard." },
+      { name: "label", type: "string", default: '"Copy"', description: "Accessible name, e.g. Copy install command." },
+      { name: "className", type: "string", default: "—", description: "Extra classes for the 36px button." },
+    ],
+    notes: ["Its accessible name changes to Copied for a moment after a successful copy."],
+  },
+  {
+    id: "segmented-tabs",
+    sounds: [
+      { event: "Tab chosen, higher to the right", sound: "pop", arg: 2 },
+    ],
+    group: "Layout",
+    name: "Segmented tabs",
+    summary: "The selected pill slides between tabs, and the content follows in the same direction.",
+    file: "segmented-tabs.tsx",
+    source: tabsSrc,
+    Preview: TabsPreview,
+    caption: "Switch between Send, Receive and Swap, or use the arrow keys once a tab has focus.",
+    usage: `import { SegmentedTabs, TabSwap } from "@/components/ui/segmented-tabs";
+
+const tabs = [
+  { value: "send", label: "Send" },
+  { value: "receive", label: "Receive" },
+  { value: "swap", label: "Swap" },
+];
+const [tab, setTab] = useState("send");
+
+<SegmentedTabs tabs={tabs} value={tab} onChange={setTab} label="Wallet actions" />
+<TabSwap index={tabs.findIndex((t) => t.value === tab)}>
+  {tab === "send" ? <SendForm /> : tab === "receive" ? <ReceiveCard /> : <SwapForm />}
+</TabSwap>`,
+    props: [
+      { name: "tabs", type: "{ value, label, icon? }[]", description: "The tabs, in order." },
+      { name: "value", type: "string", description: "The selected tab's value." },
+      { name: "onChange", type: "(value) => void", description: "Called with the tab the person picks." },
+      { name: "label", type: "string", description: "Name of the tab list for screen readers." },
+      { name: "TabSwap index", type: "number", description: "Selected tab's position. Sets the slide direction." },
+      { name: "className", type: "string", default: "—", description: "Extra classes, e.g. w-full." },
+    ],
+    notes: [
+      "Uses role tablist, tab and tabpanel. Only the selected tab is in the tab order; arrows move between tabs.",
+      "Content moving right means you went right. Direction always matches the pill.",
+    ],
+  },
+  {
+    id: "status-pill",
+    sounds: [
+      { event: "Moves to a new working state", sound: "detent", arg: 0.4 },
+      { event: "Turns success", sound: "success" },
+      { event: "Turns danger", sound: "wrong" },
+    ],
+    group: "Confirm",
+    name: "Status pill",
+    summary: "A dark pill that follows a task through its states, reshaping to fit each one.",
+    file: "status-pill.tsx",
+    source: statusSrc,
+    Preview: StatusPreview,
+    caption: "Check the payment to watch it move through Simulating and Analyzing to a result.",
+    usage: `import { StatusPill } from "@/components/ui/status-pill";
+
+<StatusPill label="Analyzing" detail="Checking the recipient" tone="working" />
+<StatusPill label="Safe to send" detail="Known contact, no flags" tone="success" />`,
+    props: [
+      { name: "label", type: "string", description: "Short state name. A new label rolls in." },
+      { name: "detail", type: "string", default: "—", description: "Optional second line." },
+      { name: "tone", type: '"neutral" | "working" | "success" | "danger"', default: '"neutral"', description: "Sets the icon and colour." },
+      { name: "icon", type: "ReactNode", default: "—", description: "Replaces the tone's icon." },
+      { name: "className", type: "string", default: "—", description: "Extra classes." },
+    ],
+    notes: [
+      "It's a role status live region, so screen readers announce each new state.",
+      "Keep labels to one or two words so the pill stays compact.",
+    ],
+  },
+  {
+    id: "scrub-chart",
+    sounds: [
+      { event: "Each point you pass, pitched by its value", sound: "detent", arg: 0.7 },
+    ],
+    group: "Money",
+    name: "Scrub chart",
+    summary: "Drag across the chart and the value rolls to whatever sits under your finger.",
+    file: "scrub-chart.tsx",
+    source: chartSrc,
+    Preview: ChartPreview,
+    caption: "Hover or drag across the line. Focus the chart and use the arrow keys to step through days.",
+    usage: `import { ScrubChart } from "@/components/ui/scrub-chart";
+
+<ScrubChart
+  data={[{ label: "1 Dec", value: 182000 }, { label: "2 Dec", value: 184350 } /* … */]}
+  prefix="₹"
+  locale="en-IN"
+  restingLabel="Past 30 days"
+/>`,
+    props: [
+      { name: "data", type: "{ label, value }[]", description: "Points in time order." },
+      { name: "prefix", type: "string", default: '""', description: "Text before the value, e.g. ₹." },
+      { name: "locale", type: "string", default: '"en-US"', description: "Number grouping, e.g. en-IN." },
+      { name: "decimals", type: "number", default: "0", description: "Decimal places." },
+      { name: "height", type: "number", default: "160", description: "Chart height in pixels." },
+      { name: "restingLabel", type: "string", default: '""', description: "Shown when nobody is scrubbing." },
+      { name: "className", type: "string", default: "—", description: "Extra classes." },
+    ],
+    notes: [
+      "Installs Number ticker with it, since the value on top is a ticker.",
+      "The chart is a slider for assistive tech: it reads the date and value under the cursor.",
+      "The line after the cursor fades back so the part you've scrubbed through stands out.",
+    ],
+  },
+  {
+    id: "swipe-button",
+    sounds: [
+      { event: "Handle passes each tenth of the track", sound: "ratchet", arg: 0.6 },
+      { event: "Reaches the end", sound: "latch" },
+      { event: "Action done", sound: "success" },
+      { event: "Action failed", sound: "wrong" },
+    ],
+    group: "Confirm",
+    name: "Swipe button",
+    summary: "Slide to confirm, for actions that deserve a deliberate gesture.",
+    file: "swipe-button.tsx",
+    source: swipeSrc,
+    Preview: SwipePreview,
+    caption: "Drag the handle to the end. Let go early and it springs back.",
+    usage: `import { SwipeButton } from "@/components/ui/swipe-button";
+
+<SwipeButton
+  label="Slide to send ₹500"
+  loadingLabel="Sending"
+  successLabel="Sent"
+  onConfirm={() => fetch("/api/send", { method: "POST" })}
+/>`,
+    props: [
+      { name: "label", type: "string", description: "Instruction on the track." },
+      { name: "onConfirm", type: "() => Promise<unknown>", description: "Runs once the handle reaches the end." },
+      { name: "loadingLabel", type: "string", default: '"Working"', description: "Shown while onConfirm runs." },
+      { name: "successLabel", type: "string", default: '"Done"', description: "Shown after it resolves." },
+      { name: "resetAfter", type: "number", default: "2000", description: "Milliseconds before resetting. 0 stays done." },
+      { name: "className", type: "string", default: "—", description: "Extra classes." },
+    ],
+    notes: [
+      "Keyboard users press Enter or Space on the handle to confirm, no dragging needed.",
+      "If onConfirm rejects, the handle slides back so the person can try again.",
+    ],
+  },
+  {
+    id: "waitlist-input",
+    sounds: [
+      { event: "Joined", sound: "success" },
+      { event: "Invalid email or failed", sound: "wrong" },
+    ],
+    group: "Growth",
+    name: "Waitlist input",
+    summary: "An email field that folds into its own confirmation once someone joins.",
+    file: "waitlist-input.tsx",
+    source: waitlistSrc,
+    Preview: WaitlistPreview,
+    caption: "Try joining with a broken address first to see the shake and the hint.",
+    usage: `import { WaitlistInput } from "@/components/ui/waitlist-input";
+
+<WaitlistInput
+  buttonLabel="Join waitlist"
+  onSubmit={(email) => fetch("/api/waitlist", { method: "POST", body: JSON.stringify({ email }) })}
+/>`,
+    props: [
+      { name: "onSubmit", type: "(email: string) => Promise<unknown>", description: "Saves the email. Reject to show errorMessage." },
+      { name: "buttonLabel", type: "string", default: '"Join waitlist"', description: "Button text." },
+      { name: "placeholder", type: "string", default: '"you@example.com"', description: "Field placeholder." },
+      { name: "successTitle", type: "string", default: '"You\'re on the list"', description: "First line after joining." },
+      { name: "successMessage", type: "(email) => string", default: "—", description: "Second line after joining." },
+      { name: "errorMessage", type: "string", default: "—", description: "Shown when onSubmit rejects." },
+      { name: "className", type: "string", default: "—", description: "Extra classes." },
+    ],
+    notes: [
+      "The field has a real label, and errors are linked with aria-describedby and announced with role alert.",
+      "Hints say what to fix, not just that something is wrong.",
+    ],
+  },
+  {
+    id: "reorder-list",
+    sounds: [
+      { event: "Row moves to a new place", sound: "slot" },
+    ],
+    group: "Layout",
+    name: "Reorder list",
+    summary: "Put things in your own order by dragging. The others slide out of the way.",
+    file: "reorder-list.tsx",
+    source: reorderSrc,
+    Preview: ReorderPreview,
+    caption: "Drag a row by its handle, or focus a handle and press Alt with the up or down arrow.",
+    usage: `import { ReorderList } from "@/components/ui/reorder-list";
+
+const [tokens, setTokens] = useState([{ id: "btc", name: "Bitcoin" }, { id: "eth", name: "Ethereum" }]);
+
+<ReorderList
+  items={tokens}
+  onReorder={setTokens}
+  itemName="token"
+  renderItem={(t) => <span>{t.name}</span>}
+/>`,
+    props: [
+      { name: "items", type: "{ id: string }[]", description: "The rows, each with a stable id." },
+      { name: "onReorder", type: "(items) => void", description: "Called with the new order." },
+      { name: "renderItem", type: "(item) => ReactNode", description: "One row's content. The handle is added for you." },
+      { name: "itemName", type: "string", default: '"item"', description: "Used in the handle's accessible name." },
+      { name: "className", type: "string", default: "—", description: "Extra classes." },
+    ],
+    notes: [
+      "Only the handle starts a drag, so buttons and text inside rows still work.",
+      "Alt with an arrow key moves the focused row, and focus stays on its handle.",
+    ],
+  },
+];

@@ -1,0 +1,346 @@
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { AmountInput } from "./amount-input";
+import { OtpInput } from "./otp-input";
+import { PaymentReceipt } from "./payment-receipt";
+import { StatusPill } from "./status-pill";
+import { SwipeButton } from "./swipe-button";
+
+export interface Recipient {
+  name: string;
+  /** UPI ID, phone or account, e.g. "priya@okhdfc". */
+  handle: string;
+  /** Avatar colour. */
+  color?: string;
+}
+
+export interface SendMoneyFlowProps {
+  recipient: Recipient;
+  /** Most they can send. */
+  balance: number;
+  /** Where the money comes from, e.g. "HDFC Bank ••4417". */
+  fromAccount: string;
+  currency?: string;
+  locale?: string;
+  /** PIN length. */
+  pinLength?: number;
+  /** Check the PIN. Resolve false when it's wrong. */
+  verifyPin: (pin: string) => Promise<boolean>;
+  /** Move the money. Resolve with a reference, reject if it fails. */
+  onPay: (amount: number) => Promise<{ reference: string }>;
+  /** Called from the receipt's Done button. */
+  onDone?: () => void;
+  /** One-tap amounts on the first step. */
+  quickAmounts?: number[];
+  className?: string;
+}
+
+type Step = "amount" | "review" | "pin" | "paying" | "done" | "failed";
+const ORDER: Step[] = ["amount", "review", "pin", "paying", "done", "failed"];
+const spring = { type: "spring", bounce: 0.15, duration: 0.5 } as const;
+
+/**
+ * A full send-money flow in one component: pick an amount, review and slide to
+ * pay, enter your PIN, watch it go through, get a receipt. Every step slides
+ * in the direction you're going, the card resizes to fit, and Back is always
+ * one tap away until the money has left.
+ */
+export function SendMoneyFlow({
+  recipient,
+  balance,
+  fromAccount,
+  currency = "₹",
+  locale = "en-IN",
+  pinLength = 4,
+  verifyPin,
+  onPay,
+  onDone,
+  quickAmounts = [100, 500, 1000],
+  className = "",
+}: SendMoneyFlowProps) {
+  const [step, setStep] = useState<Step>("amount");
+  const [value, setValue] = useState("");
+  const [payLabel, setPayLabel] = useState(0);
+  const [reference, setReference] = useState("");
+  const [paidAt, setPaidAt] = useState("");
+  const prev = useRef<Step>("amount");
+  const dir = ORDER.indexOf(step) >= ORDER.indexOf(prev.current) ? 1 : -1;
+  prev.current = step;
+
+  const amount = Number(value || "0");
+  const fmt = (n: number) => `${currency}${n.toLocaleString(locale)}`;
+  const canContinue = amount > 0 && amount <= balance;
+
+  // Height follows the current step.
+  const inner = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number | "auto">("auto");
+  useLayoutEffect(() => {
+    const el = inner.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setHeight(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // While paying, walk the pill through its states.
+  const payingSteps = ["Contacting your bank", `Paying ${recipient.name.split(" ")[0]}`, "Confirming"];
+  useEffect(() => {
+    if (step !== "paying") return;
+    setPayLabel(0);
+    const a = window.setTimeout(() => setPayLabel(1), 900);
+    const b = window.setTimeout(() => setPayLabel(2), 1800);
+    return () => [a, b].forEach(window.clearTimeout);
+  }, [step]);
+
+  async function pay() {
+    setStep("paying");
+    const started = Date.now();
+    try {
+      const res = await onPay(amount);
+      await new Promise((r) => setTimeout(r, Math.max(0, 2400 - (Date.now() - started))));
+      setReference(res.reference);
+      setPaidAt(new Date().toLocaleString(locale, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }));
+      setStep("done");
+    } catch {
+      setStep("failed");
+    }
+  }
+
+  function restart() {
+    setValue("");
+    setStep("amount");
+    onDone?.();
+  }
+
+  const back = step === "review" ? "amount" : step === "pin" ? "review" : null;
+
+  let body: ReactNode;
+  if (step === "amount") {
+    body = (
+      <>
+        <RecipientRow recipient={recipient} />
+        <AmountInput
+          value={value}
+          onChange={setValue}
+          currency={currency}
+          locale={locale}
+          max={balance}
+          quickAmounts={quickAmounts}
+          hint={`From ${fromAccount} · ${fmt(balance)} available`}
+          className="mt-5"
+        />
+        <PrimaryButton disabled={!canContinue} onClick={() => setStep("review")}>
+          Continue
+        </PrimaryButton>
+      </>
+    );
+  } else if (step === "review") {
+    body = (
+      <>
+        <p className="text-center text-[13px] text-[var(--hop-muted)]">You're sending</p>
+        <p className="mt-1 text-center text-[40px] leading-tight font-semibold tracking-[-0.04em] tabular-nums">
+          <span className="mr-[0.06em] text-[0.62em] font-medium">{currency}</span>
+          {amount.toLocaleString(locale)}
+        </p>
+        <dl className="mt-5 rounded-2xl bg-[var(--hop-mist)] px-4 py-1 text-[13px]">
+          {[
+            ["To", `${recipient.name}`],
+            ["UPI ID", recipient.handle],
+            ["From", fromAccount],
+            ["Fee", `${currency}0`],
+          ].map(([k, v], i) => (
+            <div key={k} className={`flex h-11 items-center justify-between ${i ? "border-t border-black/[0.06]" : ""}`}>
+              <dt className="text-[var(--hop-muted)]">{k}</dt>
+              <dd className="font-medium">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <SwipeButton
+          label={`Slide to pay ${fmt(amount)}`}
+          loadingLabel="Opening PIN"
+          successLabel="Ready"
+          resetAfter={0}
+          onConfirm={() => new Promise((r) => setTimeout(r, 450)).then(() => setStep("pin"))}
+          className="mt-5"
+        />
+      </>
+    );
+  } else if (step === "pin") {
+    body = (
+      <div className="flex flex-col items-center py-2">
+        <span className="grid size-11 place-items-center rounded-full bg-[var(--hop-mist)]">
+          <ShieldCheck className="size-5 text-[var(--hop-accent)]" />
+        </span>
+        <p className="mt-3 font-semibold">Enter your UPI PIN</p>
+        <p className="mt-1 mb-5 text-[13px] text-[var(--hop-muted)]">
+          {fmt(amount)} to {recipient.name}
+        </p>
+        <OtpInput
+          length={pinLength}
+          mask
+          autoFocus
+          label="UPI PIN"
+          checkingLabel="Checking PIN"
+          successLabel="PIN accepted"
+          errorMessage="Wrong PIN. Try again."
+          resendAfter={0}
+          onComplete={async (pin) => {
+            const ok = await verifyPin(pin);
+            if (ok) window.setTimeout(pay, 500);
+            return ok;
+          }}
+        />
+      </div>
+    );
+  } else if (step === "paying") {
+    body = (
+      <div className="flex h-56 flex-col items-center justify-center">
+        <StatusPill label={payingSteps[payLabel]} detail={`${fmt(amount)} · ${recipient.handle}`} tone="working" />
+        <p className="mt-5 text-[13px] text-[var(--hop-muted)]">Keep this screen open</p>
+      </div>
+    );
+  } else {
+    const ok = step === "done";
+    body = (
+      <PaymentReceipt
+        status={ok ? "success" : "failed"}
+        amount={amount}
+        currency={currency}
+        locale={locale}
+        title={ok ? `Paid to ${recipient.name}` : "Payment didn't go through"}
+        subtitle={ok ? paidAt : "No money left your account."}
+        rows={
+          ok
+            ? [
+                { label: "UPI ID", value: recipient.handle },
+                { label: "From", value: fromAccount },
+                { label: "Reference", value: reference, copy: reference },
+              ]
+            : []
+        }
+        actions={
+          ok ? (
+            <PrimaryButton onClick={restart} className="mt-0">
+              Done
+            </PrimaryButton>
+          ) : (
+            <>
+              <PrimaryButton onClick={() => setStep("review")} className="mt-0">
+                Try again
+              </PrimaryButton>
+            </>
+          )
+        }
+      />
+    );
+  }
+
+  return (
+    <div className={`w-full max-w-[380px] ${className}`}>
+      <div className="mb-3 flex h-9 items-center">
+        <AnimatePresence initial={false}>
+          {back && (
+            <motion.button
+              type="button"
+              onClick={() => setStep(back)}
+              initial={{ opacity: 0, x: 8 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 8 }}
+              transition={spring}
+              className="flex h-9 items-center gap-1 rounded-full pr-3 pl-2 text-[13px] font-medium text-[var(--hop-ink)] outline-none hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+            >
+              <ArrowLeft className="size-4" /> Back
+            </motion.button>
+          )}
+        </AnimatePresence>
+        <Progress step={step} />
+      </div>
+      <motion.div animate={{ height }} transition={spring} className="relative overflow-hidden">
+        <div ref={inner}>
+          <AnimatePresence mode="popLayout" initial={false} custom={dir}>
+            <motion.div
+              key={step}
+              custom={dir}
+              variants={{
+                enter: (d: number) => ({ x: 60 * d, opacity: 0, filter: "blur(4px)" }),
+                center: { x: 0, opacity: 1, filter: "blur(0px)" },
+                exit: (d: number) => ({ x: -60 * d, opacity: 0, filter: "blur(4px)" }),
+              }}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={spring}
+              className="pb-1"
+            >
+              {body}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+function Progress({ step }: { step: Step }) {
+  const i = Math.min(3, ORDER.indexOf(step));
+  return (
+    <div className="ml-auto flex gap-1" aria-label={`Step ${i + 1} of 4`} role="img">
+      {[0, 1, 2, 3].map((n) => (
+        <motion.span
+          key={n}
+          animate={{ width: n === i ? 18 : 6, backgroundColor: n <= i ? "var(--hop-ink)" : "rgba(0,0,0,0.12)" }}
+          transition={spring}
+          className="h-1.5 rounded-full"
+        />
+      ))}
+    </div>
+  );
+}
+
+function RecipientRow({ recipient }: { recipient: Recipient }) {
+  const initials = recipient.name
+    .split(" ")
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join("");
+  return (
+    <div className="flex items-center justify-center gap-2.5">
+      <span
+        className="grid size-9 place-items-center rounded-full text-[13px] font-semibold text-white"
+        style={{ background: recipient.color ?? "var(--hop-accent)" }}
+        aria-hidden
+      >
+        {initials}
+      </span>
+      <span className="text-left leading-tight">
+        <span className="block text-[14px] font-semibold">{recipient.name}</span>
+        <span className="block text-[12px] text-[var(--hop-muted)]">{recipient.handle}</span>
+      </span>
+    </div>
+  );
+}
+
+function PrimaryButton({
+  children,
+  onClick,
+  disabled,
+  className = "mt-4",
+}: {
+  children: ReactNode;
+  onClick: () => void;
+  disabled?: boolean;
+  className?: string;
+}) {
+  return (
+    <motion.button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      whileTap={disabled ? undefined : { scale: 0.97 }}
+      className={`h-12 w-full rounded-full bg-[var(--hop-ink)] text-[15px] font-semibold text-white outline-none transition-opacity focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40 disabled:opacity-30 ${className}`}
+    >
+      {children}
+    </motion.button>
+  );
+}

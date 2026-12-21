@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker",
+  "title": "Number ticker",
+  "description": "Numbers roll to their new value digit by digit, like an odometer.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/number-ticker.tsx",
+      "content": "import { motion } from \"motion/react\";\n\nexport interface NumberTickerProps {\n  value: number;\n  /** Text before the number, e.g. \"₹\" or \"$\". */\n  prefix?: string;\n  /** Text after the number, e.g. \"%\". */\n  suffix?: string;\n  /** Locale for grouping, e.g. \"en-IN\" gives 1,00,000. */\n  locale?: string;\n  /** Decimal places to show. */\n  decimals?: number;\n  className?: string;\n}\n\nconst spring = { type: \"spring\", bounce: 0.15, duration: 0.7 } as const;\n\n/** One rolling column of digits 0–9. */\nfunction Digit({ digit }: { digit: number }) {\n  return (\n    <span className=\"relative inline-block h-[1em] w-[0.62em] overflow-hidden leading-none\" aria-hidden>\n      <motion.span\n        className=\"absolute inset-x-0 top-0 flex flex-col items-center\"\n        initial={false}\n        animate={{ y: `${-digit}em` }}\n        transition={spring}\n      >\n        {Array.from({ length: 10 }, (_, n) => (\n          <span key={n} className=\"block h-[1em] leading-none\">\n            {n}\n          </span>\n        ))}\n      </motion.span>\n    </span>\n  );\n}\n\n/**\n * A number that rolls to its new value like an odometer, digit by digit.\n * Screen readers get the plain formatted value.\n */\nexport function NumberTicker({\n  value,\n  prefix = \"\",\n  suffix = \"\",\n  locale = \"en-US\",\n  decimals = 0,\n  className = \"\",\n}: NumberTickerProps) {\n  const formatted = value.toLocaleString(locale, {\n    minimumFractionDigits: decimals,\n    maximumFractionDigits: decimals,\n  });\n\n  // Key characters from the right so the ones column stays stable as numbers grow.\n  const chars = formatted.split(\"\");\n\n  return (\n    <span className={`inline-flex items-baseline tabular-nums ${className}`}>\n      <span className=\"sr-only\">{`${prefix}${formatted}${suffix}`}</span>\n      {prefix && <span aria-hidden>{prefix}</span>}\n      <span className=\"inline-flex\" aria-hidden>\n        {chars.map((ch, i) => {\n          const key = chars.length - i;\n          return /\\d/.test(ch) ? (\n            <Digit key={key} digit={Number(ch)} />\n          ) : (\n            <span key={key} className=\"inline-block leading-none\">\n              {ch}\n            </span>\n          );\n        })}\n      </span>\n      {suffix && <span aria-hidden>{suffix}</span>}\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hop-mist": "#f5f5f5",
+      "hop-ink": "#111111",
+      "hop-muted": "#737373",
+      "hop-accent": "#2480ed",
+      "hop-success": "#12a66a",
+      "hop-danger": "#e5484d",
+      "hop-line": "rgba(0, 0, 0, 0.06)"
+    }
+  },
+  "type": "registry:ui"
+}

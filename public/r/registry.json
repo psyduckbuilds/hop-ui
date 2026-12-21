@@ -1,0 +1,543 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "hop",
+  "homepage": "https://github.com/psyduckbuilds/hop-ui",
+  "items": [
+    {
+      "name": "send-money-flow",
+      "type": "registry:ui",
+      "title": "Send money flow",
+      "description": "The whole send flow in one component: amount, review, slide to pay, PIN, progress and receipt.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/send-money-flow.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/amount-input.json",
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/otp-input.json",
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/payment-receipt.json",
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/status-pill.json",
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/swipe-button.json"
+      ]
+    },
+    {
+      "name": "action-button",
+      "type": "registry:ui",
+      "title": "Action button",
+      "description": "One button for the whole life of an action: ready, working, done.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/action-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Number ticker",
+      "description": "Numbers roll to their new value digit by digit, like an odometer.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/number-ticker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      }
+    },
+    {
+      "name": "expand-card",
+      "type": "registry:ui",
+      "title": "Expand card",
+      "description": "A list row grows into a full card right where it was tapped.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/expand-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "step-tray",
+      "type": "registry:ui",
+      "title": "Step tray",
+      "description": "A tray that walks people through one decision at a time.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/step-tray.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:ui",
+      "title": "Toast stack",
+      "description": "Notifications pile into a tidy stack that fans out on hover.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toast-stack.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy button",
+      "description": "The copy icon turns into a check, then quietly turns back.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "segmented-tabs",
+      "type": "registry:ui",
+      "title": "Segmented tabs",
+      "description": "The selected pill slides between tabs, and the content follows in the same direction.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/segmented-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:ui",
+      "title": "Status pill",
+      "description": "A dark pill that follows a task through its states, reshaping to fit each one.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/status-pill.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "scrub-chart",
+      "type": "registry:ui",
+      "title": "Scrub chart",
+      "description": "Drag across the chart and the value rolls to whatever sits under your finger.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/scrub-chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json",
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/number-ticker.json"
+      ]
+    },
+    {
+      "name": "swipe-button",
+      "type": "registry:ui",
+      "title": "Swipe button",
+      "description": "Slide to confirm, for actions that deserve a deliberate gesture.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/swipe-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "waitlist-input",
+      "type": "registry:ui",
+      "title": "Waitlist input",
+      "description": "An email field that folds into its own confirmation once someone joins.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/waitlist-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "reorder-list",
+      "type": "registry:ui",
+      "title": "Reorder list",
+      "description": "Put things in your own order by dragging. The others slide out of the way.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/reorder-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "amount-input",
+      "type": "registry:ui",
+      "title": "Amount input",
+      "description": "The big number on a pay screen, with its own keypad, grouping as you type and a limit that pushes back.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/amount-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "balance-reveal",
+      "type": "registry:ui",
+      "title": "Balance reveal",
+      "description": "A balance hidden behind dots until you tap the eye, and it can hide itself again.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/balance-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "payment-receipt",
+      "type": "registry:ui",
+      "title": "Payment receipt",
+      "description": "The screen after money moves: a self-drawing status mark, a burst for success and a copyable reference.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/payment-receipt.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json",
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/copy-button.json"
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP input",
+      "description": "Code or PIN boxes that fill as you type, accept a pasted code, shake when wrong and go green when right.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/otp-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      },
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+      ]
+    },
+    {
+      "name": "hop-sound",
+      "type": "registry:ui",
+      "title": "Hop Sound",
+      "description": "Small sounds for money moments, synthesised with Web Audio: keypad notes, a coin that settles and rings on payment, soft wrong-PIN notes, scrub detents. No audio files; off until people turn it on.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/ui/hop-sound.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "hop-mist": "#f5f5f5",
+          "hop-ink": "#111111",
+          "hop-muted": "#737373",
+          "hop-accent": "#2480ed",
+          "hop-success": "#12a66a",
+          "hop-danger": "#e5484d",
+          "hop-line": "rgba(0, 0, 0, 0.06)"
+        }
+      }
+    }
+  ],
+  "description": "Animated React components for the moments money moves: amount entry, PIN, slide to pay, payment status, receipts."
+}

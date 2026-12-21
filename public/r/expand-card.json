@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "expand-card",
+  "title": "Expand card",
+  "description": "A list row grows into a full card right where it was tapped.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/psyduckbuilds/hop-ui/main/public/r/hop-sound.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/expand-card.tsx",
+      "content": "import { AnimatePresence, motion } from \"motion/react\";\nimport { X } from \"lucide-react\";\nimport { useEffect, useId, useRef, useState, type ReactNode } from \"react\";\nimport { useHopSound } from \"./hop-sound\";\n\nexport interface ExpandItem {\n  id: string;\n  title: string;\n  subtitle: string;\n  /** A small visual: an emoji, an icon or an image. */\n  media: ReactNode;\n  /** Shown only once the card is open. */\n  details: ReactNode;\n}\n\nconst spring = { type: \"spring\", bounce: 0.18, duration: 0.5 } as const;\n\n/**\n * A list where each row grows into a full card in place. The title and media\n * travel with it, so the person never loses track of what they tapped.\n */\nexport function ExpandCardList({ items }: { items: ExpandItem[] }) {\n  const [openId, setOpenId] = useState<string | null>(null);\n  const play = useHopSound();\n  const scope = useId();\n  const open = items.find((i) => i.id === openId) ?? null;\n  const closeRef = useRef<HTMLButtonElement>(null);\n\n  useEffect(() => {\n    if (!open) return;\n    // Move focus into the card without scrolling the page.\n    closeRef.current?.focus({ preventScroll: true });\n    const onKey = (e: KeyboardEvent) => e.key === \"Escape\" && setOpenId(null);\n    window.addEventListener(\"keydown\", onKey);\n    return () => window.removeEventListener(\"keydown\", onKey);\n  }, [open]);\n\n  return (\n    <div className=\"relative w-full\">\n      <ul className=\"flex flex-col gap-2\">\n        {items.map((item) => (\n          <motion.li key={item.id} layoutId={`${scope}-card-${item.id}`} transition={spring} className=\"rounded-2xl bg-white\" style={{ borderRadius: 16 }}>\n            <button\n              type=\"button\"\n              onClick={() => {\n                play(\"reveal\");\n                setOpenId(item.id);\n              }}\n              className=\"flex w-full items-center gap-3 rounded-2xl p-3 text-left outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40\"\n            >\n              <motion.span layoutId={`${scope}-media-${item.id}`} transition={spring} className=\"grid size-11 shrink-0 place-items-center rounded-xl bg-[var(--hop-mist)] text-xl\">\n                {item.media}\n              </motion.span>\n              <span className=\"min-w-0\">\n                <motion.span layoutId={`${scope}-title-${item.id}`} transition={spring} className=\"block font-semibold text-[var(--hop-ink)]\">\n                  {item.title}\n                </motion.span>\n                <motion.span layoutId={`${scope}-sub-${item.id}`} transition={spring} className=\"block text-sm text-[var(--hop-muted)]\">\n                  {item.subtitle}\n                </motion.span>\n              </span>\n            </button>\n          </motion.li>\n        ))}\n      </ul>\n\n      <AnimatePresence>\n        {open && (\n          <>\n            <motion.div\n              key=\"scrim\"\n              initial={{ opacity: 0 }}\n              animate={{ opacity: 1 }}\n              exit={{ opacity: 0 }}\n              onClick={() => setOpenId(null)}\n              className=\"absolute -inset-3 z-10 rounded-3xl bg-[var(--hop-mist)]/70 backdrop-blur-[2px]\"\n            />\n            <motion.div\n              key=\"card\"\n              layoutId={`${scope}-card-${open.id}`}\n              transition={spring}\n              role=\"dialog\"\n              aria-modal=\"true\"\n              aria-label={open.title}\n              className=\"absolute inset-x-0 top-0 z-20 overflow-hidden bg-white p-5 shadow-[0_20px_50px_-20px_rgba(27,31,42,0.4)]\"\n              style={{ borderRadius: 24 }}\n            >\n              <div className=\"flex items-start gap-4\">\n                <motion.span layoutId={`${scope}-media-${open.id}`} transition={spring} className=\"grid size-16 shrink-0 place-items-center rounded-2xl bg-[var(--hop-mist)] text-3xl\">\n                  {open.media}\n                </motion.span>\n                <div className=\"min-w-0 flex-1 pt-1\">\n                  <motion.span layoutId={`${scope}-title-${open.id}`} transition={spring} className=\"block text-lg font-semibold text-[var(--hop-ink)]\">\n                    {open.title}\n                  </motion.span>\n                  <motion.span layoutId={`${scope}-sub-${open.id}`} transition={spring} className=\"block text-sm text-[var(--hop-muted)]\">\n                    {open.subtitle}\n                  </motion.span>\n                </div>\n                <button\n                  type=\"button\"\n                  ref={closeRef}\n                  onClick={() => setOpenId(null)}\n                  aria-label=\"Close\"\n                  className=\"grid size-8 place-items-center rounded-full bg-[var(--hop-mist)] text-[var(--hop-muted)] outline-none focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40\"\n                >\n                  <X className=\"size-4\" />\n                </button>\n              </div>\n              <motion.div\n                initial={{ opacity: 0, y: 8 }}\n                animate={{ opacity: 1, y: 0, transition: { delay: 0.12 } }}\n                exit={{ opacity: 0, transition: { duration: 0.1 } }}\n                className=\"mt-4 text-[var(--hop-ink)]/80\"\n              >\n                {open.details}\n              </motion.div>\n            </motion.div>\n          </>\n        )}\n      </AnimatePresence>\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "cssVars": {
+    "light": {
+      "hop-mist": "#f5f5f5",
+      "hop-ink": "#111111",
+      "hop-muted": "#737373",
+      "hop-accent": "#2480ed",
+      "hop-success": "#12a66a",
+      "hop-danger": "#e5484d",
+      "hop-line": "rgba(0, 0, 0, 0.06)"
+    }
+  },
+  "type": "registry:ui"
+}
