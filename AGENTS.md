@@ -4,12 +4,12 @@ Read this first, then README.md.
 
 ## What this is
 
-A copy-paste React component pack (React 18, TypeScript, Tailwind v4, Motion, lucide-react) plus a demo site that builds to one self-contained `dist/index.html`.
+Hop UI: animated React components for the moments money moves (payment, wallet and checkout screens), India-first. React 18, TypeScript, Tailwind v4, Motion, lucide-react, plus Hop Sound (Web Audio, no files). A docs site builds to one self-contained `dist/index.html`.
 
 - `npm install`, then `npm run dev` for local dev, `npm run build` for typecheck + build.
 - Components live in `src/components/ui/`, one file each, depending only on `react`, `motion/react` and `lucide-react`.
-- The demo site is a docs layout (modelled on agentation.com's structure) in `src/App.tsx`: a sticky sidebar with Getting started (Overview, Install, Principles) and Components (one page each), plain `#name` hash routing, and a scrolling pill row instead of the sidebar on phones.
-- Each component page is generated from `src/docs/registry.tsx`: name, summary, live preview, caption, usage snippet, props table, notes and the real source (Vite `?raw`). **To add a component: create the file in `src/components/ui/`, add a preview to `src/docs/previews.tsx`, add an entry to `COMPONENTS` in the registry (with a sidebar `group`), and an item in `registry.json`, then run `npm run registry:build`.** The sidebar, Overview grid and prev/next links update themselves.
+- The demo site is a docs layout (modelled on agentation.com's structure) in `src/App.tsx`: a sticky rail sidebar with Getting started (Overview, Install, Principles, Sounds) and component groups Flows, Money, Confirm, Feedback, Layout, Growth, plain `#name` hash routing, and a scrolling pill row instead of the sidebar on phones.
+- Each component page is generated from `src/docs/registry.tsx`: name, group, summary, live preview, caption, usage snippet, sound map (`sounds`), props table, notes and the real source (Vite `?raw`). **To add a component: create the file in `src/components/ui/`, add a preview to `src/docs/previews.tsx`, add an entry to `COMPONENTS` in the registry (with a sidebar `group`), and an item in `registry.json`, then run `npm run registry:build`.** The sidebar, Overview grid and prev/next links update themselves.
 - `src/docs/previews.tsx` holds the small products that host each live component (checkout, wallet, activity, transfer, events, referral).
 - The animated hero is `src/hero/WalletHero.tsx` (+ `hero.css`), built on the Stageshow kit in `src/stageshow-kit/` (MIT, Benji Taylor; brand marks and app icons removed). Its loop: pick ₹500 in a quick-send card → Send → Sending → Sent → balance rolls ₹48,250 → ₹47,750 → Rahul's payment lands at the top of Activity → visible reset.
 
@@ -29,12 +29,10 @@ Demo copy is local and believable: ₹ with en-IN grouping, UPI, Bengaluru place
 
 ## Known gaps / next steps
 
-- [ ] **Check the hero's compact (phone) layout on a real narrow screen.** It switches below 640px: the send card moves above the window and straddles its title bar. It has not been seen on screen yet.
-- [ ] Check every component at 360px wide and with reduced motion on.
-- [ ] The hero's idle send button reads "Send money" (same as the header button); consider "Choose an amount" until a chip is picked.
-- [ ] Add 2–3 more components (ideas in README: segmented control, morphing icon button, status pill, pricing toggle).
-- [ ] Decide the name (Hop UI is the chosen name) and a paid tier (templates/blocks, like Aceternity's model).
-- [ ] Use the full Stageshow skill for launch visuals: `npx skills add benjitaylor/skills --skill stageshow`.
+- [ ] Flow packs (paid): Checkout, Split bill, Subscription upgrade, Request money.
+- [ ] Publish the `cli/` package to npm and make the registry reachable (repo is private).
+- [ ] Check the hero's compact (phone) layout on a real narrow screen, and every component at 360px with reduced motion on.
+- [ ] Decide the licence split (README: MIT components and sounds, commercial flow packs). LICENSE is all-rights-reserved until then.
 
 ## Before calling any change done
 
@@ -44,4 +42,6 @@ Click through every state in a browser, check nothing clips after height changes
 
 - `registry.json` (shadcn format) builds to `public/r/*.json` and `public/llms.txt` with `npm run registry:build`.
 - `cli/` is the `hop-ui` npm package: `npx hop-ui add <name>` reads `public/r` from GitHub raw. Test locally with `--registry ./public/r`.
-- Sidebar groups: Getting started, Actions, Feedback, Data, Layout (icons in `GROUP_ICONS` in `App.tsx`).
+- Sidebar groups: Getting started, Flows, Money, Confirm, Feedback, Layout, Growth (icons in `GROUP_ICONS` in `App.tsx`).
+- Sound: `src/components/ui/hop-sound.tsx`. Components call `useHopSound()`; add new events to the component's `sounds` entry in `src/docs/registry.tsx`. `npm run sounds` regenerates `sounds/*.wav|mp3`. Keep the rules on the Sounds page (off by default, quieter when frequent, PIN digits share one note, nothing on hover or scroll).
+- README screenshots live in `docs/screenshots/`.
