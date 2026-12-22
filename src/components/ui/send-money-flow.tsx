@@ -185,7 +185,7 @@ export function SendMoneyFlow({
       <>
         <p className="text-center text-[13px] text-[var(--hop-muted)]">You're sending</p>
         <p className="mt-1 text-center text-[40px] leading-tight font-semibold tracking-[-0.04em] tabular-nums">
-          <span className="mr-[0.06em] text-[0.62em] font-medium">{currency}</span>
+          <span className="mr-[0.06em] align-[0.22em] text-[0.62em] leading-none font-medium">{currency}</span>
           {amount.toLocaleString(locale)}
         </p>
         <dl className="mt-5 rounded-2xl bg-[var(--hop-mist)] px-4 py-1 text-[13px]">

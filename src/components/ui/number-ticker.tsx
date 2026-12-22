@@ -19,6 +19,8 @@ const spring = { type: "spring", bounce: 0.15, duration: 0.7 } as const;
 function Digit({ digit }: { digit: number }) {
   return (
     <span className="relative inline-block h-[1em] w-[0.62em] overflow-hidden leading-none" aria-hidden>
+      {/* In-flow digit nobody sees: gives the clipped box a real text baseline, so it lines up with the prefix. */}
+      <span className="invisible block h-[1em] leading-none">0</span>
       <motion.span
         className="absolute inset-x-0 top-0 flex flex-col items-center"
         initial={false}
@@ -58,8 +60,8 @@ export function NumberTicker({
   return (
     <span className={`inline-flex items-baseline tabular-nums ${className}`}>
       <span className="sr-only">{`${prefix}${formatted}${suffix}`}</span>
-      {prefix && <span aria-hidden>{prefix}</span>}
-      <span className="inline-flex" aria-hidden>
+      {prefix && <span className="leading-none" aria-hidden>{prefix}</span>}
+      <span className="inline-flex items-baseline" aria-hidden>
         {chars.map((ch, i) => {
           const key = chars.length - i;
           return /\d/.test(ch) ? (
@@ -71,7 +73,7 @@ export function NumberTicker({
           );
         })}
       </span>
-      {suffix && <span aria-hidden>{suffix}</span>}
+      {suffix && <span className="leading-none" aria-hidden>{suffix}</span>}
     </span>
   );
 }

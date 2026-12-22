@@ -142,7 +142,7 @@ export function PaymentReceipt({
           status === "failed" ? "text-[var(--hop-muted)] line-through decoration-2" : "text-[var(--hop-ink)]"
         }`}
       >
-        <span className="mr-[0.06em] text-[0.62em] font-medium">{currency}</span>
+        <span className="mr-[0.06em] align-[0.22em] text-[0.62em] leading-none font-medium">{currency}</span>
         {amount.toLocaleString(locale)}
       </motion.p>
       {subtitle && (
