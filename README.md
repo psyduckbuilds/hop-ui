@@ -2,7 +2,7 @@
 
 **Animated React components for the moments money moves.**
 
-**[Docs and live demos](https://hop-ui.pages.dev)** · [Send money flow](https://hop-ui.pages.dev/#send-money-flow) · [Checkout](https://hop-ui.pages.dev/#checkout-flow) · [Install](https://hop-ui.pages.dev/#install) · [Sounds](https://hop-ui.pages.dev/#sounds) · [Request a flow](https://hop-ui.pages.dev/#request-flows) · [llms.txt](https://hop-ui.pages.dev/llms.txt) · [@psyduck_senpai on X](https://x.com/psyduck_senpai)
+**[Docs and live demos](https://hop-ui.pages.dev)** · [Send money flow](https://hop-ui.pages.dev/#send-money-flow) · [Checkout](https://hop-ui.pages.dev/#checkout-flow) · [Install](https://hop-ui.pages.dev/#install) · [Sounds](https://hop-ui.pages.dev/#sounds) · [Request a flow](https://hop-ui.pages.dev/#request-flows) · [llms.txt](https://hop-ui.pages.dev/llms.txt) · [@psyduckbuilds on X](https://x.com/psyduckbuilds)
 
 Amount keypads, slide to pay, a UPI approval handoff, payment status, receipts, balances and a complete send money flow, each with every state designed from ready to failed. Plus Hop Sound: small sounds made in code for those same moments.
 
