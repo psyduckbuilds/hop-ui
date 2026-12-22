@@ -30,7 +30,7 @@ import { ToastProvider } from "./components/ui/toast-stack";
 import { WalletHero } from "./hero/WalletHero";
 import { FlowsInterest } from "./docs/FlowsInterest";
 import { GUIDANCE } from "./docs/guidance";
-import { COMPONENTS, RAW_REGISTRY, REPO, SITE, type ComponentDoc } from "./docs/registry";
+import { COMPONENTS, RAW_REGISTRY, REPO, REPO_PUBLIC, SITE, type ComponentDoc } from "./docs/registry";
 
 const VERSION = "v0.1.0";
 const INSTALL = "npm i motion lucide-react";
@@ -296,15 +296,17 @@ function TopBar({ page }: { page: string }) {
           </button>
         </span>
         <span className="flex shrink-0 items-center gap-1 text-[12px] text-[var(--hop-muted)]">
-          <a
-            href={`https://github.com/${REPO}`}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden h-9 items-center gap-1 rounded-full px-3 text-[13px] font-medium text-[var(--hop-ink)] outline-none sm:flex hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
-          >
-            GitHub
-            <ArrowUpRight aria-hidden className="size-3.5 opacity-60" />
-          </a>
+          {REPO_PUBLIC && (
+            <a
+              href={`https://github.com/${REPO}`}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden h-9 items-center gap-1 rounded-full px-3 text-[13px] font-medium text-[var(--hop-ink)] outline-none sm:flex hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+            >
+              GitHub
+              <ArrowUpRight aria-hidden className="size-3.5 opacity-60" />
+            </a>
+          )}
           <ThemeToggle />
           <SoundToggle />
         </span>

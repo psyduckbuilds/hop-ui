@@ -80,8 +80,14 @@
   gap: 16px;
   max-width: 420px;
 }
+/* Digits are clipped 1em boxes with no usable baseline, so give the sign and
+   commas the same 1em box and line the tops up. */
+.hop-hero .wh-balance .ss-count__char {
+  line-height: 1;
+}
 .hop-hero .wh-balance {
-  display: block;
+  display: flex;
+  align-items: flex-start;
   margin-top: 4px;
   font-size: 34px;
   font-weight: 700;

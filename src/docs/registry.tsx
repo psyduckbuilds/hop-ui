@@ -62,6 +62,8 @@ import walletHomeSrc from "../components/ui/wallet-home.tsx?raw";
 
 /** GitHub owner/repo where registry.json lives. Update when the GitHub username changes. */
 export const REPO = "psyduckbuilds/hop-ui";
+/** Shows the GitHub link in the top bar. Turn on once the repo is public. */
+export const REPO_PUBLIC: boolean = false;
 export const SITE = "https://hop-ui.pages.dev";
 export const RAW_REGISTRY = `${SITE}/r`;
 
