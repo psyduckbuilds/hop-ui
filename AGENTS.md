@@ -17,7 +17,7 @@ Hop UI: animated React components for the moments money moves (payment, wallet a
 
 ## Design rules
 
-The full guide is the `unfold-ui-craft` skill if your agent has it. The short form:
+The short form:
 
 1. **Simplicity:** one decision at a time; reveal more only on request.
 2. **Fluidity:** nothing pops in or out; persistent elements travel; direction means something.
@@ -32,7 +32,7 @@ Demo copy is local and believable: ₹ with en-IN grouping, UPI, Bengaluru place
 ## Known gaps / next steps
 
 - [ ] Publish `cli/` to npm as `hop-ui` (name was free on 21 Dec 2026). The site already serves the registry, so it works as soon as it's published.
-- [ ] Ready-made flows (Checkout, Split bill, Subscription upgrade, Request money): interest is collected on the `#request-flows` page (`src/docs/FlowsInterest.tsx`), which posts to a Google Form in the background (no redirect). Hop is free; nothing is sold.
+- [ ] More flows (Split bill, Request money, Scan to pay): interest is collected on the `#request-flows` page (`src/docs/FlowsInterest.tsx`), which posts to a Google Form in the background (no redirect). Hop is free; nothing is sold.
 - [ ] Check the hero's compact (phone) layout on a real narrow screen, and every component at 360px with reduced motion on.
 
 ## Responsive and accessible by default
@@ -50,7 +50,7 @@ Click through every state in a browser, check nothing clips after height changes
 ## Distribution
 
 - `registry.json` (shadcn format) builds to `public/r/*.json` and `public/llms.txt` with `npm run registry:build`.
-- The repo is private. The site (Cloudflare Pages, https://hop-ui.pages.dev) serves the registry at `/r/*.json`; `cli/` is the `hop-ui` npm package and `npx hop-ui add <name>` reads from there. Test locally with `--registry ./public/r`.
+- The site (Cloudflare Pages, https://hop-ui.pages.dev) serves the registry at `/r/*.json`; `cli/` is the `hop-ui` CLI, which reads from there. It isn't on npm yet, so never tell people to run `npx hop-ui`; use `npx shadcn@latest add https://hop-ui.pages.dev/r/<name>.json`. Test locally with `--registry ./public/r`.
 - Sidebar groups: Getting started, Flows, Money, Confirm, Feedback, Layout, Growth (icons in `GROUP_ICONS` in `App.tsx`).
 - Sound: `src/components/ui/hop-sound.tsx`. Components call `useHopSound()`; add new events to the component's `sounds` entry in `src/docs/registry.tsx`. `npm run sounds` regenerates `sounds/*.wav|mp3`. Keep the rules on the Sounds page (off by default, quieter when frequent, passcode digits share one note, nothing on hover or scroll).
 - README screenshots live in `docs/screenshots/`.

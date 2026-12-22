@@ -168,7 +168,7 @@ export const COMPONENTS: ComponentDoc[] = [
     usage: `import { CheckoutFlow } from "@/components/ui/checkout-flow";
 
 <CheckoutFlow
-  merchant="Swiggy Instamart"
+  merchant="Mango Mart"
   lines={[{ label: "14 items", amount: 1240 }, { label: "Delivery", amount: 30 }]}
   methods={methods}
   // Open the UPI app or your gateway, then confirm with your backend.
@@ -438,7 +438,7 @@ const [amount, setAmount] = useState("");
 
 <PaymentApproval
   requester={{ name: "Shopping agent", note: "Asked just now" }}
-  payee={{ name: "Swiggy Instamart", note: "swiggy@axl" }}
+  payee={{ name: "Mango Mart", note: "mangomart@axl" }}
   amount={1299}
   reason="Weekly groceries"
   limitNote="Over your ₹1,000 auto-pay limit, so it's asking you."

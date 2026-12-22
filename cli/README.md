@@ -2,6 +2,8 @@
 
 Add [Hop UI](https://hop-ui.pages.dev) components to a React project.
 
+> Not on npm yet. From a clone, use `node cli/bin/hop-ui.mjs` in place of `npx hop-ui`.
+
 ```bash
 npx hop-ui list
 npx hop-ui add step-tray action-button

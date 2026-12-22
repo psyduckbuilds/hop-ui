@@ -751,7 +751,7 @@ export function ApprovalPreview() {
       <PaymentApproval
         key={key}
         requester={{ name: "Shopping agent", note: "Asked just now", icon: <Sparkles className="size-4" /> }}
-        payee={{ name: "Swiggy Instamart", note: "swiggy@axl", icon: <ShoppingBag className="size-5" /> }}
+        payee={{ name: "Mango Mart", note: "mangomart@axl", icon: <ShoppingBag className="size-5" /> }}
         amount={1299}
         reason="Weekly groceries, same as last time plus coffee beans."
         details={[
@@ -788,7 +788,7 @@ export function PickerPreview() {
   const chosen = METHODS.find((m) => m.id === value)!;
   return (
     <Surface>
-      <SurfaceHead title="Pay ₹1,299" meta="Swiggy Instamart" />
+      <SurfaceHead title="Pay ₹1,299" meta="Mango Mart" />
       <PaymentPicker methods={METHODS} value={value} onChange={setValue} />
       <motion.button
         type="button"
@@ -887,7 +887,7 @@ export function CheckoutFlowPreview() {
   return (
     <Surface>
       <CheckoutFlow
-        merchant="Swiggy Instamart"
+        merchant="Mango Mart"
         lines={[
           { label: "14 items", amount: 1240 },
           { label: "Delivery", amount: 30 },

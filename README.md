@@ -38,7 +38,7 @@ Most animated component libraries are built for landing pages: marquees, glowing
 | **Whole flows, not just parts** | Send money, Checkout, Plan upgrade and Wallet home ship as components built from the others. |
 | **India-first defaults** | ₹, lakh and crore grouping (2,48,250) and UPI wording out of the box. Pass `$` and `en-US` for anywhere else. |
 | **Sound, if you want it** | A coin that settles and rings when money lands, a note per keypad digit, soft notes when something goes wrong. Generated in code, off by default. |
-| **You own the code** | One file per component, copied into your project by the CLI. Only `react`, `motion` and `lucide-react`. |
+| **You own the code** | One file per component, copied into your project. Only `react`, `motion` and `lucide-react`. |
 | **Agent-ready** | `llms.txt`, a Copy prompt button on every component, and a shadcn-compatible registry so coding agents can install by name. |
 
 ---
@@ -158,27 +158,27 @@ import { SoundProvider, SoundScope, useHopSound } from "@/components/ui/hop-soun
 
 ## Install
 
-### With the Hop CLI
-
-```bash
-npx hop-ui add send-money-flow   # a component and everything it needs
-npx hop-ui add --all             # everything
-npx hop-ui list                  # see what's there
-```
-
-The CLI copies source files into your components folder (`components.json`'s ui alias, else `src/components/ui`), installs `motion` and `lucide-react` with your package manager, and adds the colour tokens to your global CSS. It lives in [`cli/`](cli) with zero dependencies.
-
 ### With the shadcn CLI
-
-The registry uses the shadcn format, so this works too:
 
 ```bash
 npx shadcn@latest add https://hop-ui.pages.dev/r/send-money-flow.json
 ```
 
-Or add `"@hop": "https://hop-ui.pages.dev/r/{name}.json"` to `registries` in `components.json` and run `npx shadcn@latest add @hop/send-money-flow`.
+This copies the component and everything it needs, installs `motion` and `lucide-react`, and adds the colour tokens to your global CSS. New to shadcn? Run `npx shadcn@latest init` once first.
 
-> The registry is served from the docs site, so both work without access to this repo.
+Installing a few? Add `"@hop": "https://hop-ui.pages.dev/r/{name}.json"` to `registries` in `components.json`, then:
+
+```bash
+npx shadcn@latest add @hop/checkout-flow @hop/wallet-home
+```
+
+### With the Hop CLI
+
+A small zero-dependency CLI lives in [`cli/`](cli). It isn't on npm yet, so run it from a clone:
+
+```bash
+node path/to/hop-ui/cli/bin/hop-ui.mjs add send-money-flow
+```
 
 ### By hand
 
@@ -254,9 +254,9 @@ docs/screenshots/    images in this README
 ## Roadmap
 
 - [x] Docs and registry live at [hop-ui.pages.dev](https://hop-ui.pages.dev)
-- [ ] Publish the `hop-ui` CLI to npm (until then, use the shadcn command above or run the CLI from `cli/`)
-- [ ] **Ready-made flows** (Checkout, Split bill, Subscription upgrade, Request money): gauging interest. [Tell us what you'd use](https://hop-ui.pages.dev/#request-flows)
-- [ ] Pricing toggle and morphing icon button
+- [ ] Publish the `hop-ui` CLI to npm (until then, use the shadcn command above)
+- [x] Flows: Send money, Checkout, Plan upgrade, Wallet home
+- [ ] Next flows: Split bill, Request money, Scan to pay. [Tell us what you'd use](https://hop-ui.pages.dev/#request-flows)
 - [ ] Explore a lighter build without Motion
 
 ---

@@ -12,7 +12,7 @@ export interface CheckoutLine {
 }
 
 export interface CheckoutFlowProps {
-  /** Who is being paid, e.g. "Swiggy Instamart". */
+  /** Who is being paid, e.g. "Mango Mart". */
   merchant: string;
   /** Order lines; the total is their sum. */
   lines: CheckoutLine[];

@@ -30,11 +30,12 @@ import { ToastProvider } from "./components/ui/toast-stack";
 import { WalletHero } from "./hero/WalletHero";
 import { FlowsInterest } from "./docs/FlowsInterest";
 import { GUIDANCE } from "./docs/guidance";
-import { COMPONENTS, RAW_REGISTRY, SITE, type ComponentDoc } from "./docs/registry";
+import { COMPONENTS, RAW_REGISTRY, REPO, SITE, type ComponentDoc } from "./docs/registry";
 
 const VERSION = "v0.1.0";
 const INSTALL = "npm i motion lucide-react";
-const CLI = "npx hop-ui add <name>";
+// The hop-ui CLI isn't on npm yet, so docs use the shadcn CLI, which works today.
+const addCommand = (name: string) => `npx shadcn@latest add ${RAW_REGISTRY}/${name}.json`;
 
 type Page = { id: string; name: string; group: string };
 
@@ -295,10 +296,15 @@ function TopBar({ page }: { page: string }) {
           </button>
         </span>
         <span className="flex shrink-0 items-center gap-1 text-[12px] text-[var(--hop-muted)]">
-          <code className="hidden lg:inline">{CLI}</code>
-          <span className="hidden lg:inline-flex">
-            <CopyButton value={CLI} label="Copy CLI command" className="size-8" />
-          </span>
+          <a
+            href={`https://github.com/${REPO}`}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden h-9 items-center gap-1 rounded-full px-3 text-[13px] font-medium text-[var(--hop-ink)] outline-none sm:flex hover:bg-[var(--hop-mist)] focus-visible:ring-4 focus-visible:ring-[var(--hop-accent)]/40"
+          >
+            GitHub
+            <ArrowUpRight aria-hidden className="size-3.5 opacity-60" />
+          </a>
           <ThemeToggle />
           <SoundToggle />
         </span>
@@ -440,8 +446,7 @@ function Overview() {
     <>
       <PageHead title="Hop UI" summary="Animated React components for the moments money moves." />
       <p className="mb-8">
-        Every payment, wallet and checkout screen needs the same few moments: typing an amount, confirming it, entering a
-        approving with UPI, waiting on the bank and showing the receipt. Hop builds those moments properly, with every state from ready
+        Every payment, wallet and checkout screen needs the same few moments: typing an amount, confirming it, approving with UPI, waiting on the bank and showing the receipt. Hop builds those moments properly, with every state from ready
         to failed, so your app feels trustworthy exactly when people are nervous. Each one is a file you own.
       </p>
       <figure className="mb-12">
@@ -502,7 +507,7 @@ function Overview() {
       <Section title="How you use it">
         <ol className="flex list-decimal flex-col gap-0.5 pl-5 marker:text-[var(--hop-muted)]">
           <li>Pick a component from the sidebar</li>
-          <li>Run npx hop-ui add with its name</li>
+          <li>Copy its install command and run it</li>
           <li>Import it from components/ui</li>
           <li>Change the colour tokens to match your brand</li>
         </ol>
@@ -534,23 +539,19 @@ function Install() {
   return (
     <>
       <PageHead title="Install" summary="One command per component, or copy the file by hand." />
-      <Section title="With the Hop CLI">
+      <Section title="One command">
         <p className="mb-3">
-          Copies the component into your project, installs motion and lucide-react with your package manager, and adds
-          the colour tokens to your global CSS.
+          Hop uses the shadcn format. This copies the component and anything it needs into your project, installs motion
+          and lucide-react, and adds the colour tokens to your global CSS.
         </p>
-        <Code code="npx hop-ui add step-tray" label="Copy CLI example" />
-        <p className="mt-3 mb-3">See everything, or add it all at once:</p>
-        <Code code={`npx hop-ui list\nnpx hop-ui add --all`} label="Copy list and add-all commands" />
+        <Code code={addCommand("checkout-flow")} label="Copy install command" />
         <p className="mt-3 text-[13px] text-[var(--hop-muted)]">
-          Files land in your components.json ui folder if you have one, otherwise src/components/ui. Existing files are
-          kept unless you pass <code className="whitespace-nowrap">--overwrite</code>.
+          New to shadcn? Run <code className="whitespace-nowrap">npx shadcn@latest init</code> once first. Every component page has its own
+          command.
         </p>
       </Section>
-      <Section title="Already use shadcn?">
-        <p className="mb-3">Hop's registry uses the shadcn format, so the shadcn CLI installs it too:</p>
-        <Code code={`npx shadcn@latest add ${RAW_REGISTRY}/step-tray.json`} label="Copy shadcn example" />
-        <p className="mt-3 mb-3">Or add Hop as a namespace in your components.json:</p>
+      <Section title="Shorter commands">
+        <p className="mb-3">Installing a few? Add Hop as a namespace in your components.json:</p>
         <Code
           label="Copy registry config"
           code={`{
@@ -791,7 +792,7 @@ function Sounds() {
         </p>
       </Section>
       <Section title="Install">
-        <Code code="npx hop-ui add hop-sound" label="Copy sound install command" />
+        <Code code={addCommand("hop-sound")} label="Copy sound install command" />
         <p className="mt-3 mb-3">Wrap your app once and give people a switch. Every Hop component inside starts using it.</p>
         <Code
           label="Copy SoundProvider snippet"
@@ -923,11 +924,10 @@ function ComponentPage({ doc }: { doc: ComponentDoc }) {
         </Section>
       )}
       <Section title="Install">
-        <Code code={`npx hop-ui add ${doc.id}`} label={`Copy ${doc.name} install command`} />
+        <Code code={addCommand(doc.id)} label={`Copy ${doc.name} install command`} />
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <p className="text-[13px] text-[var(--hop-muted)]">
-            Adds <code>components/ui/{doc.file}</code>, its dependencies and the colour tokens. With shadcn:{" "}
-            <code>npx shadcn@latest add {RAW_REGISTRY}/{doc.id}.json</code>
+            Adds <code>components/ui/{doc.file}</code>, its dependencies and the colour tokens.
           </p>
           <PromptButton doc={doc} />
         </div>
