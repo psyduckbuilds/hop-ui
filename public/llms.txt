@@ -14,6 +14,7 @@
 - [Checkout flow](https://hop-ui.pages.dev/r/checkout-flow.json): Order and payment method on one screen, slide to pay, approval status, then a receipt. Install: `npx shadcn@latest add https://hop-ui.pages.dev/r/checkout-flow.json`
 - [Plan upgrade flow](https://hop-ui.pages.dev/r/upgrade-flow.json): Pick a plan with rolling prices, choose how to pay with the renewal spelled out, then a receipt. Install: `npx shadcn@latest add https://hop-ui.pages.dev/r/upgrade-flow.json`
 - [Wallet home](https://hop-ui.pages.dev/r/wallet-home.json): A wallet home screen: hidden balance, quick actions, savings goal and live activity. Install: `npx shadcn@latest add https://hop-ui.pages.dev/r/wallet-home.json`
+- [Split bill](https://hop-ui.pages.dev/r/split-bill.json): Split evenly or by shares, send payment links, and watch one bar fill in as friends pay you back. Install: `npx shadcn@latest add https://hop-ui.pages.dev/r/split-bill.json`
 - [Action button](https://hop-ui.pages.dev/r/action-button.json): One button for the whole life of an action: ready, working, done. Install: `npx shadcn@latest add https://hop-ui.pages.dev/r/action-button.json`
 - [Number ticker](https://hop-ui.pages.dev/r/number-ticker.json): Numbers roll to their new value digit by digit, like an odometer. Install: `npx shadcn@latest add https://hop-ui.pages.dev/r/number-ticker.json`
 - [Expand card](https://hop-ui.pages.dev/r/expand-card.json): A list row grows into a full card right where it was tapped. Install: `npx shadcn@latest add https://hop-ui.pages.dev/r/expand-card.json`

@@ -29,6 +29,7 @@ import {
   CheckoutFlowPreview,
   UpgradeFlowPreview,
   WalletHomePreview,
+  SplitBillPreview,
 } from "./previews";
 
 import actionButtonSrc from "../components/ui/action-button.tsx?raw";
@@ -59,6 +60,7 @@ import quickActionsSrc from "../components/ui/quick-actions.tsx?raw";
 import checkoutFlowSrc from "../components/ui/checkout-flow.tsx?raw";
 import upgradeFlowSrc from "../components/ui/upgrade-flow.tsx?raw";
 import walletHomeSrc from "../components/ui/wallet-home.tsx?raw";
+import splitBillSrc from "../components/ui/split-bill.tsx?raw";
 
 /** GitHub owner/repo where registry.json lives. Update when the GitHub username changes. */
 export const REPO = "psyduckbuilds/hop-ui";
@@ -191,6 +193,48 @@ export const COMPONENTS: ComponentDoc[] = [
       "Built from Payment picker, Swipe button, Status pill and Payment receipt, which install with it.",
       "The status pill walks through opening the app, waiting for approval and confirming, and waits at least 2.6 seconds so people can read it.",
       "UI only: pay is where your gateway or the UPI app does the real work. Hop never sees card details or UPI PINs.",
+    ],
+  },
+  {
+    id: "split-bill",
+    group: "Flows",
+    sounds: [
+      { event: "A share added or removed", sound: "tick" },
+      { event: "Someone pays", sound: "drip" },
+      { event: "The last person pays", sound: "paid" },
+    ],
+    name: "Split bill",
+    summary: "Split evenly or by shares, send everyone a payment link, and watch one bar fill in as friends pay you back.",
+    file: "split-bill.tsx",
+    source: splitBillSrc,
+    Preview: SplitBillPreview,
+    caption: "Give someone two shares, or take one away to leave them out. Send the links and watch the payments arrive.",
+    usage: `import { SplitBill } from "@/components/ui/split-bill";
+
+<SplitBill
+  title="Dinner at Mezze House"
+  total={3850}
+  you={{ id: "me", name: "Meera Nair", color: "#1a6fd6" }}
+  people={friends}
+  // Send payment links or a QR. Each friend pays from their own app.
+  onSend={(shares) => links.create(shares)}
+  // Ids your backend has confirmed
+  paid={paidIds}
+  onRemind={(id) => chat.nudge(id)}
+/>`,
+    props: [
+      { name: "title / total", type: "string / number", description: "What the bill was for, and how much." },
+      { name: "you", type: "{ id, name, color }", description: "Whoever paid. Their share is never asked for." },
+      { name: "people", type: "{ id, name, color }[]", description: "Everyone else. Colours are used for avatars and the bar." },
+      { name: "onSend", type: "(shares: { id, amount }[]) => Promise", description: "Send each person their amount. Reject to stay on the split." },
+      { name: "paid", type: "string[]", description: "Ids of people whose payment you've confirmed." },
+      { name: "onRemind / onDone", type: "(id) => void / () => void", default: "—", description: "Nudge someone; called from Done when everyone has paid." },
+    ],
+    notes: [
+      "Amounts are whole, and whoever paid the bill absorbs the leftover, so the shares always add up to the total.",
+      "In India, don't build this on UPI collect requests: NPCI stopped person-to-person collect in October 2025. Send a payment link, a QR or a message instead, and let each friend pay you.",
+      "The bar is the same element in both steps: first who owes what, then who has paid.",
+      "UI only: Hop doesn't create links or confirm payments. onSend and paid connect it to yours.",
     ],
   },
   {

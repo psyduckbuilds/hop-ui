@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDownLeft, ArrowUpRight, CheckCircle2, Gift, Repeat, Rocket, Star, UserPlus, Wallet } from "lucide-react";
 import { motion } from "motion/react";
 import { SegmentedTabs, TabSwap } from "../components/ui/segmented-tabs";
@@ -27,6 +27,7 @@ import { QuickActions } from "../components/ui/quick-actions";
 import { CheckoutFlow } from "../components/ui/checkout-flow";
 import { UpgradeFlow } from "../components/ui/upgrade-flow";
 import { WalletHome } from "../components/ui/wallet-home";
+import { SplitBill } from "../components/ui/split-bill";
 import { SavingsGoal } from "../components/ui/savings-goal";
 import { TransactionFeed, type Transaction } from "../components/ui/transaction-feed";
 import { Building2, Download as DownloadIcon, Flag, Share2, Users, Coffee, CreditCard, Dumbbell, Music, Plane, ShoppingBag, Smartphone, Sparkles, Tv, Zap } from "lucide-react";
@@ -944,6 +945,40 @@ export function WalletHomePreview() {
           setBalance((b) => b + amount);
           setTxns((t) => [{ id: `add${n}`, title: "Added from HDFC •• 4417", subtitle: "Just now", amount }, ...t]);
           setN((x) => x + 1);
+        }}
+      />
+    </Surface>
+  );
+}
+
+export function SplitBillPreview() {
+  const [run, setRun] = useState(0);
+  const [paid, setPaid] = useState<string[]>([]);
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  return (
+    <Surface>
+      <SplitBill
+        key={run}
+        title="Dinner at Mezze House"
+        total={3850}
+        you={{ id: "me", name: "Meera Nair", color: "#1a6fd6" }}
+        people={[
+          { id: "kabir", name: "Kabir Shah", color: "#6a46f5" },
+          { id: "tara", name: "Tara Bose", color: "#b4470e" },
+          { id: "dev", name: "Dev Menon", color: "#0b7a4c" },
+        ]}
+        paid={paid}
+        // In a real app: send payment links or a QR, then add ids to paid as your backend confirms them.
+        onSend={(shares) =>
+          fakeWork(900).then(() => {
+            timers.current = shares.map((s, i) => window.setTimeout(() => setPaid((p) => [...p, s.id]), 2600 + i * 1900));
+          })
+        }
+        onRemind={() => {}}
+        onDone={() => {
+          setPaid([]);
+          setRun((r) => r + 1);
         }}
       />
     </Surface>

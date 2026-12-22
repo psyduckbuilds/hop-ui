@@ -35,7 +35,7 @@ Most animated component libraries are built for landing pages: marquees, glowing
 |---|---|
 | **Made for money screens** | Amount entry, slide to pay, UPI approval, payment status, receipts, balances. Not decoration. |
 | **Every state, not just the happy one** | Ready, working, done, pending, failed and cancelled each have their own motion and copy. |
-| **Whole flows, not just parts** | Send money, Checkout, Plan upgrade and Wallet home ship as components built from the others. |
+| **Whole flows, not just parts** | Send money, Checkout, Split bill, Plan upgrade and Wallet home ship as components built from the others. |
 | **India-first defaults** | ₹, lakh and crore grouping (2,48,250) and UPI wording out of the box. Pass `$` and `en-US` for anywhere else. |
 | **Sound, if you want it** | A coin that settles and rings when money lands, a note per keypad digit, soft notes when something goes wrong. Generated in code, off by default. |
 | **You own the code** | One file per component, copied into your project. Only `react`, `motion` and `lucide-react`. |
@@ -72,6 +72,7 @@ Most animated component libraries are built for landing pages: marquees, glowing
 | **Flows** | `send-money-flow` | Amount → review + slide to pay → UPI approval handoff → paying status → receipt. |
 | | `checkout-flow` | Order summary + payment method → slide to pay → approval status → receipt, with a calm failed state. |
 | | `upgrade-flow` | Plan and billing period with rolling prices → pay with the renewal spelled out → receipt. |
+| | `split-bill` | Split evenly or by shares, send payment links, and one bar fills in as friends pay you back. |
 | | `wallet-home` | Hidden balance, quick actions, savings goal and live activity on one screen. |
 | **Money** | `amount-input` | Big amount with its own keypad, en-IN grouping as you type, quick-amount chips, a limit that shakes and explains. |
 | | `balance-reveal` | Balance behind dots; the eye reveals digits one by one and hides them again after a few seconds. |
@@ -255,8 +256,8 @@ docs/screenshots/    images in this README
 
 - [x] Docs and registry live at [hop-ui.pages.dev](https://hop-ui.pages.dev)
 - [ ] Publish the `hop-ui` CLI to npm (until then, use the shadcn command above)
-- [x] Flows: Send money, Checkout, Plan upgrade, Wallet home
-- [ ] Next flows: Split bill, Request money, Scan to pay. [Tell us what you'd use](https://hop-ui.pages.dev/#request-flows)
+- [x] Flows: Send money, Checkout, Split bill, Plan upgrade, Wallet home
+- [ ] Next flows: Scan to pay, Request money. [Tell us what you'd use](https://hop-ui.pages.dev/#request-flows)
 - [ ] Explore a lighter build without Motion
 
 ---

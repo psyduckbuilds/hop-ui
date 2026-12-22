@@ -108,6 +108,10 @@ export const GUIDANCE: Record<string, { use: string[]; avoid: string[] }> = {
     use: ["Moving from a free plan to a paid one, monthly or yearly", "Any plan change where people should see the renewal before they pay"],
     avoid: ["One-off purchases: use Checkout", "Complex plan builders with add-ons and seats: start from Pricing toggle instead"],
   },
+  "split-bill": {
+    use: ["Sharing a bill one person has already paid: dinner, a cab, a trip", "Keeping track of who has paid you back"],
+    avoid: ["Paying a merchant together at the till: use Checkout", "Running tabs between flatmates over months: that needs a ledger, not a one-off split"],
+  },
   "wallet-home": {
     use: ["The home screen of a wallet or UPI app", "A demo or prototype that needs a believable money app quickly"],
     avoid: ["Bank dashboards with many accounts: compose your own from the parts", "Desktop admin screens: it's sized for phones"],
