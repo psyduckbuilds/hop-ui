@@ -70,7 +70,7 @@ export function PaymentPicker({ methods, value, onChange, headings = {}, label =
   }
 
   return (
-    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={`flex flex-col gap-4 ${className}`}>
+    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={`isolate flex flex-col gap-4 ${className}`}>
       {groups.map((g) => (
         <div key={g.kind} role="group" aria-label={heads[g.kind] || undefined}>
           {heads[g.kind] && <p className="mb-1.5 px-1 text-[12px] font-medium text-[var(--hop-muted)]">{heads[g.kind]}</p>}
@@ -97,10 +97,11 @@ export function PaymentPicker({ methods, value, onChange, headings = {}, label =
                     <motion.span
                       layoutId={`${id}-sel`}
                       transition={spring}
-                      className="absolute inset-0 rounded-xl bg-[var(--hop-surface)] ring-[1.5px] ring-[var(--hop-ink)] shadow-[0_1px_2px_rgba(17,17,17,0.06),0_6px_16px_-8px_rgba(17,17,17,0.18)]"
+                      className="absolute inset-0 z-0 rounded-xl bg-[var(--hop-surface)] ring-[1.5px] ring-[var(--hop-ink)] shadow-[0_1px_2px_rgba(17,17,17,0.06),0_6px_16px_-8px_rgba(17,17,17,0.18)]"
                     />
                   )}
-                  <span className="relative flex items-center gap-3">
+                  {/* Above every row's highlight, so it never covers a name on its way past. */}
+                  <span className="relative z-10 flex items-center gap-3">
                     <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-[var(--hop-mist)] text-[13px] font-semibold text-[var(--hop-ink)]">
                       {m.icon ?? m.title.slice(0, 1)}
                     </span>
@@ -133,7 +134,7 @@ export function PaymentPicker({ methods, value, onChange, headings = {}, label =
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={spring}
-                        className="relative block overflow-hidden"
+                        className="relative z-10 block overflow-hidden"
                       >
                         <span className="block pt-2 pl-12 text-[12px] leading-[18px] text-[var(--hop-body)]">{m.detail}</span>
                       </motion.span>
